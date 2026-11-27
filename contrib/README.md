@@ -6,6 +6,6 @@ Maintainer Python:    `../nlpp-localization-workbench-parser` (export / strings 
 Script ingest:        `tools/ingest_pack.py` (dry-run; `--apply` writes)  
 HTML templates:       `tools/localization_workbench/` — not built yet
 
-Docs: root `README.md` → **Volunteer localization workbench**, `docs/technical.md` §20.
+Docs: root `README.md` → **Help translate**, `docs/technical.md` §20 and §25.13.
 
 EngPatcher still holds `assets/`, bake, and CIA patching.

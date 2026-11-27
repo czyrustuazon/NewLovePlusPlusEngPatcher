@@ -13,11 +13,18 @@ that breaker walk back to the previous ASCII space first.
     0x0013BC40    30      talk window (also 0x0013E7F4)
     0x00140EA4    28      choice buttons, four 0x80-byte slots
 
+The game breaks a choice button at 28, but the button art runs off the
+right edge of the bottom screen, so only about 26 columns show on hardware:
+column 27 is clipped and column 28 is gone ("Head straight to the librar",
+k142). ASCII advances exactly half a kanji (7 / 14 px), so 14 kanji fill the
+same pixels as 28 letters; Japanese has the same overhang. English choices
+are held to ``CHOICE_COLUMNS`` (26), which also stays under the game's 28.
+
 A choice option is named by an SDL2 command whose first word is
 ``0x0001NNNN`` with an empty value list, NNNN being the dialog index
 (``まあいいか`` / ``自分でやれって`` in k142 are ``0x10007`` / ``0x10008``).
 Talk commands carry the index as ``N << 16`` instead. Choice options are
-held to 28 columns and everything else to 30. A dialog whose lines already
+held to 26 columns and everything else to 30. A dialog whose lines already
 fit is left alone.
 
 Markers are filled in at run time, so they are budgeted at a fixed width.
@@ -42,7 +49,10 @@ import unicodedata
 from patch_names import DbinEntry, SDL2Data, build_dbin2, parse_dbin2
 
 TALK_COLUMNS = 30
-CHOICE_COLUMNS = 28
+# Where the game's own breaker cuts a choice button (0x00140EA4).
+GAME_CHOICE_COLUMNS = 28
+# What a choice button shows on screen. English is held to this.
+CHOICE_COLUMNS = 26
 
 # Kobayaka is the 8-byte slot key. The name on screen is Kobayakawa (10).
 NAME_COLUMNS = 10

@@ -46,6 +46,7 @@ Before hunting strings, re-extracting packages, or inventing a new “global tex
 - **Title hub loop NX abort (2026-09-18):** prefetch abort PC `0`, LR `0x00645A2C` (`FindPaneByName` `BLX r3`) — null child in the pane list (`r4=4`). Guard is `src/patch_lyt_null_pane.py` in `name_input_code.bin` — **§15.7**.
 - **BCLIM load path (vanilla `code.bin`):** `FUN_00542c30` accepts a texture only when the pointer is 128-byte aligned and the `CLIM` / `imag` headers match; `FUN_00542828` maps the format byte through the table at `0x006E9964` and uploads with target `0x0DE1`. English LayeredFS still needs this repo’s `code.bin` for the title-loop guard and the CESA logo size — **§5.4**.
 - **CIA patcher input:** decrypted dumps only — no `decrypt.exe` in tree (user decrypts first).
+- **Patcher build / ops reference** (what Drop CIA does, gold bake env vars, known SHA-1s, outputs, pipeline, layout, CLI) moved out of the root README: **§25**.
 
 ---
 
@@ -647,9 +648,12 @@ Texture dump (`Utility_DumpTextures`) floods `Texture size (1x1) is not multiple
 | Gallery **submenu white headers** | ETC1A4 `Com_MultiWin_W01_Text02_*` @ **5237** via `FUN_00255a18` | Deployed (`Gallery` / Event / Illustration / Dream / Special / Gallery Options) — `tools/deploy_multiwin_headers_en.py` (plates of same labels also in **5244**) |
 | Gallery girl-select labels | ETC1A4 `Gallery_txt01..03` + RGBA4444 `Gallery_txt04..06` + `Gal_girl_select{M,N,R}` @ **5153** | Deployed (`Preview` / `Slideshow` / `All` + heroine names on list + Dream Gallery buttons) — `tools/deploy_gallery_common_en.py` |
 | Gallery Options strips `再生スピード` / `呼ばれ方` | ETC1A4 `Gallery_txt08` / `Gallery_txt09` @ **5153** | Deployed (`Playback Speed` / `Called As:` — Profile confirm copy; Zhoumaru). `Gallery_txt07` stays vanilla `BGM` (Zhoumaru dump is wrong Fitness). Same deploy. |
+| Trip Memory Gallery top-right lock toggle `解除` | RGBA4444 `Com_btn_rk01_b{,ON}` / `Com_btn_rk02_b{,ON}` @ **5153** (36×36, only copy in img.bin) | Deployed (`Lock` / `Unlock`; Zhoumaru `Gallery_Common.check/timg`, pinned — the nested `Gallery_Common/timg` revision reads `Locked`, a state, and `find_ui_png` would pick it). NCommonIcon **5238** has its own ETC1A4 64×64 twins, already EN. Same deploy. |
+| Special Gallery zoom softkeys `拡大` / `縮小` | RGBA4444 `Gal_Kakudai01` / `Gal_Kakudai03` @ **5153** (40×40, only copy in img.bin) | Deployed (`Zoom In` / `Zoom Out`; Zhoumaru nested `Gallery_Common/timg` revision — the top-level `timg` copy reads only `In` / `Out`). Same deploy. |
 | Communication home | ETC1A4 Text04 @ **5241** (Heart to Heart pill/plate font-rendered A8) | Deployed (`Communication` / Heart to Heart / Business Card / Wireless Battle) |
 | Girlfriend Comm. session rows `２人会話を募集` / `３人会話を募集` / `会話に参加` | ETC1A4 `Com_M_Sel_Btn_Text04_01_04..06` @ **5241** | Zhoumaru `NCommonMSel(7).check`: **Find Two-Person Chat** / **Find Three-Person Chat** / **Join Chat** — `deploy_msel_menus_en.py` |
 | Wireless Battle session rows `対戦相手を募集` / `対戦参加` | ETC1A4 `Com_M_Sel_Btn_Text04_03_01..02` @ **5241** | Zhoumaru `NCommonMSel(7).check`: **Find Battle Opponent** / **Join Battle** — same deploy |
+| Profile Card edit menu `名刺編集` + rows `デザイン変更(表面)` / `表示設定(裏面)` / `添付画像(裏面)` / `メッセージ編集(裏面)` (+ exchange / select / sticker rows) | ETC1A4 `Com_M_Sel_Btn_Text04_02_00`, `_04..12` + `Com_M_Sel_Plate_Text04_02_02..08` @ **5240** | Zhoumaru `NCommonMSel(8).check`: **Edit Profile Card** / Edit Design (Front Side) / Edit Display (Back Side) / Attach Photo (Back Side) / Edit Message (Back Side) / Find Exchange Partner / Join Direct Exchange / Edit / Select Profile Card / Apply Sticker. Fits the 5240 zopfli slot without hard glyphs. `deploy_msel_menus_en.py` |
 | Girlfriend Introduction / Double Date rows | ETC1A4 `Com_M_Sel_Btn_Text04_01_07..10` @ **5241** | Zhoumaru: **Introduce Girlfriend** / **Get Introduced** / **Find Couple** / **Join Double Date** |
 | Girlfriend Comm. white header `カノジョ通信` | ETC1A4 MultiWin `Text04_01_00` (+ `01_01`) @ **5237** + A8 plate `Plate_Text04_01_01` @ **5241** | **Heart to Heart** — see **§12.4.1**. Home-menu row `Btn_Text04_01_01` is the same wording. Loading hang was Azahar `OpenLinkFile` — **§10.1**. |
 | Business Card submenu | A8 Text04_02 @ **5240** | Deployed (header + My/Friends/Direct Exchange/StreetPass) |
@@ -659,7 +663,7 @@ Texture dump (`Utility_DumpTextures`) floods `Texture size (1x1) is not multiple
 | Select Save Data **表面 / 裏面** toggle | ETC1A4 `B_Card_b_btn_lite` @ **5238** (highlight `B_Card_b_btn_on`, pill `B_Card_b_btn_base` stay) | **Front Side / Back Side** — Zhoumaru `NCommonIcon.check`. Last-writer on **5238** after Restore Default so the softkey chain cannot drop it. `tools/deploy_card_side_btn_en.py` |
 | Friends list sort `受信日時` | LA8 `Flist_Txt03` @ Card **4152** | Deployed (`Received Date`; Zhoumaru `Card.check` master as LA8. fmt 3 is LA8, so the old "yellow key / cyan ink" read was LA8 bytes decoded as RGB565 and shipped a 1-bit slab) |
 | Mail sort popup `並べ替え方法` | ETC1A4 `Mail_PopTxt04` / `05` + RGBA4444 Cancel @ Mail **5207** | Deployed (`Sort Method` / Timestamp·Sender·Lock / `Cancel`; Heisei self-render — `deploy_mail_sort_en.py`; not Zhoumaru) |
-| Save-card field labels `名前` / `カノジョの名前` | RGBA4444 `B_Card04_txt01` / `txt06` @ Card **4152**, **128×28** | **Name** / **Girlfriend's Name** on the card field list. The two-bar pink screen is a different draw — see **§12.4.5**. A blank folder from the main menu is `FUN_0014ed0c` — **§12.4.6**. |
+| Save-card field labels `名前` / `カノジョの名前` | RGBA4444 `B_Card04_txt01` / `txt06` @ Card **4152**, **128×28** | **Name Display** / **GF's Name** (Zhoumaru, same face as the other Edit Display (Back Side) rows; 本名 / HN toggle `Bc_04_b_btn1_lite` fitted to the pill). The two-bar pink screen is a different draw — see **§12.4.5**. A blank folder from the main menu is `FUN_0014ed0c` — **§12.4.6**. |
 | Business Card field-label stickers `名前` / `呼ばれ方` / `出身地` / `呼び方` / `カノジョの名前` | ETC1A4 `Seal_T000`–`T004`, **160×64**, one per package `ExCardCommonT000..004.arc` @ **4315–4319** | **Name / She Calls Me / Hometown / I Call Her / Girlfriend's Name**. Vanilla plate with the tab rows re-interpolated over the old glyphs (the Chinese-patch PSDs have seams), DF Chubu Maru Gothic W7 in each sticker's ink + pale halo. `tools/render_card_seal_labels_en.py` → `assets/images/ExCardCommonT00N/timg/`, baked by `pack_images`. `Seal_T005`+ are award/play-style badges, still JP |
 | Profile header + field labels | A8 `Com_M_Sel_Plate_Text01_00_00` @ **5246** + RGB565 atlas `Profile_Info_Profile_t` @ **5252** | Header **Profile** — see **§12.4.2**. Field labels Heisei W5 size 15 2× AA + vanilla chroma ramps (Last Name / First Name / Birthday / M·D / Blood / Hometown). Order is the JP fields (姓 then 名), not Western — **§12.4.4**, `tools/deploy_profile_en.py` |
 | Profile Written/Called names | RGB565 `Profile_Info_Call01_t` @ **5252** | Deployed (`Last Name` / `First Name` / `Written` / `Called`; chroma AA, not 1-bit) — **§12.4.4**, `tools/deploy_profile_en.py` |
@@ -906,7 +910,7 @@ The setter at `0x001ff868` also sets each text object's per-glyph spacing (`+0x1
 
 #### 12.4.5 Save-card name labels vs the two-bar plate (2026-09-22)
 
-`B_Card04_txt01` / `txt06` @ Card **4152** are the card field list (名前 / カノジョの名前, 128×28 RGBA4444). Heisei **Name** / **Girlfriend's Name** is spliced there (`tools/deploy_card_name_labels_en.py`). The field row itself is `Lyt_B_Card04_btn`: `Vis_White_Base` and `Vis_com_btn_m_00`–`_08` are stored with pane flag bit 0 clear. That flag is set by the card deploy, and it is not the folder page.
+`B_Card04_txt01` / `txt06` @ Card **4152** are the card field list (名前 / カノジョの名前, 128×28 RGBA4444). Heisei **Name** / **Girlfriend's Name** is spliced there (`tools/deploy_card_name_labels_en.py`). The field row itself is `Lyt_B_Card04_btn`: `Vis_White_Base` and `Vis_com_btn_m_00`–`_08` are stored with pane flag bit 0 clear, and they must stay clear. `Lyt_B_Card04_btn` is the **Edit Display (Back Side)** ON/OFF list: six rows under `Anm_Btn_P01` (page 1) and three under `Anm_Btn_P02` (page 2); the game shows the current page's rows itself. The card deploy used to force all ten visible (chasing the main-menu Name Card, which is not this layout — §12.4.6). That drew page 2's labels over page 1 and every ON/OFF tap data-aborted (FAR `0x4`, PC `0x6C2FD0`, LR `0x6C7198`). The deploy now clears the bit (`hide_field_row`), which also repairs a bake that still carries the flip.
 
 FileSelect **5152** has two `Pic_Dsel_data` panes. `Pts_Dsel_Data` is the live one: `MenuDSelData.dmst` plays `Pts_Dsel_Data_Tag_Act00..02` and swaps the BCLIM:
 
@@ -930,27 +934,21 @@ Next step for this screen: GPU-dump the two bars and match the texture. Do not t
 | Ink | Gray `(48,48,48)` + alpha. The pane tints it blue. Same header ink `(68,68,68)` |
 | Placement | Glyphs sit in the top 16px, left pad **x≈13**. Centered header text would land in the value field |
 
-**Zhoumaru `Card.check` is the wrong master**
+**What shipped (2026-11-27)**
 
-| Stem | PNG |
-|------|-----|
-| `B_Card04_txt01` | **Last Name** — that is 苗字, not 名前 |
-| `B_Card04_txt06` | **Girlfriend's Name**, but the glyphs run to the sheet edge |
+These labels are the **Edit Display (Back Side)** rows. Zhoumaru `Card.check` paints all nine (`txt01..09`) in one face, ink `(51,51,51)` and left edge x≈10. The current pack's `txt01` reads **Name Display** (an older pack read Last Name) and `txt06` reads **GF's Name**. `tools/deploy_card_name_labels_en.py` ships both, so the two rows match the other seven. The earlier Heisei W5 render (`render_tab_label`: gray `(68,68,68)`, x=13, a different face) stood out next to them and is now only the fallback when a master is missing.
 
-**What shipped**
+The 本名 / HN toggle `Bc_04_b_btn1_lite` (126×44 RGBA4444) keeps Zhoumaru's "Full Name / Username" glyphs, but that master spans x 6–54 and 70–120 and runs past the pill. `fit_toggle` splits it at the widest gap, scales both words by the same factor (~0.85) to fit 42 / 44 px, and centres them on the ON / OFF columns (x 34 / 83), the same centres as `B_Card04_b_btn_lite`.
 
-`render_tab_label` in `tools/deploy_card_name_labels_en.py`: Heisei W5 size 15 on a **16px** strip (same core as Heart to Heart / Profile), 2× bilinear, ink `(68,68,68)`, alpha peak-normalized, **left-aligned** at x=13, strip pasted at the top of the 128×28 sheet. **Name** lands about x 13–48. **Girlfriend's Name** fits at that size (about x 13–119, gh ~13) so the bar copy stays the full phrase. Live Card.arc, after `deploy_card_flist_en.py`, so Received Date stays.
-
-Redeploy: `python tools/deploy_card_name_labels_en.py` (bake + Azahar). Fully quit Azahar so LayeredFS reloads.
+Live Card.arc, after `deploy_card_flist_en.py`, so Received Date stays. Redeploy: `python tools/deploy_card_name_labels_en.py` (bake + Azahar). Fully quit Azahar so LayeredFS reloads.
 
 **Do not**
 
-1. Pack Zhoumaru txt01 — it says Last Name.
-2. Center the string on the 128px sheet.
-3. Start the renderer at 28px tall (glyphs would outgrow the header bars).
-4. Shorten to "Her Name" while size 15 still fits the sheet.
-5. Treat this card list as the pink two-bar screen. That screen is a folder-tab (see above), not `Pic_Font` on `Lyt_Com_DataPlate`.
-6. Flip `Vis_` on **5208** / **5152** / **4152** to bring back the main-menu Name Card. That page is the `FUN_0014ed0c` setup branch — **§12.4.6**.
+1. Mix Heisei renders into this row set while Zhoumaru masters exist.
+2. Ship the raw Zhoumaru toggle — the words overflow the pill.
+3. Force the `Lyt_B_Card04_btn` `Vis_` panes visible (page 2 draws over page 1 and ON/OFF crashes; see above).
+4. Treat this card list as the pink two-bar screen. That screen is a folder-tab (see above), not `Pic_Font` on `Lyt_Com_DataPlate`.
+5. Flip `Vis_` on **5208** / **5152** / **4152** to bring back the main-menu Name Card. That page is the `FUN_0014ed0c` setup branch — **§12.4.6**.
 
 #### 12.4.6 Main-menu Name Card stays an empty folder (2026-09-22)
 
@@ -1201,7 +1199,7 @@ Budget after lossless zopfli of Konami (~2875) + ProductionLogo (~8021) + 16×16
 | `src/patch_code.py` | code.bin patches (incl. CesaLogo skip 400×400 stub quad @ `0x0016ED80`) |
 | `src/patch_message_speed.py` | Options 18/12/6/0 → **5/3/2/0**, TalkWindow 40/70/90/110/220 → **10/20/35/60/120** ms/glyph, tick `min` vs table @ `0x0013B718` |
 | `tools/render_cesa_en.py` | EN CESA 240×400 + companion 240×320 PNG: NLPPPATCH Heisei Gothic (**§12.7**) |
-| `src/dialog_wrap.py` | At script inject: swap glyphs the dialog font lacks, then break English lines at spaces before the game's 30/28-column wrapper cuts a word (**§24.1–24.2**) |
+| `src/dialog_wrap.py` | At script inject: swap glyphs the dialog font lacks, then break English lines at spaces before the game's 30/28-column wrapper cuts a word or a choice runs off the screen past 26 (**§24.1–24.2**) |
 | `src/patch_bonus_digits.py` | BONUS! popup Riches amounts in ASCII digits (name-input step 25, **§24.8**) |
 | `src/patch_profile_caret.py` | Profile name caret sits after the centered text: `center + 3.5 × (cells + 2)` (name-input step 26, **§17.10**) |
 | `tools/translate_heroines_gemini.py fix-pronoun` / `fix-address` | Redo Gemini lines that kept `●` or name the heroine where English says "you" (**§24.3–24.4**) |
@@ -1270,7 +1268,7 @@ When RE discovers something durable, update **both** this file and the relevant 
 
 ### 13.3 Third-party stack (what EngPatcher actually invokes)
 
-Full fan-facing credits: root [`README.md` Credits](README.md#credits). Summary for RE / tooling:
+Full fan-facing credits: root [`README.md` Credits](../README.md#credits). Summary for RE / tooling:
 
 | Tier | Components |
 |------|------------|
@@ -1757,7 +1755,7 @@ SD layout (ID0/ID1 are console-specific):
 
 ### 16.7 Skip “No SpotPass data found.” without BOSS (2026-09-20)
 
-Boot nag is **not** Enoshima. The string is TRB STRI **4808**, pack **`0x1901`** slots **`0x1e6` / `0x1e7`**. Overlay translation is blanked (`" "` in `translations.json`) so leftover `0x2b61` call sites cannot print it. TitleUI ctor pane stays msgid **`0x2b61`** (STRI **4808**, blanked). Title init state 8 creates layout 49 (title attract) and skips the apply-done wait; hiding `+0x90` first, skipping that create, or stubbing `FUN_00443cd8` at the function itself left a blank boot. Overlay states 1–5 stay, including state 1 show `bl FUN_00443cd8` (`+0x90` cafe overlay). `FUN_0014ed0c` is the main-menu Name Card operator and the save/boot DATA apply. State 1 `+0x85==0` still `beq 0x14EEC8`, which fades in the card panes and the pack `0x9d00` slot `0xc` help (“You can create your Name Card…”). Retargeting that `beq` to `0x150658` left Name Card as an empty folder (**§12.4.6**). The `mov` at `0x14EFE8` goes to state 2 (right-hand bars) instead of state 22, so the DATA apply chain stays idle. Overlay 24–31 / 41–42 idle-stay at `0x150658`. Parent helpers still opened the same chrome from Communication Settings: `FUN_0014b890` `beq 0x14B988` MultiWin (state 2), `FUN_0014e648` `beq 0x14E808` pack `0x9d01` slot 4 DrawText (state 8), and state 3 `blne FUN_00255a18` idx `0x16`. Those three sites now skip. **Communication Settings DATA** is `CommunicationOptionUIOperator` `FUN_0010ef5c`, not `FUN_0014ed0c`. State 3 pack `0xd201` DrawText r1=#2 (ERROR chrome, blanked body) is skipped. Overlay show/wait helpers stay vanilla. TitleUI state 2 no longer stays on `FUN_0026c9ac==0`. Ghidra: `FUN_0059a010` is a **heap-arena stats** fill, not DrawText. Boot UI `FUN_000ea254` state 0 always binds slot `0x1e7` through `FUN_002626e8` → `FUN_004b119c` onto the sentence pane, then **shows** with `FUN_004b17b0(pane, 0x2b61)` (`0x000EA2DC`, also `0x5FDDC` / `0x60470`), then **opens** the warning layout via `FUN_000ea964` (id `0x3074`). Blanking the TRB leaves that window empty. A later SysPopup is `FUN_00319320` @ **`0x000EED44`** (slot `0x1e6`). Tick `+0x46 = 4` is a separate idle flag.
+Boot nag is **not** Enoshima. The string is TRB STRI **4808**, pack **`0x1901`** slots **`0x1e6` / `0x1e7`**. Overlay translation is blanked (`" "` in `translations.json`) so leftover `0x2b61` call sites cannot print it. TitleUI ctor pane stays msgid **`0x2b61`** (STRI **4808**, blanked). Title init state 8 creates layout 49 (title attract) and skips the apply-done wait; hiding `+0x90` first, skipping that create, or stubbing `FUN_00443cd8` at the function itself left a blank boot. Overlay states 1–5 stay, including state 1 show `bl FUN_00443cd8` (`+0x90` cafe overlay). `FUN_0014ed0c` is the main-menu Name Card operator and the save/boot DATA apply. State 1 `+0x85==0` still `beq 0x14EEC8`, which fades in the card panes and the pack `0x9d00` slot `0xc` help (“You can create your Name Card…”). Retargeting that `beq` to `0x150658` left Name Card as an empty folder (**§12.4.6**). The `mov` at `0x14EFE8` goes to state 2 (right-hand bars) instead of state 22, so the DATA apply chain stays idle. Overlay 24–31 / 41–42 idle-stay at `0x150658`. Parent helpers were thought to open the same chrome from Communication Settings: `FUN_0014b890` `beq 0x14B988` MultiWin (state 2), `FUN_0014e648` `beq 0x14E808` pack `0x9d01` slot 4 DrawText (state 8), and state 3 `blne FUN_00255a18` idx `0x16`. All three are vanilla again. The two MultiWin binds are the Name Card bars. `FUN_0014e648` (only caller `0x14FF40`) is Profile Card → Edit Message: the slot 4 window is its notice popup (`MenuCComPopupUISequence`, `0x207b74`), and its OK resumes the input kit (`0x2566b4`) and sets `+0x810` so editing starts. Skipped, Edit Message showed an empty keyboard grid (pager 0/0) with dead Back/OK (2026-11-27). **Communication Settings DATA** is `CommunicationOptionUIOperator` `FUN_0010ef5c`, not `FUN_0014ed0c`. State 3 pack `0xd201` DrawText r1=#2 (ERROR chrome, blanked body) is skipped. Overlay show/wait helpers stay vanilla. TitleUI state 2 no longer stays on `FUN_0026c9ac==0`. Ghidra: `FUN_0059a010` is a **heap-arena stats** fill, not DrawText. Boot UI `FUN_000ea254` state 0 always binds slot `0x1e7` through `FUN_002626e8` → `FUN_004b119c` onto the sentence pane, then **shows** with `FUN_004b17b0(pane, 0x2b61)` (`0x000EA2DC`, also `0x5FDDC` / `0x60470`), then **opens** the warning layout via `FUN_000ea964` (id `0x3074`). Blanking the TRB leaves that window empty. A later SysPopup is `FUN_00319320` @ **`0x000EED44`** (slot `0x1e6`). Tick `+0x46 = 4` is a separate idle flag.
 
 `src/patch_spotpass_skip.py` hides `FUN_000ea254` ctor layout `+0xa8` then dismisses to state 7 (`0x001EA6C4`) so the empty warning window does not stay up, NOPs `bl FUN_004b17b0` (message id `0x2b61` → slot `0x1e7`) and the `bl FUN_004b119c` pane binds, turns state 4’s tail `b FUN_004b17b0` @ `0x000EA628` into `bx lr` (BL NOPs miss this; `FUN_000ebe0c` still jumped here after `FUN_000ea964` returned), retargets `FUN_000ebe0c` away from applying-wait (`NOP bl FUN_000eb3bc`, `mov r1,#1/#3/#4` → `#7`), skips TitleUIOperator’s `+0x8c` fail flag and pack `0xd201` DrawText (`“Failed to apply SpotPass data.”`), NOPs `bl FUN_00319320` @ `0x000EED44` (keeps `strb [obj,#0x5a]=1`) then **does not** enter applying-wait state 6 (`mov r1,#6` → `#7`, jt6 → hide/dismiss), NOPs boot-UI applying-layout *call sites* of `FUN_00443cd8` (the helper itself stays vanilla), then **hides `+0xd0` and always returns** from `FUN_0062fa8c` wait *sites* (`r0!=0` used to fall through to pack `0x1901` “Applying SpotPass…” DrawText — forcing done as 1 *caused* the spinner), turns TitleUIOperator apply states 6/7 / 0xA–0xC / 0xF into hide `+0x90` then `+0x5c=0` (state 1 still shows `+0x90`; title-init state 8 skips `FUN_00443e18` / `FUN_00196b7c`, releases the home-jump lock that state 1's show already took (`0x2C6CE0` drains `+0x10` and calls `FUN_0059a824` when overlay `+0x4c` is set; the `FUN_00443e18` poll that used to do this is skipped, and state 15 no longer runs), and runs `FUN_00195fa4`; `FUN_0014ed0c` DATA kick then idle-stays so state 41 pack `0x9d01` slot `0x10` DrawText never runs), skips FUN_004b2574 type-2 SysPopup slot `0x1e5` (`beq` @ `0x4B2634` → epilogue, not the 0x4B2660 join that still popped), turns the type-2 `beq` @ `0x0011021C` into `b`, still NOPs leftover `bl FUN_0059a010` in NetDlTaskManager, retargets the NetDl state-0 jump table (`0x00709708` → `0x00709734`), and changes the imm to `#0` so a missing CDN stays idle. Ships in `deploy_name_input_en.py` / `release/name_input_code.bin` **and** `--deploy-azahar`. **Verified 2026-09-22 Azahar A:** cafe title attract returns; applying/no-data may flash once from leftover TitleUI, then in-game reset stays clean. State 1 still shows `+0x90`. That show takes the home-jump lock (`0x008ab420+0xc`) and the paired sleep count (`+0x10`) and sets overlay `+0x4c`. Vanilla state 8 waited in `FUN_00443e18`, which released both; state 15's `FUN_0059a824` @ `0x2C7188` released state 8's own extra increment. The wait is skipped and state 15 never runs. NOP'ing only `FUN_0059a7c4` @ `0x2C6540` left the show's lock held, so a HOME press was cancelled and the system drew the crossed-out icon. State 8 now branches to `0x2C6CE0`, which drains `+0x10` and decrements `+0xc` when `+0x4c` is set, and the following `bl FUN_0059a938` is a NOP so the sleep count is not taken again. That release covers the title overlay. The crossed icon stayed on every screen until **§16.8.1**. Watcher / city / meal tables are applied by **§16.8** (embedded NsData), not by this skip. Enoshima is already on-cart (script `t146`) and uses extra data `00000f4e`, not boss `00000321`.
 
@@ -2241,6 +2239,15 @@ The Profile form (`Lyt_Prf_Info_Profile`, `Tex_Profile%02d`, class around `0x247
 
 Do not confuse this with `FUN_0023c040` (the class with `Tex_Check%02d`, `Lyt_Prf_Info_Check`). That is the confirm sheet's caret: row 4 is Username, edited live from `0x34ee50`. It uses `rowLeft + 14n` and is left as vanilla. A first attempt (2026-11-14) rewrote it by mistake and the Profile caret did not move. Other `Pts_Prf_Cur_Moji` users: Called lists `0x244144` / `0x244ac4`. Tests: `tests/test_patch_profile_caret.py`.
 
+### 17.11 Empty grid on Profile Card Edit Message is not a keyboard bug (2026-11-27)
+
+Symptom: Profile Card → Edit Message (Back Side) showed the ML grid as an empty checkerboard, pager **0/0**, Back/OK dead. Tapping Symbols filled it. The input kit was fine. `CardUIOperator` (kit at `op+0x814`) opens the kit on load, then `FUN_0014e648` shows a notice popup (pack `0x9d01` slot 4), suspends the kit (`0x256214`), and on OK resumes it (`0x2566b4`) and sets `+0x810`. Only then do the kit ticks run. `patch_spotpass_skip.py` had retargeted that popup's `beq` (`0x14E7B0`), so editing never started. It is vanilla again (**§16.7**).
+
+Three keyboard patches (sync after open, sync after resume, press the highlighted Btn_ML button) changed nothing, because none of that code ran. What found it:
+
+- **Log markers.** A throwaway `code.bin` in A's `exefs/` hooked kit open / sync / suspend / resume / `RedrawKeyboard` with `svc 0x3D` (`OutputDebugString`) and a **negative** length `-lr`. Azahar logs `OutputDebugString called with invalid length -N` at Warning, which the default `*:Info` filter shows, so `N` is the caller's VA. Only open (`0x24FF30`) and sync (`0x24E6DC`) appeared: no suspend or resume.
+- **Vanilla split in A.** Vanilla `img.bin` with patched code stayed broken. Vanilla code worked (popup, filled grid, Back/OK). That put the cause in `code.bin`. `tests/snapshots/code_patch_map.json` then showed which steps touch the Card handler (`0x14D000`–`0x151400`).
+
 ---
 
 ## 18. Azahar a/b + CIA input policy (2026-08-31)
@@ -2456,7 +2463,7 @@ python tools/ingest_pack.py path/to/nlpp-contrib.json --apply
 
 Dry-run is the default. `--apply` writes a changed line only when that repo dialog is still the Japanese baseline. A line that already has other text (shipped English) is a conflict and is left alone. `--force` replaces conflicts. A nickname-token multiset change on a line the volunteer changed, a drop in `※` or `▼`, or an edit to a circle / punctuation placeholder rejects the item and writes nothing. A line that already equals the shipped file is not a new token edit. A `●` count change warns and still applies.
 
-A changed line wider than the game draws warns and still applies: 30 columns in the talk window, 28 on a choice button, counted as `dialog_wrap.columns` counts them (ASCII 1, anything else 2, name markers at their budget). After `--apply`, run `python tools/audit_dialog_width.py <stem>` and re-break or shorten each listed line in the merged script before committing. The same audit runs when a review lands in `assets/script_contrib/` or a stem joins `proofread.json`. Older shipped text in stems nobody is adding is left alone; inject re-wraps it at spaces. The Scripts kit warns on every too-wide line and blocks Save only on lines the volunteer edited.
+A changed line wider than the game draws warns and still applies: 30 columns in the talk window, 26 on a choice button (§24.1), counted as `dialog_wrap.columns` counts them (ASCII 1, anything else 2, name markers at their budget). After `--apply`, run `python tools/audit_dialog_width.py <stem>` and re-break or shorten each listed line in the merged script before committing. The same audit runs when a review lands in `assets/script_contrib/` or a stem joins `proofread.json`. Older shipped text in stems nobody is adding is left alone; inject re-wraps it at spaces. The Scripts kit warns on every too-wide line and blocks Save only on lines the volunteer edited.
 
 Writes go to `assets/scripts/<stem>.xml` when that file exists, and to every matching `rebuild_dbin2/<pack>/<stem>.dbin2`. A stem Gemini already translated (Nene `a*` or Rinko `k*`) is not written back onto `assets/gemini_heroines/` or `rebuild_dbin2`. That review goes to `assets/script_contrib/` (`xml/<stem>.xml` and `dbin2/<pack>/<stem>.dbin2`). `script_inject.py` ships a contributor file whenever it is present, ahead of the optional Gemini pass and ahead of the community file. Review the diff, then bake / Drop CIA. This command does not bake. SMS proofreads are not part of this pack; a reviewed `assets/sms_contrib/maildic_*.en.xml` is only read at SMS splice time.
 
@@ -2832,11 +2839,13 @@ The talk window and the choice buttons wrap their text in `FUN_005bf750` (file `
 
 **Choice detection.** An SDL2 command whose `value0` is `0x0001NNNN` with an empty value list names dialog NNNN as a choice option (k142 `まあいいか` / `自分でやれって` are `0x10007` / `0x10008`). Talk commands (`0x24000`/`0x24002`) carry the index as `N << 16` instead. On vanilla this finds ~13,800 options, almost all one line of ≤28 columns; the few longer hits are debug strings (`【DEBUG】…`, `※未使用`).
 
-**Fix:** `src/dialog_wrap.py`, called from `script_inject._copy_script` for every shipped `.dbin2` (CIA and LayeredFS). A dialog the game would cut (a line past its width) is re-flowed at spaces: 28 for choice options, 30 for talk. Name marks count at a budget (`NAME_COLUMNS` 10, Kobayakawa; month 9, day 4, weekday 9, time 8; other marks 16). Hand hyphenation (`spring- \ntime`) joins back to `spring-time`. Dialogs with kana or kanji are left to the game's kinsoku. Unchanged files keep their bytes; source XML / `rebuild_dbin2` are not edited.
+**Fix:** `src/dialog_wrap.py`, called from `script_inject._copy_script` for every shipped `.dbin2` (CIA and LayeredFS). A dialog the game would cut (a line past its width) is re-flowed at spaces: 26 for choice options (`CHOICE_COLUMNS`, see below), 30 for talk. Name marks count at a budget (`NAME_COLUMNS` 10, Kobayakawa; month 9, day 4, weekday 9, time 8; other marks 16). Hand hyphenation (`spring- \ntime`) joins back to `spring-time`. Dialogs with kana or kanji are left to the game's kinsoku. Unchanged files keep their bytes; source XML / `rebuild_dbin2` are not edited.
 
 A nickname longer than that budget, or a line this pre-wrap did not see, still reaches `FUN_005bf750`. `src/patch_dialog_break.py` (in `deploy_name_input_en.py`) makes the overflow walk back to the previous ASCII space and break there. Japanese lines have no ASCII space, so they keep kinsoku. The cave is `0x0068FEE4`, in the RX pad after the strcat-raw cave (`0x0068FDB4`–`0x0068FEE4`) and before the camera-defaults cave.
 
 Checked on the Gemini-on A deploy: 434,213 talk lines and 12,685 choice buttons, zero words cut.
+
+**Choice buttons show 26 columns, not 28 (2026-11-27).** The game breaks a button at 28, but the button art runs off the right edge of the bottom screen. On hardware k142's 28-column "Head straight to the library" and "Maybe she's in her classroom" showed as "…librar" and "…classroc": column 27 clipped, column 28 gone. The font is not the cause: FNTB 5371 advances ASCII 7 px and every full-width glyph 14 px (5370: 6 / 12), so 28 letters and 14 kanji are the same width. `dialog_wrap.CHOICE_COLUMNS` is 26 (`GAME_CHOICE_COLUMNS` 28 is the game's break); the audit, `ingest_pack`, and the Scripts kit Save gate use 26. A scan before the change found ~195 shipped choice lines at 27–28 columns; inject now re-breaks them onto a second line.
 
 **Not fixed (needs shorter text):** ~190 choice options wrap to 3+ lines (a button visibly holds 2), and ~1,400 talk boxes reach 6–8 lines where Japanese never needs more than 5. Both are long source lines, mostly Gemini.
 
@@ -2909,5 +2918,371 @@ LayeredFS copies of the main TRB and config (Azahar A, Azahar B, and `%AppData%\
 
 ---
 
-*Last updated 2026-11-06 — generated-choice needles `▲生成選択肢Ｎ▲` stay Japanese (§24.10). 2026-10-29 — dialogue fit, font glyphs, `●` and "you" Gemini passes, To-Do art/titles, credits, BONUS! digits, Dixie's (§24). 2026-10-23: Drop Gemini opt-in now covers Nene `a*`, Rinko `k*`, and SMS (§15.6, §19.1, §19.4). Contributor dialogue still wins and leaves `assets/gemini_heroines/` untouched. fmt 3 packs as LA8 (§5.1); English mini-game `.l2mgtex` screens (§12); My Camera Select tab and Restore Default with a Yes/No confirm; Communication Settings (StreetPass without the terms check, SpotPass row hidden); Called-name romaji lookup (§17.8); US date order and AM/PM on the home clock. Player marks `▲苗字▲` / `▲名前▲` still draw themselves (§23). Workbench ingest is still planned, not built (§20). Still `v1.0.0-rc5.4` / CIA title version 9. UI PNG masters **1765** mapped (**101 / 101** folders) / **564** chrome. Dialogue scripts **522 / 578 (90.3%)** with the Gemini machine pass; SMS machine pass **1822 / 1822**, off unless Drop opts in. The gold bake file stays Japanese.*
+## 25. Patcher operations reference (moved from the root README, 2026-11-27)
+
+The root `README.md` now covers only getting started and common problems. The build detail that used to live there is here.
+
+### 25.1 What Drop CIA does
+
+Drop in a **decrypted** dump (`.cia` or `.3ds` / `.cci`) and it will:
+
+1. **Verify** the dump (SHA-1) before touching anything
+2. **Wipe `out/`, `release/`, and `cache/`** completely, then recreate them empty. That deletes the previous CIA, logs, `out/extdata_backup/`, gold bake, TRB overlay, name-input `code.bin`, the vanilla RomFS extract, and the PNG pack cache. The A/B Azahar copies in `ab_test/azahar_instances/` are left in place. `python src/patch_cia.py` on its own does not do this wipe
+3. **Reject encrypted dumps** — decrypt yourself first (GodMode9, Batch CIA 3DS Decryptor, etc.)
+4. **Inject English scripts** — layered: contributor reviews in `assets/script_contrib/` (always, when present), Manaka `t*` + common `p*` from `rebuild_dbin2/`, plus community ~28% Rinko/Nene stems (ex-NLPPATCH, also in `rebuild_dbin2/script/`; see `assets/nlppatch/`) via `src/script_inject.py`. After the gold-bake question, Drop asks **Include Gemini Nene, Rinko, and SMS?** The default is no, which keeps the community Nene and Rinko layer and Japanese phone messages. Answering yes sets `NLPP_INCLUDE_GEMINI_NENE=1` and injects the unreviewed machine pass for both routes, plus SMS, from `assets/gemini_heroines/`. A contributor file for a stem wins over that Gemini copy.
+5. **English heroine names** — rewrite dialog tokens (`▲高嶺＊＊▲` → `Takane`, etc.) and patch UI name tables in `textresource_resident_jpn.trb` / `img.bin`
+6. **Inject Profile name-input `code.bin`** from `release/name_input_code.bin` when present (romaji keyboard, Called-name list, Message Speed, US date order, AM/PM on the home clock, title-loop guard, My Camera Restore Default, Communication Settings StreetPass). Older single-pane `--patch-code` is still available and is **not** this stack
+7. **Inject gold UI** from `release/bake_img.bin` when present (PNG pack + menu chrome + English mini-game screens + CESA + day-counter). Phone-message bodies in that bake stay Japanese. The Gemini yes above splices English SMS into a copy of `img.bin` instead of replacing the published bake.
+8. **Apply TRB overlay** from `release/romfs_overlay/` when present
+9. **Rebuild** a decrypted **CIA** for FBI / Azahar / Citra (even when the input was `.3ds`) at `out/NewLovePlusPlus-EN.cia`. A Luma LayeredFS folder is **not** built ([`layeredfs-investigation.md`](layeredfs-investigation.md))
+10. **Clean** `out/` to the CIA + `log.txt` (SpotPass Watcher #28 is baked into `code.bin`)
+11. **Append a PATCH SUMMARY** to `out/log.txt` (same file as the image-pack report and gold-rebuild summary; `--no-log` / `NLPP_NO_LOG=1` to skip)
+
+| Included assets | Approx. count |
+|-----------------|--------------:|
+| Finished dialog scripts (XML → `.dbin2`) | 230 XML in `assets/scripts` → 753 `.dbin2` across `NLP_01` / `NLP_02` / `script` |
+| Unique EN UI PNG masters (`IMAGE_MAP`) | **1765** in **101 / 101** folders |
+| Chrome subset (site “UI textures”) | **564** in **25 / 25** folders |
+
+PNG counts are **audited English masters present** (deduped by stem under `assets/images/`, prefer `.check`; recounted 2026-10-20). Not a percent of every BCLIM in vanilla `img.bin`. Chrome = the 25 folders `tools/export_progress_metrics.py` posts as UI textures. Full mapped pack is what gold bake packs. All 101 `IMAGE_MAP` keys have an asset folder (`intro111` / `intro203` / `intro304` are sparse dumps).
+
+Title ID: `00040000000F4E00`
+
+### 25.2 Why this rebuilds a CIA
+
+Most 3DS mods ship as a Luma LayeredFS folder. You copy the changed files to `sdmc:/luma/titles/<titleid>/`, the stock install or cartridge stays untouched, and a bad mod is removed by deleting the folder. That became the usual path because a lot of games store textures and text as loose RomFS files, a public mod page can host those files without hosting the game, and rebuilding a CIA means unpacking the RomFS, rebuilding its hash tree, and reinstalling through FBI.
+
+This project started from the other problem: images, dialog, and `code.bin` each had their own patch, and nothing required them to be the same game. Copying one of them left English names and script on Japanese menus. Drop CIA injects the gold `img.bin`, the script and TRB overlay, and `name_input_code.bin` together, and it stops if the bake is missing instead of emitting that half-English title. A LayeredFS folder of whichever piece you happened to have would still have been those separate routes.
+
+The English release is also its own installable title, which a loose overlay does not produce.
+
+- **HOME menu, region, and product code live in the CIA.** Vanilla shows ニューラブプラス＋, region Japan, product code `CTR-P-BLPJ`. LayeredFS does not rewrite the SMDH or the NCCH header. The rebuilt CIA sets the English title **New Love Plus+**, a USA region lock by default, and product code `CTR-P-BLPE`. The title ID stays `00040000000F4E00`, so existing saves still match. Other regions: `--cia-region japan|europe|free`.
+- **Menus are one archive.** UI chrome sits inside `img.bin` (about 680 MB), so a LayeredFS copy of the English UI is still that whole file. Drop CIA deletes `release/` at the start of every build and packs a new `release/bake_img.bin` before inject.
+- **FBI, Azahar, and Citra install a CIA.** A dropped `.3ds` / `.cci` is rebuilt into the same CIA at `out/NewLovePlusPlus-EN.cia`. Drop CIA no longer writes a Luma LayeredFS folder, because it white-screens on real hardware ([`layeredfs-investigation.md`](layeredfs-investigation.md)).
+
+The git repo still does not contain a dump. You bring your own decrypted CIA or `.3ds`. `release/bake_img.bin` and the finished CIA are generated on your machine (or fetched as a bake by collaborators) and are not committed.
+
+### 25.3 Sharing a build (skip the cold PNG pack)
+
+`release/bake_img.bin` is **gitignored** (too large for GitHub). Assets under `assets/` **are** in the repo.
+
+**Preferred:** push/merge to EngPatcher **`main`** → **nlpp-gold-maker** Ubuntu runner builds `release/` and updates GitHub Release tag `gold`. See [`infra/README.md`](../infra/README.md). Collaborators:
+
+```bash
+python tools/fetch_release_bake.py --tag gold
+# default repo: czyrustuazon/nlpp-gold-maker
+# or: set NLPP_GITHUB_REPO=other-owner/nlpp-gold-maker
+```
+
+Manual handoff still works:
+
+1. Clone / zip this repo (includes `assets/`, scripts, tools).
+2. Also give them your finished **`release/`** pack:
+   - `release/bake_img.bin` — English UI bake
+   - `release/romfs_overlay/` — TRB overlay
+   - `release/textresource/` — optional but useful
+3. They supply **their own** matching dump.
+
+Running the drop bat deletes that copied `release/` and packs again from `assets/`. To inject a bake already on disk, run `python src/patch_cia.py` (that command does not wipe `out/` or `release/`).
+
+Do **not** ship the game dump, `cache/`, `out/`, or `*.bak_pre_*` sidecars. CIA patching stays on **Windows**.
+
+### 25.4 Gold bake on every Drop CIA
+
+**Drop CIA wipes `out/`, `release/`, and `cache/` first,** then downloads the published GitHub gold bake. If that Release is missing or GitHub cannot be reached, it packs from this tree and re-extracts a full RomFS (`Plus/` included) from the dropped ROM. `PATCHER_RELEASE` is **`v1.0.0-rc5.4`** on main. `CIA_TITLE_VERSION` is **9**. `NLPP_USE_PACK_CACHE` does not survive that wipe. `set NLPP_SKIP_GOLD_FETCH=1` skips the download and packs locally. `set NLPP_REUSE_BAKE=1` skips the stamp check on a leftover local bake. `rebuild_bake_img.py --skip-pack` does **not** refresh the PNG fingerprint when PNGs changed, and it does not wipe `out/`, `release/`, or `cache/`.
+
+The drop bat then runs:
+
+```bash
+python tools/rebuild_bake_img.py --rom path\to\game.cia   # or .3ds / .cci
+```
+
+That regenerates bake + TRBs from sources. A cold pack is typically **about 40 minutes to 2 hours**, depending on hardware (historically ~16h sequential zopfli). Empty-block-first + `--pkg-workers` + zopfli undershoot pad; see §12.5.3. The console keeps one bottom line: the overall percent (PNG pack, then each chrome script, then the CIA step), the file in progress, and the elapsed time. Each ``[tag]`` line has its own color.
+
+- Vanilla RomFS is re-extracted from the dropped ROM into `cache/vanilla_from_rom/` (full tree, including `Plus/`). A slim cache is refused.
+- Resume after pack finishes: `python tools/rebuild_bake_img.py --skip-pack` (from **repo root**).
+- Drop CIA refuses `NLPP_WITH_IMAGES=0` (no incomplete patches). For a scripts-only test CIA, run `python src/patch_cia.py --no-images` by hand.
+
+Details / pitfalls: §15.
+
+### 25.5 Known dumps (SHA-1)
+
+Known New Love Plus+ dumps. Encrypted hashes may still match the allowlist but are **rejected** at the crypto gate:
+
+```
+a9fbd2e6d790b6cb6194f7820e1a71f597160f2b  # encrypted CIA (decrypt first)
+811d2f0f72c2a1437997256f30b18fbb2dea6cda  # decrypted CIA
+6af1751f8b4f9d074311f3a7cf2b5d3c5e807cc8
+d138d92fd9d522827cb9665bc2c954f1e8ba1f92  # decrypted full .3ds
+6428e72eefec31d19282d2c7f0cb5082723a3206  # encrypted trim .3ds (decrypt first)
+```
+
+Many other decrypted CIAs will fail the hash check (by design). Use `--expect-sha1 <hash>` to require one specific dump, or `--skip-hash` to bypass (not recommended).
+
+### 25.6 Requirements detail
+
+- `py -3 -m pip install -r requirements.txt` installs Pillow, numpy, zopfli, **etcpak**, PyYAML via `dev/requirements.txt` — the drop bat runs this first.
+- First run verifies vendored `tools/cia/` bins (`3dstool` / `ctrtool` / `makerom` / `seeddb`); downloads only if a bin is missing.
+- UI glyph font is bundled: `assets/fonts/MPLUS1p-Regular.ttf` (SIL OFL).
+- This patcher does not ship `decrypt.exe`.
+
+### 25.7 Outputs and cleanup
+
+| Path | Description |
+|------|-------------|
+| `out/NewLovePlusPlus-EN.cia` | Patched **decrypted** CIA — install with FBI, or open in Azahar/Citra |
+| `out/log.txt` | One log for the run: image-pack report, gold rebuild, and PATCH SUMMARY |
+| `release/bake_img.bin` | Gold UI `img.bin` (preferred by drop-bat / `patch_cia`) |
+| `release/romfs_overlay/` | Durable RomFS overlay (TRBs); auto-applied if present |
+| `release/textresource/` | Durable TRB / translation work |
+| `cache/new_img.bin` | Optional PNG-pack scratch (incomplete vs gold) |
+| `cache/vanilla_from_rom/` | Vanilla RomFS extracted from a dropped ROM when needed |
+
+Before that build starts, Drop CIA deletes **`out/`, `release/`, and `cache/` completely** (previous CIA, patch log, `extdata_backup/`, gold bake, overlay, name-input `code.bin`, vanilla RomFS extract, PNG pack cache) and recreates them empty. `ab_test/azahar_instances/` is not part of that wipe. After a successful patch, `out/` is cleaned again to **the CIA + `log.txt`**. Large intermediates (unpacked packages, extracted CXI/RomFS, duplicate `img.bin` copies) are deleted **as soon as each step finishes**, not only at the end. Pass `--keep-work` to `patch_cia.py` to retain scratch from that inject step; it does not skip the Drop CIA wipe. Towano Watcher #28 (SpotPass) ships in `release/name_input_code.bin`; there is nothing to paste.
+
+Hand-built LayeredFS folders for emulator tests (`--layeredfs-out`, and why they need this repo’s `code.bin`): [`layeredfs-investigation.md`](layeredfs-investigation.md) → *Emulator LayeredFS folders*.
+
+### 25.8 Pipeline (what runs under the hood)
+
+```
+decrypted .cia  OR  decrypted .3ds/.cci
+  → SHA-1 check
+  → crypto gate (refuse if still encrypted)
+  → extract CXI (ctrtool contents / 3dstool partitions)
+  → extract RomFS (3dstool)
+  → inject rebuild_dbin2/*.dbin2 into script/bin/{NLP_01,NLP_02,script}/
+  → name patches (plain Takane/Rinko/Nene in scripts + resident/img tables)
+  → inject gold bake img.bin + romfs_overlay TRBs
+  → rebuild RomFS → CXI → CIA (makerom, decrypted)
+  → append PATCH SUMMARY to out/log.txt
+  → clean out/ (keep the CIA + log.txt)
+```
+
+CLI example (cartridge dump → English CIA):
+
+```bash
+python src/patch_cia.py --cia "C:\path\to\00040000000F4E00_v00.3ds" --out "out/NewLovePlusPlus-EN.cia"
+```
+
+**Heroine names**
+
+- Finished XML under `assets/scripts` uses plain **Takane** / **Rinko** / **Nene** (not `▲高嶺＊＊▲`). Player tokens like `▲主人公＊▲` are unchanged.
+- At patch time, `src/patch_names.py` also rewrites any leftover tokens inside `.dbin2` and patches the resident TRB + `img.bin` name table.
+- Standalone: `python src/patch_names.py --romfs path\to\romfs`, `python src/patch_names.py --xml assets/scripts`, `python src/patch_names.py --dbin rebuild_dbin2`
+- Skip with `--skip-name-patches`. For LayeredFS without a full UI pack but with the name table: `--name-img`.
+
+**Player name UI (`code.bin`)**
+
+- **Default (gold / Drop CIA):** inject `release/name_input_code.bin` from `deploy_name_input_en.py` — romaji Profile keyboard, Message Speed, title-loop null-pane guard (§17 / §21). Bake always rebuilds it from vanilla.
+- Older opt-in `--patch-code` only rewrites `SetNameCharsToPanes` / clear / backspace so the whole name draws in one pane (max still 8). It is **not** the name-input stack.
+- Standalone (legacy): `python src/patch_code.py` (uses `cache/vanilla_from_rom` or sibling dump) or `python src/patch_code.py path\to\code.bin`
+- LayeredFS installs `code.bin` next to `romfs/` (Azahar/Luma ExeFS overlay).
+- CIA builds unpack/repack ExeFS via `3dstool`.
+
+**Encryption notes**
+
+- Input must already be **decrypted** (`Crypto Key: None`). Encrypted dumps are refused.
+- Output is a **decrypted** CIA — correct for CFW and emulators.
+- True retail NCCH re-encryption is **not** done here; use Decrypt9WIP *CIA Encryptor (NCCH)* on a console if you specifically need that.
+
+**UI bake (gold `img.bin`)**
+
+- Put translated UI PNGs under `assets/images`.
+- **Gold path:** `python tools/rebuild_bake_img.py` → `release/bake_img.bin` (+ `release/name_input_code.bin`). PNG pack + main TRB from `assets/textresource/translations.json` + ordered `deploy_*` chrome (Options / menus / Confirm / softkeys / multiwin / gallery / UI buttons / keyboard tabs / Title / CESA / …) + SMS + day-counter + overlay + Profile name-input `code.bin`.
+- No sibling dump needed: pass `--rom game.cia|.3ds|.cci` (drop-bat does this automatically).
+- Drop-bat **downloads the published gold bake** first. It runs a full local rebuild only when that Release is missing or unreachable (or `NLPP_SKIP_GOLD_FETCH=1`), then patches the CIA.
+- Drop-bat / `patch_cia.py` **prefer `release/bake_img.bin`** when present; inject `release/name_input_code.bin` when present.
+- **Cold PNG pack** is CPU-bound exact-zlib (§12.5.3): empty-block-first + `--pkg-workers` + zopfli empty-block pad. Watch live ``[timer]`` elapsed / heartbeat lines. Expect roughly **40 minutes to 2 hours** depending on hardware (historically ~16h sequential zopfli). Warm `cache/img_pack/` re-packs take minutes, but only for manual `rebuild_bake_img.py` runs: Drop CIA deletes `cache/` first, so its local packs are always cold.
+- Resume deploys only: `python tools/rebuild_bake_img.py --skip-pack`.
+- Optional PNG-only scratch: `cache/new_img.bin` via `pack_images` / `NLPP_REPACK_IMAGES=1` — incomplete vs gold; does not refresh bake.
+- Scripts-only: `python src/patch_cia.py --no-images` (Drop CIA refuses `NLPP_WITH_IMAGES=0`).
+- Parallel convert: `--workers` / `--image-workers`. Fine-tune opt-in: `--fine-tune` / `--image-fine-tune` (very slow).
+- Exact-length zlib for compressed ARCs: `src/exact_zlib.py` (§12.5 / §15).
+- The drop bat does **not** mutate your RomFS dump in-place.
+
+**Main Menu vs submenus**
+
+| Screen | Package | Notes |
+|--------|---------|--------|
+| Main Menu **rows** + Eng Patch badge | **5261** `Title.arc` | `deploy_title_engpatch_en.py` (replaces labels-only `deploy_title_main_menu_en.py` in bake) |
+| Gallery / Communication / Data Management homes | **5244 / 5241 / 5242** | `deploy_msel_menus_en.py` |
+| Gallery girl-select / multiwin headers | **5153** / **5237** | `deploy_gallery_common_en.py` / `deploy_multiwin_headers_en.py` |
+| Softkeys Back / Next / Confirm / Quit / Restore Default | **5238** | `deploy_softkey_back_next_en.py` + `deploy_confirm_btn_en.py` + `deploy_softkey_quit_en.py` + `deploy_softkey_defaults_en.py` |
+| Options chrome | **5245** | `deploy_msel_options_en.py` |
+| In-room Options overlay | **5380** + **5575** | `deploy_myroom_options_en.py` (`optn_tex_*`, Zhoumaru) |
+| Password entry window | **5251** `OptionPassword.arc` | `deploy_optionpassword_en.py` (`Pass_Win01`) |
+| Password entry header | **5245** | `Password Input` (`Plate_Text03_05`) |
+| Boot CESA warning | **90** | `deploy_cesa_en.py` (not auto PNG-pack) |
+| Profile name-input (romaji) | ExeFS `code.bin` | `deploy_name_input_en.py` → `release/name_input_code.bin` |
+| “Main Menu” title string | **5261** `Title_menu_word` | Render gray EN (do not pack Zhoumaru RGB dump) |
+
+### 25.9 SpotPass in the CIA
+
+The English CIA ships 「とわのウォッチャー」第28号 inside `code.bin` (`src/patch_spotpass_skip.py` + `src/patch_spotpass_embed.py`, §16.7–§16.8). After a save loads, the game takes that issue through its normal apply path once: Watcher, city voices, and outing/date/meal info.
+
+SpotPass is **not** the in-game **Communication** menu (Girlfriend Comm / Business Card / Wireless Battle are StreetPass / local wireless). Enoshima is already on the cart (script `t146`, extra data `00000f4e`) and has nothing to do with SpotPass.
+
+`tools/build_spotpass_inject.py` still builds a BOSS-shaped `extdata/…/00000321/boss/info.dat` for RE and emulator experiments. The English CIA does not use it. See [`tools/spotpass/README.md`](../tools/spotpass/README.md) and §16. [`spotpass-rebuild.md`](spotpass-rebuild.md) covers rebuilding the service so new issues can go out.
+
+### 25.10 Azahar a/b testing (devs / agents)
+
+Dual isolated Azahar user dirs for LayeredFS experiments (no fighting roaming AppData):
+
+```powershell
+.\ab_test\make.ps1 instances
+.\ab_test\make.ps1 deploy-a    # default: name-input stack → instance A
+.\ab_test\make.ps1 save-nene   # shared Nene title save → A and B
+.\ab_test\make.ps1 launch-a
+.\ab_test\make.ps1 restore-a
+```
+
+Full guide: [`ab_test/README.md`](../ab_test/README.md). Paths: an Azahar checkout next to this repo (`..\azahar`) and MSYS2 at `C:\msys64` are found automatically; otherwise copy `ab_test/paths.local.ps1.example` → `ab_test/paths.local.ps1` or set the `NLPP_*` variables listed there. Name-input RE: §17. Policy: §18.
+
+### 25.11 Companion site progress bar
+
+The bars on [newloveplus.loc.moe](https://newloveplus.loc.moe) are the committed file `src/data/progress.json` in the site repo. Recount here with `python tools/export_progress_metrics.py`, then run `node scripts/import-progress.mjs` in the site repo and commit the result. The site does not read a live progress endpoint, and the old admin panel is gone. `src/report_progress.py` and `.\ab_test\make.ps1 progress` still know the old POST; that route is no longer on the site.
+
+Use **564** (chrome) or **1765** (all mapped UI masters) from §25.1. `images_ui.ui_png_masters_total` in the export is the chrome subset.
+
+### 25.12 Voice-hint bubbles: why they stay romaji
+
+Each Love Plus mode bubble is tied to a Japanese reading, and that reading is the only thing the game listens for. The bubbles live in `img.bin` package 4073 (`keyword_stringu_*.lmb`). Each one is paired, row for row, with a katakana reading in `keyword_strings_*.lmb`, and the mic matches your speech against that katakana. An English bubble would tell you what she means but not what to say. Accepting English speech would mean changing the recognizer's vocabulary, which is the voice-to-text side of the game.
+
+### 25.13 Workbench ingest (maintainers)
+
+Script packs (`nlpp-contrib-….json`) apply with:
+
+```bash
+python tools/ingest_pack.py path\to\nlpp-contrib.json
+python tools/ingest_pack.py path\to\nlpp-contrib.json --apply
+```
+
+The first command only reports. `--apply` writes a line only when the volunteer changed it and the repo line is still the Japanese baseline they edited. A script that already has English on that line is listed as a conflict and left as-is. `--force` replaces those conflicts. Nickname tokens (`▲…▲`, including an unclosed `▲`) must keep the same multiset. A drop in `※` or `▼`, or an edit to a circle / punctuation placeholder, rejects the pack and writes nothing. A `●` count change is a warning.
+
+Writes land in `assets/scripts/<stem>.xml` and the matching `rebuild_dbin2/<pack>/<stem>.dbin2`. A stem Gemini already translated is left alone: the review is written under `assets/script_contrib/` instead, and Drop CIA includes that file on its own, ahead of the Gemini machine pass. A stem that exists only as `.dbin2` also gains an XML file. Review the diff, then run Drop CIA. This command does not bake.
+
+Strings packs are not applied by `ingest_pack.py`. The HTML templates under `tools/localization_workbench/` are not built yet. Rebuild the kits with `python tools/sync_workbench.py`; the images tab was removed, and UI masters stay in `assets/images/`. Kit sources, pack schema and the rest of the rules: §20.
+
+### 25.14 Repo layout
+
+```
+Drop CIA or 3DS Here to Patch.bat   ← only end-user entry point
+README.md
+LICENSE                          MIT for this project's own code
+.env.example                     copy to .env (progress-bar token; gitignored .env)
+docs/technical.md                RE notes (§15 gold bake, §16 SpotPass, §17 name-input, §18 a/b, §25 patcher ops)
+.github/CONTRIBUTING.md          how to pick up a task, commit signing
+.github/CODE_OF_CONDUCT.md
+requirements.txt                 Drop CIA installs this first (`py -3 -m pip install -r`)
+dev/requirements.txt             runtime pins (Pillow, numpy, zopfli, etcpak, PyYAML)
+dev/requirements-dev.txt         pytest
+ab_test/
+  README.md                  Azahar dual-instance workflow
+  make.ps1                   .\ab_test\make.ps1 instances / deploy / launch / restore
+  Makefile                   make -C ab_test <target>
+  setup_azahar_instances.ps1
+  paths.local.ps1.example    → paths.local.ps1 (gitignored)
+  azahar_instances/{a,b}/    portable Azahar + saves (survives a CIA wipe)
+  patches/azahar-openlinkfile.patch  Azahar OpenLinkFile clone (`build-azahar`)
+  saves/nene/                local Nene title save, gitignored (`.\ab_test\make.ps1 save-nene`)
+assets/
+  scripts/                   finished DBIN2 XML
+  images/                    finished UI PNGs (+ editor sources)
+  textresource/              translations.json (source for main TRB rebuild)
+  fonts/                     MPLUS1p + OFL (UI deploy glyph font)
+src/
+  patch_cia.py               CIA extract → inject → rebuild (decrypted input only)
+  patch_names.py             heroine names (dbin2 / resident TRB / img.bin)
+  patch_code.py              single-pane name draw (ExeFS code.bin)
+  patch_input_*.py           Profile name-input code.bin patches (§17)
+  pack_images.py             PNG → img.bin
+  exact_zlib.py              exact-length zlib/zopfli for ARC slots
+  extract_vanilla_from_rom.py  vanilla img/TRB from dropped ROM
+  darcutil.py / bclimutil.py / image_map.py
+  setup_tools.py             verify vendored CIA bins (no decrypt.exe)
+  drop_zone.ps1              WinForms drop window
+tools/
+  rebuild_bake_img.py        regenerate bake + TRBs from sources
+  deploy_*.py / restore_*.py / import_azahar_save.py / rebuild_test_cia.py
+  build_spotpass_inject.py   optional BOSS info.dat (RE only; Watcher #28 is baked in)
+  spotpass/                  archived BOSS dump + README
+  nlpp-tools/                vendored img.bin helpers (kiwiz/nlpp-tools)
+  cia/                       3dstool / ctrtool / makerom / seeddb (see CREDITS.md)
+rebuild_dbin2/               finished English .dbin2 scripts
+assets/gemini_heroines/      optional Gemini Nene, Rinko, and SMS (Drop asks; default no; NLPP_INCLUDE_GEMINI_NENE=1)
+release/                     gold bake + TRB overlay; Drop CIA deletes this folder before each build (binaries gitignored; §15.5)
+cache/                       PNG scratch + vanilla_from_rom (gitignored; Drop CIA deletes this folder on every from-scratch build)
+out/                         Drop CIA deletes this folder before each build; the run then writes the CIA and log.txt (gitignored)
+```
+
+Finished `.dbin2` scripts used at patch time live in `rebuild_dbin2/` (generated from `assets/scripts`).
+
+### 25.15 Advanced CLI
+
+```bash
+# Tool setup
+python src/setup_tools.py
+
+# Rebuild gold bake (from repo root)
+python tools/rebuild_bake_img.py
+python tools/rebuild_bake_img.py --rom path\to\game.cia
+python tools/rebuild_bake_img.py --skip-pack          # resume after PNG pack
+
+# Full CIA patch (prefers release/bake_img.bin; same as the .bat)
+python src/patch_cia.py --cia "path\to\game.cia"
+# Run log: out/log.txt (image pack + gold rebuild + PATCH SUMMARY)
+# python src/patch_cia.py --cia "path\to\game.cia" --log D:\patch.txt
+# python src/patch_cia.py --cia "path\to\game.cia" --no-log
+
+# Optional PNG-only scratch rebuild (does not refresh gold bake)
+python src/patch_cia.py --cia "path\to\game.cia" --repack-images
+
+# Scripts only (skip UI inject)
+python src/patch_cia.py --cia "path\to\game.cia" --no-images
+
+# LayeredFS only
+python src/patch_cia.py --cia "path\to\game.cia" --layeredfs-only
+
+# UI bank only
+python src/pack_images.py
+python src/pack_images.py --only title mail
+
+# Skip SHA-1 (not recommended)
+python src/patch_cia.py --cia "..." --skip-hash
+
+# Name patches only
+python src/patch_names.py --romfs "path\to\romfs"
+python src/patch_names.py --dbin rebuild_dbin2
+
+# Volunteer Scripts pack (report only; add --apply to write)
+python tools/ingest_pack.py path\to\nlpp-contrib.json
+
+# Name-input LayeredFS (Azahar a/b)
+.\ab_test\make.ps1 deploy-a
+.\ab_test\make.ps1 launch-a
+# or: python tools/deploy_name_input_en.py
+
+# Hub main menu + Eng Patch badge / CESA only (onto release/bake_img.bin)
+python tools/deploy_title_engpatch_en.py
+python tools/deploy_cesa_en.py
+
+# SpotPass inject (RE / emulator experiments only — Watcher #28 is already in name_input_code.bin)
+# python tools/build_spotpass_inject.py
+# python tools/build_spotpass_inject.py --azahar
+
+# Patch code.bin only (finds cache/vanilla_from_rom or sibling dump)
+python src/patch_code.py
+
+# Asset helpers
+python src/patcher.py status
+python src/patcher.py validate
+python src/patcher.py dialogs --script a002
+python src/patcher.py build --clean
+```
+
+`patcher.py build` only stages loose `assets/` → `out/patch/`. CIA / LayeredFS work is the drop bat / `src/patch_cia.py`.
+
+---
+
+*Last updated 2026-11-27 — patcher build / ops reference moved here from the root README (§25). 2026-11-06 — generated-choice needles `▲生成選択肢Ｎ▲` stay Japanese (§24.10). 2026-10-29 — dialogue fit, font glyphs, `●` and "you" Gemini passes, To-Do art/titles, credits, BONUS! digits, Dixie's (§24). 2026-10-23: Drop Gemini opt-in now covers Nene `a*`, Rinko `k*`, and SMS (§15.6, §19.1, §19.4). Contributor dialogue still wins and leaves `assets/gemini_heroines/` untouched. fmt 3 packs as LA8 (§5.1); English mini-game `.l2mgtex` screens (§12); My Camera Select tab and Restore Default with a Yes/No confirm; Communication Settings (StreetPass without the terms check, SpotPass row hidden); Called-name romaji lookup (§17.8); US date order and AM/PM on the home clock. Player marks `▲苗字▲` / `▲名前▲` still draw themselves (§23). Workbench ingest is still planned, not built (§20). Still `v1.0.0-rc5.4` / CIA title version 9. UI PNG masters **1765** mapped (**101 / 101** folders) / **564** chrome. Dialogue scripts **522 / 578 (90.3%)** with the Gemini machine pass; SMS machine pass **1822 / 1822**, off unless Drop opts in. The gold bake file stays Japanese.*
 

@@ -1,4 +1,8 @@
-"""Card field-row visibility is safe to apply twice (gold --skip-pack)."""
+"""Card field-row Vis_ flags go back to vanilla (hidden), safely twice.
+
+Forcing them visible drew page 2 of Edit Display (Back Side) over page 1
+and crashed on every ON/OFF tap.
+"""
 
 from __future__ import annotations
 
@@ -22,7 +26,7 @@ def _pane(name: str, flag: int) -> bytes:
 
 
 def _clyt(flags: dict[str, int]) -> bytes:
-    chunks = [_pane(name, flags[name]) for name in sorted(card.SHOW_PANES)]
+    chunks = [_pane(name, flags[name]) for name in sorted(card.HIDE_PANES)]
     payload = b"".join(chunks)
     header = struct.pack("<4sHHIII", b"CLYT", 0xFEFF, 20, 0, 20 + len(payload), len(chunks))
     return header + payload
@@ -44,25 +48,60 @@ def _visible_names(layout: bytes) -> set[str]:
     return shown
 
 
-def test_show_field_row_sets_hidden_panes():
-    layout = _clyt({name: 0 for name in card.SHOW_PANES})
-    out = card.show_field_row(layout)
+def test_hide_field_row_clears_forced_visible_panes():
+    """A bake carrying the old forced-visible flip goes back to vanilla."""
+    layout = _clyt({name: 0x03 for name in card.HIDE_PANES})
+    out = card.hide_field_row(layout)
     assert len(out) == len(layout)
-    assert _visible_names(out) == set(card.SHOW_PANES)
+    assert _visible_names(out) == set()
+    # Other flag bits are left alone.
+    assert out == _clyt({name: 0x02 for name in card.HIDE_PANES})
 
 
-def test_show_field_row_is_idempotent_when_already_visible():
-    layout = _clyt({name: 0x03 for name in card.SHOW_PANES})
-    out = card.show_field_row(layout)
+def test_hide_field_row_is_idempotent_on_vanilla():
+    layout = _clyt({name: 0 for name in card.HIDE_PANES})
+    out = card.hide_field_row(layout)
     assert out == layout
-    again = card.show_field_row(out)
-    assert again == layout
+    assert card.hide_field_row(out) == layout
 
 
-def test_show_field_row_still_errors_when_a_pane_is_absent():
-    names = [name for name in sorted(card.SHOW_PANES) if name != "Vis_White_Base"]
+def test_hide_field_row_still_errors_when_a_pane_is_absent():
+    names = [name for name in sorted(card.HIDE_PANES) if name != "Vis_White_Base"]
     chunks = [_pane(name, 1) for name in names]
     payload = b"".join(chunks)
     header = struct.pack("<4sHHIII", b"CLYT", 0xFEFF, 20, 0, 20 + len(payload), len(chunks))
     with pytest.raises(RuntimeError, match="Vis_White_Base"):
-        card.show_field_row(header + payload)
+        card.hide_field_row(header + payload)
+
+
+def test_rows_ship_zhoumaru_masters_matching_the_set():
+    """txt01 / txt06 use the same Zhoumaru face as the other seven rows."""
+    for stem in ("B_Card04_txt01", "B_Card04_txt06"):
+        im = card.zhoumaru_master(stem, (128, 28))
+        assert im is not None, stem
+        assert im.getchannel("A").getbbox()
+    assert card.zhoumaru_master("B_Card04_txt01", (64, 16)) is None
+    assert card.zhoumaru_master("NoSuchStem", (128, 28)) is None
+
+
+def test_fit_toggle_keeps_each_word_inside_its_pill_half():
+    import numpy as np
+
+    master = card.zhoumaru_master("Bc_04_b_btn1_lite", (126, 44))
+    assert master is not None
+    out = card.fit_toggle(master)
+    assert out.size == (126, 44)
+    alpha = np.array(out.getchannel("A"))
+    cols = np.where((alpha > 24).any(axis=0))[0]
+    left = cols[cols < 58]
+    right = cols[cols >= 58]
+    (lc, lw), (rc, rw) = card.TOGGLE_CELLS
+    assert left.min() >= lc - lw / 2 - 1 and left.max() <= lc + lw / 2 + 1
+    assert right.min() >= rc - rw / 2 - 1 and right.max() <= rc + rw / 2 + 1
+
+
+def test_fit_toggle_rejects_empty_master():
+    from PIL import Image
+
+    with pytest.raises(RuntimeError, match="no glyphs"):
+        card.fit_toggle(Image.new("RGBA", (126, 44), (0, 0, 0, 0)))

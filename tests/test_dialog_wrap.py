@@ -51,8 +51,8 @@ def test_overlong_line_is_reflowed_where_the_game_would_cut_a_word():
     assert talk == "Okay then, let's hear you talk\nabout how much you love me\nright now."
     assert _game_wrap(talk, dw.TALK_COLUMNS) == talk
     button = dw.wrap_dialog(text, dw.CHOICE_COLUMNS)
-    assert button == "Okay then, let's hear you\ntalk about how much you love\nme right now."
-    assert _game_wrap(button, dw.CHOICE_COLUMNS) == button
+    assert button == "Okay then, let's hear you\ntalk about how much you\nlove me right now."
+    assert _game_wrap(button, dw.GAME_CHOICE_COLUMNS) == button
 
 
 def test_lines_that_already_fit_are_left_alone():
@@ -69,7 +69,7 @@ def test_29_columns_fits_talk_but_not_a_choice_button():
     assert dw.wrap_dialog(text, dw.CHOICE_COLUMNS) == "All right, let's get\nstarted!"
     # The photographed k142 choice: the game showed "...no choi / ce.".
     photo = "Got it. Guess I have no choice."
-    assert "choi\nce" in _game_wrap(photo, dw.CHOICE_COLUMNS)
+    assert "choi\nce" in _game_wrap(photo, dw.GAME_CHOICE_COLUMNS)
     assert dw.wrap_dialog(photo, dw.CHOICE_COLUMNS) == "Got it. Guess I have no\nchoice."
 
 
@@ -165,7 +165,7 @@ def test_kobayakawa_still_fits_the_photographed_k142_lines():
             assert sum(1 if ord(c) < 0x80 else 2 for c in line) <= dw.TALK_COLUMNS
 
 
-def test_choice_buttons_wrap_at_28_and_talk_at_30():
+def test_choice_buttons_wrap_at_26_and_talk_at_30():
     photo = "Got it. Guess I have no choice."  # 31: past both widths
     fits_talk = "I think that's a good idea, ok"  # 30
     raw = _choice_script(["Rinko", photo, photo, fits_talk, fits_talk], [2, 3])
@@ -174,9 +174,23 @@ def test_choice_buttons_wrap_at_28_and_talk_at_30():
         "Rinko",
         "Got it. Guess I have no\nchoice.",
         "Got it. Guess I have no\nchoice.",
-        "I think that's a good idea,\nok",  # button: 30 > 28
+        "I think that's a good\nidea, ok",  # button: 30 > 26
         fits_talk,  # talk: 30 fits
     ]
+
+
+def test_choice_clipped_at_the_screen_edge_is_rewrapped():
+    # Photographed on hardware as "Head straight to the librar" and
+    # "Maybe she's in her classroc": 28 columns, so the game's own breaker
+    # leaves them on one line and the screen edge cuts them.
+    for text, fits in (
+        ("Head straight to the library", "Head straight to the\nlibrary"),
+        ("Maybe she's in her classroom", "Maybe she's in her\nclassroom"),
+    ):
+        assert _game_wrap(text, dw.GAME_CHOICE_COLUMNS) == text
+        assert dw.wrap_dialog(text, dw.CHOICE_COLUMNS) == fits
+    roof = "Maybe she's on the roof"
+    assert dw.wrap_dialog(roof, dw.CHOICE_COLUMNS) == roof
 
 
 def test_over_width_counts_columns_the_game_way():
@@ -187,5 +201,33 @@ def test_over_width_counts_columns_the_game_way():
     assert dw.over_width("▲高嶺＊＊▲" + "a" * 20) == []
     assert dw.over_width("▲高嶺＊＊▲" + "a" * 21) == [(1, 31)]
     assert dw.over_width("ok\n" + "b" * 29, dw.CHOICE_COLUMNS) == [(2, 29)]
+    assert dw.over_width("b" * 26, dw.CHOICE_COLUMNS) == []
+    assert dw.over_width("b" * 27, dw.CHOICE_COLUMNS) == [(1, 27)]
     # Japanese is left to the game's kinsoku wrap.
     assert dw.over_width("あ" * 40) == []
+
+
+def test_scripts_kit_widths_match_the_patcher():
+    """The workbench kit blocks Save at the same widths the patcher wraps to."""
+    import re
+    from pathlib import Path
+
+    import pytest
+
+    kit = (
+        Path(__file__).resolve().parents[2]
+        / "nlpp-localization-workbench"
+        / "kit"
+        / "NLPP_Translate.html"
+    )
+    if not kit.is_file():
+        pytest.skip("workbench checkout not next to the patcher")
+    html = kit.read_text(encoding="utf-8")
+    for name, value in (
+        ("TALK_COLUMNS", dw.TALK_COLUMNS),
+        ("CHOICE_COLUMNS", dw.CHOICE_COLUMNS),
+        ("NAME_COLUMNS", dw.NAME_COLUMNS),
+        ("OTHER_MARKER_COLUMNS", dw.OTHER_MARKER_COLUMNS),
+    ):
+        m = re.search(rf"const {name} = (\d+);", html)
+        assert m and int(m.group(1)) == value, name

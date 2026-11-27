@@ -41,7 +41,9 @@ Patch:
     Softkey Back stays vanilla: store the return state in ``+0xb8``,
     then state 26 saves dirty card data (26–29) and state 30 goes to
     ``+0xb8``. A stub at state 20 ignored ``+0xb8``, so Back on a
-    friend's card did nothing. State 30's pack ``0x9d01`` slot 9 dialog
+    friend's card did nothing. Edit Message's pack ``0x9d01`` slot 4
+    notice (``FUN_0014e648`` ``beq 0x14E808``) stays vanilla: its OK
+    starts editing. State 30's pack ``0x9d01`` slot 9 dialog
     (state 31) is skipped by branching to the ``+0xb8`` return.
     Setup's +0xb1 idle gate is replaced by ``FUN_00197ffc`` on
     ``0x8C78E0`` so the card slot objects exist — vanilla allocated them
@@ -267,9 +269,13 @@ OLD_14ED_SETUP_HEAD_NOP_GATE = (
 )  # prior: keep ldrb/cmp, NOP the beq
 ADDR_14B890_MULTIWIN = 0x0014B94C  # beq 0x14B988 MultiWin
 VANILLA_14B890_MULTIWIN = bytes.fromhex("0d00000a")
-ADDR_14E648_ERROR = 0x0014E7B0  # beq 0x14E808 DrawText ERROR
+# CardUI message-edit gate (FUN_0014e648, only caller 0x14FF40). Vanilla
+# again: the pack 0x9d01 slot 4 window is Edit Message's notice popup, and
+# its OK resumes the input kit and starts editing (+0x810). Skipping it left
+# Edit Message with an empty grid (pager 0/0) and dead Back/OK.
+ADDR_14E648_ERROR = 0x0014E7B0  # beq 0x14E808 notice popup
 VANILLA_14E648_ERROR = bytes.fromhex("1400000a")
-PATCHED_14E648_ERROR = bytes.fromhex("5400000a")  # beq 0x14E908 epilogue
+OLD_14E648_SKIP = bytes.fromhex("5400000a")  # beq 0x14E908 epilogue
 ADDR_14ED_ST3_MULTIWIN = 0x0014FC04  # blne FUN_00255a18 idx 0x16
 VANILLA_14ED_ST3_MULTIWIN = bytes.fromhex("8317041b")
 ADDR_14ED_ST20 = 0x0014FA90  # CardUI exit state
@@ -1061,7 +1067,7 @@ def _14ed_patched(data: bytes) -> bool:
         and data[ADDR_14ED_DLG_GATE : ADDR_14ED_DLG_GATE + 4] == PATCHED_14ED_DLG_GATE
         and data[ADDR_14B890_MULTIWIN : ADDR_14B890_MULTIWIN + 4]
         == VANILLA_14B890_MULTIWIN
-        and data[ADDR_14E648_ERROR : ADDR_14E648_ERROR + 4] == PATCHED_14E648_ERROR
+        and data[ADDR_14E648_ERROR : ADDR_14E648_ERROR + 4] == VANILLA_14E648_ERROR
         and data[ADDR_14ED_ST3_MULTIWIN : ADDR_14ED_ST3_MULTIWIN + 4]
         == VANILLA_14ED_ST3_MULTIWIN
         and data[ADDR_COMMOPT_D201 : ADDR_COMMOPT_D201 + 4] == PATCHED_COMMOPT_D201
@@ -1084,7 +1090,7 @@ def _apply_14ed(data: bytearray) -> None:
     data[ADDR_14ED_ERROR : ADDR_14ED_ERROR + 4] = PATCHED_14ED_ERROR
     data[ADDR_14ED_DLG_GATE : ADDR_14ED_DLG_GATE + 4] = PATCHED_14ED_DLG_GATE
     data[ADDR_14B890_MULTIWIN : ADDR_14B890_MULTIWIN + 4] = VANILLA_14B890_MULTIWIN
-    data[ADDR_14E648_ERROR : ADDR_14E648_ERROR + 4] = PATCHED_14E648_ERROR
+    data[ADDR_14E648_ERROR : ADDR_14E648_ERROR + 4] = VANILLA_14E648_ERROR
     data[ADDR_14ED_ST3_MULTIWIN : ADDR_14ED_ST3_MULTIWIN + 4] = (
         VANILLA_14ED_ST3_MULTIWIN
     )
@@ -1308,12 +1314,15 @@ def _upgrade_namecard_back(data: bytearray) -> bool:
             VANILLA_14ED_ST3_MULTIWIN
         )
         changed = True
+    if trial[ADDR_14E648_ERROR : ADDR_14E648_ERROR + 4] == OLD_14E648_SKIP:
+        trial[ADDR_14E648_ERROR : ADDR_14E648_ERROR + 4] = VANILLA_14E648_ERROR
+        changed = True
     if not changed or not is_patched(trial):
         return False
     data[:] = trial
     print(
         "[spotpass-skip] Name Card: Back->vanilla exit 26 (+0xb8 return), "
-        "card-slot alloc, MultiWin binds restored"
+        "card-slot alloc, MultiWin binds and Edit Message notice restored"
     )
     return True
 

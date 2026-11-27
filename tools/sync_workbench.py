@@ -22,7 +22,7 @@ The patcher is the source of truth.
   removed. A truncated workbench string is replaced with the full vanilla
   STRI text. SMS rows stay; their Gemini text is already the patcher file.
 * Each aligned script lists its choice-button lines (``choices``, kit
-  indexes from the vanilla SDL2 commands). The kit holds those to 28
+  indexes from the vanilla SDL2 commands). The kit holds those to 26
   columns and every other English line to 30, counted as
   ``dialog_wrap.columns`` counts them, and blocks Save on an edited line
   that does not fit.
