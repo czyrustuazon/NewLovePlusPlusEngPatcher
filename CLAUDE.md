@@ -11,10 +11,12 @@ instance-A refresh), run `.\ab_test\make.ps1 launch-a` and confirm
 `ab_test\azahar_instances\a\azahar.exe` is running. Same for B → `launch-b`.
 Details: `AGENTS.md`, `.cursor/rules/deploy-a-launch.mdc`.
 
-## HARD REQUIREMENT: workbench English fits 30 columns (choices 28)
+## HARD REQUIREMENT: workbench English fits 30 columns (choices 26)
 
 The game cuts talk text at 30 columns and choice buttons at 28, mid-word
-(`FUN_005bf750`, see `src/dialog_wrap.py`). Count columns the game's way:
+(`FUN_005bf750`, see `src/dialog_wrap.py`). A choice button also runs off
+the screen edge, so only 26 columns show: hold choices to 26
+(`dialog_wrap.CHOICE_COLUMNS`). Count columns the game's way:
 ASCII = 1, anything else = 2 (`？`, `…`, `！`), name markers at their
 `dialog_wrap.MARKER_COLUMNS` budget (`▲高嶺＊＊▲` = 10).
 
@@ -25,7 +27,7 @@ ASCII = 1, anything else = 2 (`？`, `…`, `！`), name markers at their
 - `tools/sync_workbench.py` must keep writing `choices` per script, or
   choice buttons fall back to the 30-column talk limit.
 - English you write for a script line (agent edits included) breaks with
-  `\n` so each line fits 30 (28 on a choice button).
+  `\n` so each line fits 30 (26 on a choice button).
 - Audit as a stem enters the patcher, not before. When a pack is ingested
   (`tools/ingest_pack.py` warns on each too-wide changed line), a review
   lands in `assets/script_contrib`, or a stem joins
