@@ -576,6 +576,12 @@
       "blob": "321855ff65620bd6ef3328f81a2aff0cba7ae598",
       "commit": "965ddb7",
       "reason": "Calendar Unlock button (ロック/アンロック are actions): replaced Zhoumaru's \"Unlocked\" revision with their top-level \"Unlock\" master."
+    },
+    {
+      "path": "Card.check/timg/B_Card_btn07_02.png",
+      "blob": "8ac29160b94ddf601b48daddd28e9f84b0ff543a",
+      "commit": "267f80f",
+      "reason": "Profile Card bottom-bar layer icon (no text): Zhoumaru's master is near-transparent (alpha <= 15), so the button showed blank. Replaced with the vanilla icon decoded from Card.arc pkg 4152."
     }
   ]
 }
