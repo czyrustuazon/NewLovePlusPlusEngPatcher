@@ -461,7 +461,7 @@ Dump folder:
 
 `%AppData%\Azahar\dump\textures\00040000000F4E00\`
 
-**Option06 note:** in `Pts_Opt_Time_Win`, the `月`/`日` unit panes (`Pic_Opt_Win_tex3`/`tex4`) bind the weekday textures Week01/Week07 (Mon/Sun), so no glyph pair can serve both rows. `tools/deploy_clock_date_order_en.py` makes the rows US `MM / DD / YYYY (Sa)` and `HH : MM PM`: it moves the code-attached `Pos_Opt_Num_*` / `Pos_Opt_Btn_{T,U}_*` anchors in `Lyt_Opt_Time` and the field frames, paints `Opt_Time_tex2` as `/`, rebinds `tex3` to it, and hides `tex4`. AM/PM (`Pos_Opt_ampm`, `window_05`) moves after the minutes; hour, colon (`tex1`) and minutes shift left. Weekday glyphs are untouched. The `( )` around the weekday are baked into `Opt_Time_Win1_img` (x≈61..86), so `Pos_Opt_week` stays at 74.
+**Option06 note:** in `Pts_Opt_Time_Win`, the `月`/`日` unit panes (`Pic_Opt_Win_tex3`/`tex4`) bind the weekday textures Week01/Week07 (Mon/Sun), so no glyph pair can serve both rows. `tools/deploy_clock_date_order_en.py` makes the rows US `MM / DD / YYYY (Sa)` and `HH : MM PM`: it moves the code-attached `Pos_Opt_Num_*` / `Pos_Opt_Btn_{T,U}_*` anchors in `Lyt_Opt_Time` and the field frames, paints `Opt_Time_tex2` as `/`, rebinds `tex3` to it, and hides `tex4`. AM/PM (`Pos_Opt_ampm`, `window_05`) moves after the minutes and the time row is centered. The spinner arrows (`Pic_Opt_Btn_{Up,D}0N`) draw at their texture's own 32px width instead of vanilla's 48px stretch, so fields pack to English spacing; each `/` and `:` sits outside the neighbouring white field frames (drawn over the part's pictures). Weekday glyphs are untouched. The `( )` around the weekday are baked into `Opt_Time_Win1_img` (RGBA4444, world x≈61..88); the US row is shorter, so the deploy repaints that texture with the brackets 24px left (only changed texels are rewritten; the repo encoder would turn transparent white texels grey) and moves `Pos_Opt_week` 74 → 50 with the date fields, centering the date under the time.
 
 ---
 
@@ -640,7 +640,7 @@ Texture dump (`Utility_DumpTextures`) floods `Texture size (1x1) is not multiple
 | Extra-data recreate warning `作成には時間がかかるので…` | DrawText / TRB STRI **4429** (`Lyt_C_Com_Win01` `Tex_Sentence`; SysPopup). Not `Com_Win_Warning` BCLIM (that is empty chrome). | **EN** — `translations.json`. Sibling create/start strings STRI 4431–4434. |
 | Anywhere Date empty list `デートデータがありません。「デートの編集」から…` | DrawText / TRB STRI **25183** on `Lyt_De0200` Opt_Win (no body BCLIM; DateEdit `De_*_Txt` are short labels). | **EN** — full JP key in `translations.json`. A truncated key ending `デートを作` never matched, so LayeredFS kept JP. |
 | Options help line | DrawText / TRB | Already EN |
-| 年 / 月 / 日 | Option06 A4 @ 5248 (`Lyt_Opt_Time` + `Pts_Opt_Time_Win`) | US `MM / DD / YYYY` — `tools/deploy_clock_date_order_en.py` |
+| 年 / 月 / 日 | Option06 A4 @ 5248 (`Lyt_Opt_Time` + `Pts_Opt_Time_Win`) | US `MM / DD / YYYY (Sa)` centered under `HH : MM PM` (baked `( )` repainted 24px left, native-width spinner arrows) — `tools/deploy_clock_date_order_en.py` |
 | Gallery home | ETC1A4 Text02 @ **5244** | Deployed (`Gallery` / Event / Illustration / Options). `deploy_msel_menus_en.py` keeps Zhoumaru masters in vanilla ETC1A4 (RGB flattened to the master ink) for **5240** / **5241** / **5242** / **5244**; A8 dropped the gray ink. Font-rendered labels there stay A8 |
 | Event Gallery rows | ETC1A4 `Com_M_Sel_Btn_Text02_01_01..04` @ **5244** | Zhoumaru `NCommonMSel(4).check`: Memory / Dream After / Trip Memory / Drama Gallery |
 | Event Gallery girl-list headers `告白までの思い出` / `旅の思い出` / `青春の１ページ` | ETC1A4 MultiWin `Text02_01_01..04` @ **5237** + A8 plates @ **5244** | Plates **Memory Gallery** / **After the Dream** / **Trip Memory Gallery** / **Drama Gallery**. Dream list header is **Dream Gallery**. Illustration row **Special** is **Special Gallery**. MultiWin `01_01` PNG is Friend's Memory — do not use |
@@ -1140,15 +1140,15 @@ Layout copies vanilla: two red title lines with **per-line** underlines, five bl
 
 3. Composite onto white: black coverage darkens RGB; red coverage then lerps toward `(255,0,0)`. Where red coverage > 0, **zero the black coverage** so red AA is only red↔white (pink), never red mixed with black.
 
-4. Quantize each coverage to **12 ramp steps** (`RAMP_STEPS`). That keeps visible AA but few unique colors.
+4. Quantize each coverage to **8 ramp steps** (`RAMP_STEPS`, shared with the companion blurb). That keeps visible AA but few unique colors.
 
 `deploy_cesa_en.py` re-runs both renders, then `rebuild_pkg90_with_companion` (zopfli, same 29232-byte PACK) into live bake (and Azahar when present), and **syncs img.bin idx-table `dec_len`** to the new PACK header. The 400×400 skip lives in `name_input_code.bin` (bake rebuild / Drop CIA). Rollback: `bake_img.bin.bak_pre_cesa`. Tests: `tests/test_render_cesa_en.py`, `tests/test_patch_cesa_idx.py`, `tests/test_patch_cesa_logo_scale.py`. A/B: `.\ab_test\make.ps1 cesa-ab` then `launch-a` (thank-you) / `launch-b` (CESA EN, white stub).
 
 #### Companion blurb (`logo_white` — 2026-09-15)
 
-`tools/render_cesa_en.py` `render_cesa_companion_en()` → `assets/images/cesa/logo_white.png` (**240×320** portrait, same 240-wide column as CESA; spliced into `logo_white.texi`). Same Heisei W9/W5 index 1, **no red**: two-line title + highlights in dark teal `(16,96,112)` (`free`, `never be sold`, `scammed`, `official release`). 2× masks like CESA, but **3 ramp steps** (`COMPANION_RAMP_STEPS`) so zopfli stays under the PACK budget. White TEX padding (not black) so Morton tiles at the 240×320 crop stay poster-white.
+`tools/render_cesa_en.py` `render_cesa_companion_en()` → `assets/images/cesa/logo_white.png` (**240×320** portrait, same 240-wide column as CESA; spliced into `logo_white.texi`). Same Heisei W9/W5 index 1, **no red**: two-line title + highlights in dark teal `(16,96,112)` (`free`, `never be sold`, `scammed`, `official release`). 2× masks and the **same 8-step ramp** as CESA (`COMPANION_RAMP_STEPS = RAMP_STEPS`, 2026-11-14) so both panes look equally smooth; the old 3-step blurb looked jagged next to the 12-step warning. White TEX padding (not black) so Morton tiles at the 240×320 crop stay poster-white.
 
-Budget after lossless zopfli of Konami (~2875) + ProductionLogo (~8021) + CESA EN (~10934) + 16×16 stub: ~4.8k left in the 29232 PACK. 8-step companion was ~7.2k (overflow). Fill `logo_white` **by filename**. Always extract pkg 90 from vanilla before the PACK rebuild.
+Budget after lossless zopfli of Konami (~2875) + ProductionLogo (~8021) + 16×16 stub: CESA + companion share ~15.7k of the 29232 PACK. Measured zopfli: 8/8 = 9370 + 5553 (end 28368, ~860 spare); 9/9 fits with ~160 spare; 12/6 overflows by 64; 12/3 was the old jagged split. Fill `logo_white` **by filename**. Always extract pkg 90 from vanilla before the PACK rebuild.
 
 #### Compression (why not “just keep full AA”)
 
@@ -1158,8 +1158,9 @@ Budget after lossless zopfli of Konami (~2875) + ProductionLogo (~8021) + CESA E
 | Early EngPatcher MPLUS1p EN | ~3k | Thin, not gothic |
 | Full AA Heisei on one RGB canvas | ~17–19k | Smooth, but **over** the slot |
 | Hard 3-color snap (white / `#FF0000` / black) | ~5k | Fits, but **grainy**; dark red AA → black fringe that reads as a **drop-shadow** |
-| 2× masks + 12-step ramps (CESA warning) | ~12k (zopfli ~10934; no longer padded to 13667 once the PACK is rebuilt) | Smooth gothic, no red shadow |
-| 2× masks + 3-step ramps (logo_white blurb) | zopfli ~4k | Teal highlights; extra TEX fits the PACK |
+| 2× masks + 12-step ramps (CESA warning, until 2026-11-14) | zopfli ~10934 | Smooth gothic, no red shadow; left only room for a 3-step blurb |
+| 2× masks + 3-step ramps (logo_white blurb, until 2026-11-14) | zopfli ~3.5k | Fits, but jagged next to the warning |
+| 2× masks + 8-step ramps (both panes, current) | zopfli 9370 + 5553 | Both smooth and matching; ~860 bytes spare |
 
 `compress_zlib_exact` can **pad a short** stream (SYNC_FLUSH empty stored blocks, `unused_data == 0`). It **cannot** shrink a stream that already exceeds 13667. Zopfli of a too-fat TEX is still over; do not NUL-pad or shrink `cmp_len` (CESA white boot — same class as §12.5).
 
@@ -1202,6 +1203,7 @@ Budget after lossless zopfli of Konami (~2875) + ProductionLogo (~8021) + CESA E
 | `tools/render_cesa_en.py` | EN CESA 240×400 + companion 240×320 PNG: NLPPPATCH Heisei Gothic (**§12.7**) |
 | `src/dialog_wrap.py` | At script inject: swap glyphs the dialog font lacks, then break English lines at spaces before the game's 30/28-column wrapper cuts a word (**§24.1–24.2**) |
 | `src/patch_bonus_digits.py` | BONUS! popup Riches amounts in ASCII digits (name-input step 25, **§24.8**) |
+| `src/patch_profile_caret.py` | Profile name caret sits after the centered text: `center + 3.5 × (cells + 2)` (name-input step 26, **§17.10**) |
 | `tools/translate_heroines_gemini.py fix-pronoun` / `fix-address` | Redo Gemini lines that kept `●` or name the heroine where English says "you" (**§24.3–24.4**) |
 | `tools/deploy_msel_options_en.py` | Options + clock-title A8 → exact zlib pkg **5245** (splice into **live** MOD) |
 | `tools/deploy_optionpassword_en.py` | Password window `パスワード` → `Password` ETC1A4 `Pass_Win01` @ **5251** |
@@ -2231,6 +2233,14 @@ The glyph is blanked in the texture (`bclimutil.blank_texels_left_of`, x<48 → 
 
 Tests: `tests/test_name_input_caves.py` (`test_force_ml_is_inplace_kit_open`, `test_force_ml_on_vanilla`). `tests/test_input_panes_hidden.py` locks the hide list, checks that the hide writers are the last scripts to touch pkg 5190 / 5252 in the bake, and (local_data) checks that both copies in `release/bake_img.bin` are hidden and the pencil blanked. On 2026-10-17 a bake from before this change reached Azahar A through `deploy-a`, and both screens showed the buttons again.
 
+### 17.10 Profile text caret follows ASCII width (2026-11-14)
+
+The Profile form (`Lyt_Prf_Info_Profile`, `Tex_Profile%02d`, class around `0x247xxx`) draws Last/First Name **centered** on the field in DrawText's 7 px cells (`GetCharWidthCells`: ASCII 1, anything else 2). Its blinking turquoise caret (`Pts_Prf_Cur_Moji` under `Pos_Cur01`) comes from the glyph count `n` that the setter `FUN_0024842c(obj, row, str)` stores at `obj+0x4c+row*4`, clamped to 4. The caret is `FUN_00247d98` (rows 0/1 only), plus an inlined copy in the focus refresh `FUN_00248124` (`0x2482bc`, `0x248330`). Both compute `x = fieldCenter + 14 + (n−1)·7`, minus 14 once `n >= 4` (`fieldCenter` = `obj+0x64+row*12`). That is half a caret past centered fullwidth text (right edge `center + 7n`). ASCII is half as wide, so "AAA" left a 17 px gap, and an 8-letter name (clamped to 4) put the caret on the last two letters. Measured from screenshots: caret center +28.6 for "AAA"/"DDD", +21 for "DDDccccc", text right edges +10 / +27.
+
+`src/patch_profile_caret.py` (name-input step 26) stores the **cell count** in that slot and uses `x = center + 3.5·(cells + 2)` at both caret sites. The setter's caret block (`0x2484d0`) runs `MeasureText` `FUN_005c0760` on the MakeStr char* at `[sp+0xc]` straight into `obj+0x4c+row*4`. `FUN_00247d98` and the refresh read cells from there. Their 14.0 / 7.0 pool words (`0x247e80`, `0x248388`) become 3.5. Kana give the vanilla position (cells = 2n), and there is no back-step when full. Nothing else reads the slot; the ctor zeroes it at `0x24855c`. All edits are in place.
+
+Do not confuse this with `FUN_0023c040` (the class with `Tex_Check%02d`, `Lyt_Prf_Info_Check`). That is the confirm sheet's caret: row 4 is Username, edited live from `0x34ee50`. It uses `rowLeft + 14n` and is left as vanilla. A first attempt (2026-11-14) rewrote it by mistake and the Profile caret did not move. Other `Pts_Prf_Cur_Moji` users: Called lists `0x244144` / `0x244ac4`. Tests: `tests/test_patch_profile_caret.py`.
+
 ---
 
 ## 18. Azahar a/b + CIA input policy (2026-08-31)
@@ -2445,6 +2455,8 @@ python tools/ingest_pack.py path/to/nlpp-contrib.json --apply
 ```
 
 Dry-run is the default. `--apply` writes a changed line only when that repo dialog is still the Japanese baseline. A line that already has other text (shipped English) is a conflict and is left alone. `--force` replaces conflicts. A nickname-token multiset change on a line the volunteer changed, a drop in `※` or `▼`, or an edit to a circle / punctuation placeholder rejects the item and writes nothing. A line that already equals the shipped file is not a new token edit. A `●` count change warns and still applies.
+
+A changed line wider than the game draws warns and still applies: 30 columns in the talk window, 28 on a choice button, counted as `dialog_wrap.columns` counts them (ASCII 1, anything else 2, name markers at their budget). After `--apply`, run `python tools/audit_dialog_width.py <stem>` and re-break or shorten each listed line in the merged script before committing. The same audit runs when a review lands in `assets/script_contrib/` or a stem joins `proofread.json`. Older shipped text in stems nobody is adding is left alone; inject re-wraps it at spaces. The Scripts kit warns on every too-wide line and blocks Save only on lines the volunteer edited.
 
 Writes go to `assets/scripts/<stem>.xml` when that file exists, and to every matching `rebuild_dbin2/<pack>/<stem>.dbin2`. A stem Gemini already translated (Nene `a*` or Rinko `k*`) is not written back onto `assets/gemini_heroines/` or `rebuild_dbin2`. That review goes to `assets/script_contrib/` (`xml/<stem>.xml` and `dbin2/<pack>/<stem>.dbin2`). `script_inject.py` ships a contributor file whenever it is present, ahead of the optional Gemini pass and ahead of the community file. Review the diff, then bake / Drop CIA. This command does not bake. SMS proofreads are not part of this pack; a reviewed `assets/sms_contrib/maildic_*.en.xml` is only read at SMS splice time.
 
