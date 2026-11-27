@@ -648,9 +648,12 @@ Texture dump (`Utility_DumpTextures`) floods `Texture size (1x1) is not multiple
 | Gallery **submenu white headers** | ETC1A4 `Com_MultiWin_W01_Text02_*` @ **5237** via `FUN_00255a18` | Deployed (`Gallery` / Event / Illustration / Dream / Special / Gallery Options) — `tools/deploy_multiwin_headers_en.py` (plates of same labels also in **5244**) |
 | Gallery girl-select labels | ETC1A4 `Gallery_txt01..03` + RGBA4444 `Gallery_txt04..06` + `Gal_girl_select{M,N,R}` @ **5153** | Deployed (`Preview` / `Slideshow` / `All` + heroine names on list + Dream Gallery buttons) — `tools/deploy_gallery_common_en.py` |
 | Gallery Options strips `再生スピード` / `呼ばれ方` | ETC1A4 `Gallery_txt08` / `Gallery_txt09` @ **5153** | Deployed (`Playback Speed` / `Called As:` — Profile confirm copy; Zhoumaru). `Gallery_txt07` stays vanilla `BGM` (Zhoumaru dump is wrong Fitness). Same deploy. |
+| Trip Memory Gallery top-right lock toggle `解除` | RGBA4444 `Com_btn_rk01_b{,ON}` / `Com_btn_rk02_b{,ON}` @ **5153** (36×36, only copy in img.bin) | Deployed (`Lock` / `Unlock`; Zhoumaru `Gallery_Common.check/timg`, pinned — the nested `Gallery_Common/timg` revision reads `Locked`, a state, and `find_ui_png` would pick it). NCommonIcon **5238** has its own ETC1A4 64×64 twins, already EN. Same deploy. |
+| Special Gallery zoom softkeys `拡大` / `縮小` | RGBA4444 `Gal_Kakudai01` / `Gal_Kakudai03` @ **5153** (40×40, only copy in img.bin) | Deployed (`Zoom In` / `Zoom Out`; Zhoumaru nested `Gallery_Common/timg` revision — the top-level `timg` copy reads only `In` / `Out`). Same deploy. |
 | Communication home | ETC1A4 Text04 @ **5241** (Heart to Heart pill/plate font-rendered A8) | Deployed (`Communication` / Heart to Heart / Business Card / Wireless Battle) |
 | Girlfriend Comm. session rows `２人会話を募集` / `３人会話を募集` / `会話に参加` | ETC1A4 `Com_M_Sel_Btn_Text04_01_04..06` @ **5241** | Zhoumaru `NCommonMSel(7).check`: **Find Two-Person Chat** / **Find Three-Person Chat** / **Join Chat** — `deploy_msel_menus_en.py` |
 | Wireless Battle session rows `対戦相手を募集` / `対戦参加` | ETC1A4 `Com_M_Sel_Btn_Text04_03_01..02` @ **5241** | Zhoumaru `NCommonMSel(7).check`: **Find Battle Opponent** / **Join Battle** — same deploy |
+| Profile Card edit menu `名刺編集` + rows `デザイン変更(表面)` / `表示設定(裏面)` / `添付画像(裏面)` / `メッセージ編集(裏面)` (+ exchange / select / sticker rows) | ETC1A4 `Com_M_Sel_Btn_Text04_02_00`, `_04..12` + `Com_M_Sel_Plate_Text04_02_02..08` @ **5240** | Zhoumaru `NCommonMSel(8).check`: **Edit Profile Card** / Edit Design (Front Side) / Edit Display (Back Side) / Attach Photo (Back Side) / Edit Message (Back Side) / Find Exchange Partner / Join Direct Exchange / Edit / Select Profile Card / Apply Sticker. Fits the 5240 zopfli slot without hard glyphs. `deploy_msel_menus_en.py` |
 | Girlfriend Introduction / Double Date rows | ETC1A4 `Com_M_Sel_Btn_Text04_01_07..10` @ **5241** | Zhoumaru: **Introduce Girlfriend** / **Get Introduced** / **Find Couple** / **Join Double Date** |
 | Girlfriend Comm. white header `カノジョ通信` | ETC1A4 MultiWin `Text04_01_00` (+ `01_01`) @ **5237** + A8 plate `Plate_Text04_01_01` @ **5241** | **Heart to Heart** — see **§12.4.1**. Home-menu row `Btn_Text04_01_01` is the same wording. Loading hang was Azahar `OpenLinkFile` — **§10.1**. |
 | Business Card submenu | A8 Text04_02 @ **5240** | Deployed (header + My/Friends/Direct Exchange/StreetPass) |
@@ -660,7 +663,7 @@ Texture dump (`Utility_DumpTextures`) floods `Texture size (1x1) is not multiple
 | Select Save Data **表面 / 裏面** toggle | ETC1A4 `B_Card_b_btn_lite` @ **5238** (highlight `B_Card_b_btn_on`, pill `B_Card_b_btn_base` stay) | **Front Side / Back Side** — Zhoumaru `NCommonIcon.check`. Last-writer on **5238** after Restore Default so the softkey chain cannot drop it. `tools/deploy_card_side_btn_en.py` |
 | Friends list sort `受信日時` | LA8 `Flist_Txt03` @ Card **4152** | Deployed (`Received Date`; Zhoumaru `Card.check` master as LA8. fmt 3 is LA8, so the old "yellow key / cyan ink" read was LA8 bytes decoded as RGB565 and shipped a 1-bit slab) |
 | Mail sort popup `並べ替え方法` | ETC1A4 `Mail_PopTxt04` / `05` + RGBA4444 Cancel @ Mail **5207** | Deployed (`Sort Method` / Timestamp·Sender·Lock / `Cancel`; Heisei self-render — `deploy_mail_sort_en.py`; not Zhoumaru) |
-| Save-card field labels `名前` / `カノジョの名前` | RGBA4444 `B_Card04_txt01` / `txt06` @ Card **4152**, **128×28** | **Name** / **Girlfriend's Name** on the card field list. The two-bar pink screen is a different draw — see **§12.4.5**. A blank folder from the main menu is `FUN_0014ed0c` — **§12.4.6**. |
+| Save-card field labels `名前` / `カノジョの名前` | RGBA4444 `B_Card04_txt01` / `txt06` @ Card **4152**, **128×28** | **Name Display** / **GF's Name** (Zhoumaru, same face as the other Edit Display (Back Side) rows; 本名 / HN toggle `Bc_04_b_btn1_lite` fitted to the pill). The two-bar pink screen is a different draw — see **§12.4.5**. A blank folder from the main menu is `FUN_0014ed0c` — **§12.4.6**. |
 | Business Card field-label stickers `名前` / `呼ばれ方` / `出身地` / `呼び方` / `カノジョの名前` | ETC1A4 `Seal_T000`–`T004`, **160×64**, one per package `ExCardCommonT000..004.arc` @ **4315–4319** | **Name / She Calls Me / Hometown / I Call Her / Girlfriend's Name**. Vanilla plate with the tab rows re-interpolated over the old glyphs (the Chinese-patch PSDs have seams), DF Chubu Maru Gothic W7 in each sticker's ink + pale halo. `tools/render_card_seal_labels_en.py` → `assets/images/ExCardCommonT00N/timg/`, baked by `pack_images`. `Seal_T005`+ are award/play-style badges, still JP |
 | Profile header + field labels | A8 `Com_M_Sel_Plate_Text01_00_00` @ **5246** + RGB565 atlas `Profile_Info_Profile_t` @ **5252** | Header **Profile** — see **§12.4.2**. Field labels Heisei W5 size 15 2× AA + vanilla chroma ramps (Last Name / First Name / Birthday / M·D / Blood / Hometown). Order is the JP fields (姓 then 名), not Western — **§12.4.4**, `tools/deploy_profile_en.py` |
 | Profile Written/Called names | RGB565 `Profile_Info_Call01_t` @ **5252** | Deployed (`Last Name` / `First Name` / `Written` / `Called`; chroma AA, not 1-bit) — **§12.4.4**, `tools/deploy_profile_en.py` |
@@ -907,7 +910,7 @@ The setter at `0x001ff868` also sets each text object's per-glyph spacing (`+0x1
 
 #### 12.4.5 Save-card name labels vs the two-bar plate (2026-09-22)
 
-`B_Card04_txt01` / `txt06` @ Card **4152** are the card field list (名前 / カノジョの名前, 128×28 RGBA4444). Heisei **Name** / **Girlfriend's Name** is spliced there (`tools/deploy_card_name_labels_en.py`). The field row itself is `Lyt_B_Card04_btn`: `Vis_White_Base` and `Vis_com_btn_m_00`–`_08` are stored with pane flag bit 0 clear. That flag is set by the card deploy, and it is not the folder page.
+`B_Card04_txt01` / `txt06` @ Card **4152** are the card field list (名前 / カノジョの名前, 128×28 RGBA4444). Heisei **Name** / **Girlfriend's Name** is spliced there (`tools/deploy_card_name_labels_en.py`). The field row itself is `Lyt_B_Card04_btn`: `Vis_White_Base` and `Vis_com_btn_m_00`–`_08` are stored with pane flag bit 0 clear, and they must stay clear. `Lyt_B_Card04_btn` is the **Edit Display (Back Side)** ON/OFF list: six rows under `Anm_Btn_P01` (page 1) and three under `Anm_Btn_P02` (page 2); the game shows the current page's rows itself. The card deploy used to force all ten visible (chasing the main-menu Name Card, which is not this layout — §12.4.6). That drew page 2's labels over page 1 and every ON/OFF tap data-aborted (FAR `0x4`, PC `0x6C2FD0`, LR `0x6C7198`). The deploy now clears the bit (`hide_field_row`), which also repairs a bake that still carries the flip.
 
 FileSelect **5152** has two `Pic_Dsel_data` panes. `Pts_Dsel_Data` is the live one: `MenuDSelData.dmst` plays `Pts_Dsel_Data_Tag_Act00..02` and swaps the BCLIM:
 
@@ -931,27 +934,21 @@ Next step for this screen: GPU-dump the two bars and match the texture. Do not t
 | Ink | Gray `(48,48,48)` + alpha. The pane tints it blue. Same header ink `(68,68,68)` |
 | Placement | Glyphs sit in the top 16px, left pad **x≈13**. Centered header text would land in the value field |
 
-**Zhoumaru `Card.check` is the wrong master**
+**What shipped (2026-11-27)**
 
-| Stem | PNG |
-|------|-----|
-| `B_Card04_txt01` | **Last Name** — that is 苗字, not 名前 |
-| `B_Card04_txt06` | **Girlfriend's Name**, but the glyphs run to the sheet edge |
+These labels are the **Edit Display (Back Side)** rows. Zhoumaru `Card.check` paints all nine (`txt01..09`) in one face, ink `(51,51,51)` and left edge x≈10. The current pack's `txt01` reads **Name Display** (an older pack read Last Name) and `txt06` reads **GF's Name**. `tools/deploy_card_name_labels_en.py` ships both, so the two rows match the other seven. The earlier Heisei W5 render (`render_tab_label`: gray `(68,68,68)`, x=13, a different face) stood out next to them and is now only the fallback when a master is missing.
 
-**What shipped**
+The 本名 / HN toggle `Bc_04_b_btn1_lite` (126×44 RGBA4444) keeps Zhoumaru's "Full Name / Username" glyphs, but that master spans x 6–54 and 70–120 and runs past the pill. `fit_toggle` splits it at the widest gap, scales both words by the same factor (~0.85) to fit 42 / 44 px, and centres them on the ON / OFF columns (x 34 / 83), the same centres as `B_Card04_b_btn_lite`.
 
-`render_tab_label` in `tools/deploy_card_name_labels_en.py`: Heisei W5 size 15 on a **16px** strip (same core as Heart to Heart / Profile), 2× bilinear, ink `(68,68,68)`, alpha peak-normalized, **left-aligned** at x=13, strip pasted at the top of the 128×28 sheet. **Name** lands about x 13–48. **Girlfriend's Name** fits at that size (about x 13–119, gh ~13) so the bar copy stays the full phrase. Live Card.arc, after `deploy_card_flist_en.py`, so Received Date stays.
-
-Redeploy: `python tools/deploy_card_name_labels_en.py` (bake + Azahar). Fully quit Azahar so LayeredFS reloads.
+Live Card.arc, after `deploy_card_flist_en.py`, so Received Date stays. Redeploy: `python tools/deploy_card_name_labels_en.py` (bake + Azahar). Fully quit Azahar so LayeredFS reloads.
 
 **Do not**
 
-1. Pack Zhoumaru txt01 — it says Last Name.
-2. Center the string on the 128px sheet.
-3. Start the renderer at 28px tall (glyphs would outgrow the header bars).
-4. Shorten to "Her Name" while size 15 still fits the sheet.
-5. Treat this card list as the pink two-bar screen. That screen is a folder-tab (see above), not `Pic_Font` on `Lyt_Com_DataPlate`.
-6. Flip `Vis_` on **5208** / **5152** / **4152** to bring back the main-menu Name Card. That page is the `FUN_0014ed0c` setup branch — **§12.4.6**.
+1. Mix Heisei renders into this row set while Zhoumaru masters exist.
+2. Ship the raw Zhoumaru toggle — the words overflow the pill.
+3. Force the `Lyt_B_Card04_btn` `Vis_` panes visible (page 2 draws over page 1 and ON/OFF crashes; see above).
+4. Treat this card list as the pink two-bar screen. That screen is a folder-tab (see above), not `Pic_Font` on `Lyt_Com_DataPlate`.
+5. Flip `Vis_` on **5208** / **5152** / **4152** to bring back the main-menu Name Card. That page is the `FUN_0014ed0c` setup branch — **§12.4.6**.
 
 #### 12.4.6 Main-menu Name Card stays an empty folder (2026-09-22)
 

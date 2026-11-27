@@ -694,7 +694,7 @@ def test_dsel_main_errors(tmp_path, monkeypatch):
 
 
 def _card_layout() -> bytes:
-    sections = [pane(b"pan1", name, 0) for name in sorted(card.SHOW_PANES)]
+    sections = [pane(b"pan1", name, 0) for name in sorted(card.HIDE_PANES)]
     sections.append(pane(b"pan1", "SkipMe", 0))
     sections.append(pane(b"grp1", "G", 0, size=32))
     return clyt(sections)
@@ -706,6 +706,7 @@ def _card_files() -> dict[str, bytes]:
         # Basename only: find("timg/...") still resolves a unique stem.
         "B_Card04_txt06.bclim": noise_bclim(128, 28, 8, seed=12),
         "blyt/Lyt_B_Card04_btn.bclyt": _card_layout(),
+        "timg/Bc_04_b_btn1_lite.bclim": noise_bclim(126, 44, 8, seed=13),
     }
 
 
@@ -717,11 +718,11 @@ def test_card_label_edges_and_main(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="cannot fit"):
         card.render_tab_label(16, 8, "Girlfriend's Name")
     with pytest.raises(RuntimeError, match="bad card field"):
-        card.show_field_row(b"XXXX" + bytes(32))
+        card.hide_field_row(b"XXXX" + bytes(32))
     bad_len = bytearray(clyt([pane(b"pan1", "Vis_White_Base", 1)]))
     struct.pack_into("<I", bad_len, 0x0C, 3)
     with pytest.raises(RuntimeError, match="bad card field"):
-        card.show_field_row(bytes(bad_len))
+        card.hide_field_row(bytes(bad_len))
 
     img = tmp_path / "img.bin"
     write_img(img, {card.PKG: packed(_card_files())})
@@ -764,6 +765,20 @@ def test_card_main_errors(tmp_path, monkeypatch):
     bind(monkeypatch, tmp_path, card, img)
     with pytest.raises(SystemExit, match="not RGBA4444"):
         card.main()
+
+    files = _card_files()
+    del files["timg/Bc_04_b_btn1_lite.bclim"]
+    write_img(img, {card.PKG: packed(files)})
+    bind(monkeypatch, tmp_path, card, img)
+    with pytest.raises(SystemExit, match="Bc_04_b_btn1_lite"):
+        card.main()
+
+    write_img(img, {card.PKG: packed(_card_files())})
+    bind(monkeypatch, tmp_path, card, img)
+    monkeypatch.setattr(card, "ZHOUMARU_DIR", tmp_path / "no_masters")
+    with pytest.raises(SystemExit, match="Zhoumaru 126x44"):
+        card.main()
+    monkeypatch.undo()
 
     files = _card_files()
     del files["blyt/Lyt_B_Card04_btn.bclyt"]
