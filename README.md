@@ -358,6 +358,7 @@ New work on **this** patcher. Not the 2016–17 NLPPATCH / tooling lineage in th
 | **Lieutenant Dan** | Proofreading |
 | **Armando Esteban Quito** | Translated Nene's first day at Dixie's (`a000`) and lines in her confession and date scenes (`a002`, `a004`, `a005`) |
 | **Dnnz.Cstr** | Translated Rinko's hair and outfit reactions (`k007`) |
+| **Lyud** | Translated Nene's date cancellation calls, hair and outfit reactions, date outings, and childhood talks (`a006`, `a007`, `a011`, `a012`) |
 | **i need help here...** | Knowledge sharing |
 | **( ˘ ᵕ˘(˘ᵕ ˘ )** | Shared save files that unlocked quicker access to post-game context |
 
