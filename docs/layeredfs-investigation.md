@@ -117,3 +117,24 @@ the index. Their notes mention a white screen after repacking images, fixed by a
 - Azahar hooks documented in `ab_test/README.md`: `NLPP_EMU_NAME_WALK_ABORT`, `NLPP_EMU_MENU_VT`, `NLPP_EMU_PANE_FLAG`.
 - The crash guards are in `src/patch_chunk_walk_guard.py`. They came from LayeredFS runs and also ship in
   `name_input_code.bin` (the CIA boots with them in place; no CIA without them has been tested).
+
+## Emulator LayeredFS folders (moved from the root README)
+
+LayeredFS still works for emulator tests. Pass `--layeredfs-out <folder>` to `src/patch_cia.py` to write one by hand, then copy it into Azahar/Citra’s `load/mods/`. The A/B workflow in `ab_test/` does this for you.
+
+The crash-guards added for the title scene (null panes, bad name-walk offsets, non-heap texture pointers) came from LayeredFS runs. They ride along in `name_input_code.bin`, which the CIA also uses, and the CIA boots fine.
+
+### A hand-built LayeredFS folder needs this repo’s `code.bin`
+
+Retail `code.bin` already loads textures. A BCLIM in `romfs/img.bin` is accepted only when its pointer is 128-byte aligned, the `CLIM` header and `imag` block match, and the format byte hits a GPU row (A8, RGBA4444, ETC1A4, and the rest). A valid English texture gets that far on an unpatched executable. Details: [`technical.md` §5.4](technical.md).
+
+Two English graphics are outside that loader, so a `--layeredfs-out` folder also needs `release/name_input_code.bin` copied to `code.bin` beside `romfs/`:
+
+1. **Main Menu Eng Patch badge.** The title layout adds a picture pane retail does not have. When the hub rebuilds, that pane can be a null child, and retail `FindPaneByName` jumps to address 0. The menu aborts before it finishes drawing. The patched executable skips that attach ([`technical.md` §15.7](technical.md)).
+2. **CESA thank-you blurb.** Retail draws the companion logo as a 400×400 quad. The English texture is 240×320. The patched executable keeps that real size so the blurb stays on the pane ([`technical.md` §12.7](technical.md)).
+
+Azahar picks up `code.bin` only when it is in the folder. A folder with English `img.bin` and no `code.bin` runs the retail ExeFS: the textures are present, then the hub aborts and the thank-you quad is the wrong size.
+
+Use the `code.bin` from the same bake. It is rebuilt from vanilla during the bake (`deploy_name_input_en.py`), and an older ExeFS can miss one of those two hooks. The same file also carries the romaji name keyboard, Message Speed, and the SpotPass Watcher embed. The CIA gets it the same way: Drop CIA injects it into the ExeFS.
+
+Deploy scripts mirror into Azahar LayeredFS by default when that mod `img.bin` exists (`NLPP_ALSO_AZAHAR=0` to opt out). For iterative testing prefer `ab_test/` instances (`.\ab_test\make.ps1 deploy-a`) over roaming AppData — see [`ab_test/README.md`](../ab_test/README.md).

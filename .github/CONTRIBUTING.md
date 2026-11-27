@@ -9,7 +9,7 @@ and toolchain — is where the actual work happens and where volunteer tasks are
 
 Most leftover **dialogue / SMS / TRB / UI PNG** help is through the browser
 [localization workbench](https://github.com/czyrustuazon/nlpp-localization-workbench)
-(no Python). See root `README.md` → **Volunteer localization workbench**.
+(no Python). See root `README.md` → **Help translate**; maintainer ingest is in `docs/technical.md` §25.13.
 
 For patcher / RE / QA tasks, browse
 [open Issues](https://github.com/czyrustuazon/NewLovePlusPlusEngPatcher/issues),
@@ -48,6 +48,40 @@ Then the workflow: **fork** this repo to your account → **clone** it locally �
 **branch** → make your edit → **commit** and **push** → open a **pull request**. GitHub's
 own [beginner docs](https://docs.github.com/en/get-started) cover the mechanics of each
 step better than anything worth rewriting here.
+
+## Git commit signing
+
+PRs into `main` require **verified** commit signatures. Prefer **GPG** (GitHub verifies these reliably). Use the same email as your commits (GitHub noreply is fine).
+
+```bash
+# 1) Create a key (interactive). Choose RSA 4096, set email to your GitHub noreply
+#    e.g. 12345678+USERNAME@users.noreply.github.com
+gpg --full-generate-key
+
+# 2) Copy the KEYID from the sec line (example: rsa4096/ABCDEF1234567890 → ABCDEF1234567890)
+gpg --list-secret-keys --keyid-format LONG
+
+# 3) Upload the public key: GitHub → Settings → SSH and GPG keys → New GPG key
+gpg --armor --export KEYID
+
+# 4) Tell git to sign with that key (replace KEYID with the real id from step 2)
+git config --global gpg.format openpgp
+git config --global user.signingkey KEYID
+git config --global commit.gpgsign true
+git config --global tag.gpgsign true
+```
+
+Probe: `git commit --allow-empty -S -m "gpg probe"` then `git log -1 --show-signature` (should show a good signature). Remove the probe with `git reset --hard HEAD~1`.
+
+To re-sign an existing PR branch onto `main` after enabling GPG:
+
+```bash
+git fetch origin
+git rebase --force-rebase -S origin/main
+git push --force-with-lease origin HEAD
+```
+
+SSH commit signing is optional and not documented here — GitHub may leave SSH-signed commits **Unverified** (`unknown_key`) even when the Signing key fingerprint matches.
 
 ## Before you open a pull request (patcher code)
 
