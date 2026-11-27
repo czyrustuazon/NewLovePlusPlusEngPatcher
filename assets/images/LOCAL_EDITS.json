@@ -528,6 +528,54 @@
       "blob": "621be50e3005616c550038c3360e1968842f27ef",
       "commit": "42e842f",
       "reason": "\"Anywhere Date\" plate: RGB flattened to its (51,51,51) ink (hidden texels were black) and alpha cut to 6 levels so NCommonMSel.arc zopflis into pkg 5243's 2323-byte slot; the d201351 master was 435 bytes over and shipped Japanese. No visible change at 4x."
+    },
+    {
+      "path": "Schedule.check/timg/Scd_Change_Btn04_Off.png",
+      "blob": "97b69ab06053560f67c3687b13d5970b07784bf6",
+      "commit": "965ddb7",
+      "reason": "Calendar Lock button (ロック/アンロック are actions): replaced Zhoumaru's \"Locked\" revision with their top-level \"Lock\" master."
+    },
+    {
+      "path": "Schedule.check/Schedule/Scd_Change_Btn04_Off.png",
+      "blob": "97b69ab06053560f67c3687b13d5970b07784bf6",
+      "commit": "965ddb7",
+      "reason": "Calendar Lock button (ロック/アンロック are actions): replaced Zhoumaru's \"Locked\" revision with their top-level \"Lock\" master."
+    },
+    {
+      "path": "Schedule.check/timg/Scd_Change_Btn04_On.png",
+      "blob": "a1f19ff348f7c94683a2587c2a7902b29214b9f8",
+      "commit": "965ddb7",
+      "reason": "Calendar Lock button (ロック/アンロック are actions): replaced Zhoumaru's \"Locked\" revision with their top-level \"Lock\" master."
+    },
+    {
+      "path": "Schedule.check/Schedule/Scd_Change_Btn04_On.png",
+      "blob": "a1f19ff348f7c94683a2587c2a7902b29214b9f8",
+      "commit": "965ddb7",
+      "reason": "Calendar Lock button (ロック/アンロック are actions): replaced Zhoumaru's \"Locked\" revision with their top-level \"Lock\" master."
+    },
+    {
+      "path": "Schedule.check/timg/Scd_Change_Btn05_Off.png",
+      "blob": "d5b43561868c579653158a2be92eead70b840355",
+      "commit": "965ddb7",
+      "reason": "Calendar Unlock button (ロック/アンロック are actions): replaced Zhoumaru's \"Unlocked\" revision with their top-level \"Unlock\" master."
+    },
+    {
+      "path": "Schedule.check/Schedule/Scd_Change_Btn05_Off.png",
+      "blob": "d5b43561868c579653158a2be92eead70b840355",
+      "commit": "965ddb7",
+      "reason": "Calendar Unlock button (ロック/アンロック are actions): replaced Zhoumaru's \"Unlocked\" revision with their top-level \"Unlock\" master."
+    },
+    {
+      "path": "Schedule.check/timg/Scd_Change_Btn05_On.png",
+      "blob": "321855ff65620bd6ef3328f81a2aff0cba7ae598",
+      "commit": "965ddb7",
+      "reason": "Calendar Unlock button (ロック/アンロック are actions): replaced Zhoumaru's \"Unlocked\" revision with their top-level \"Unlock\" master."
+    },
+    {
+      "path": "Schedule.check/Schedule/Scd_Change_Btn05_On.png",
+      "blob": "321855ff65620bd6ef3328f81a2aff0cba7ae598",
+      "commit": "965ddb7",
+      "reason": "Calendar Unlock button (ロック/アンロック are actions): replaced Zhoumaru's \"Unlocked\" revision with their top-level \"Unlock\" master."
     }
   ]
 }
