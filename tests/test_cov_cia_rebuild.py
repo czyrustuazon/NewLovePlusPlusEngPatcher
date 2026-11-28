@@ -3127,6 +3127,30 @@ def test_cia_leftover_edges(monkeypatch, tmp_path: Path, capsys):
         )
         == 0
     )
+    # --layeredfs-zip: Drop's dev_testing zip replaces the loose folder.
+    lfs_zip = tmp_path / "dev_testing" / "luma"
+    assert (
+        patch_cia._cmd_patch_body(
+            _ns(
+                layeredfs_only=True,
+                layeredfs_out=str(lfs_zip),
+                layeredfs_zip=True,
+                keep_work=False,
+                no_log=True,
+                no_images=True,
+                skip_hash=True,
+            ),
+            rom,
+            "cia",
+            dbin,
+            work,
+            out,
+            _timer(),
+        )
+        == 0
+    )
+    assert (lfs_zip.parent / patch_cia.LAYEREDFS_ZIP_NAME).is_file()
+    assert not (lfs_zip / patch_cia.TITLE_ID).exists()
 
     packed_img = tmp_path / "packed.img"
     packed_img.write_bytes(b"pack")
@@ -3185,6 +3209,12 @@ def test_cia_leftover_edges(monkeypatch, tmp_path: Path, capsys):
     args = _ns(with_images=False, no_images=False, skip_hash=True, keep_work=True, no_log=True,
                layeredfs_out=str(tmp_path / "lfs4"))
     assert patch_cia._cmd_patch_body(args, rom, "cia", dbin, work, sub2, _timer()) == 0
+    # Full rebuild with --layeredfs-zip reports the zip, not the folder.
+    zip_out = tmp_path / "dev_testing_cia" / "luma"
+    args = _ns(with_images=False, no_images=False, skip_hash=True, keep_work=True, no_log=True,
+               layeredfs_out=str(zip_out), layeredfs_zip=True)
+    assert patch_cia._cmd_patch_body(args, rom, "cia", dbin, work, sub2, _timer()) == 0
+    assert (zip_out.parent / patch_cia.LAYEREDFS_ZIP_NAME).is_file()
 
     def fail_rebuild(_args, **_kwargs):
         raise patch_cia.PatchError("rebuild")

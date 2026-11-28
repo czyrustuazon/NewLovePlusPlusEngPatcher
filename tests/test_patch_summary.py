@@ -96,9 +96,7 @@ def test_summary_timing_uses_drop_start_not_inject_timer(monkeypatch):
     drop_start = 1_000_000.0
     monkeypatch.setenv("NLPP_T0", f"{int(drop_start)}\r")
     timer = patch_cia.RunTimer("CIA patcher", heartbeat_s=None)
-    elapsed, started = patch_cia.summary_timing(
-        timer, _args(), now=drop_start + 3723
-    )
+    elapsed, started = patch_cia.summary_timing(timer, _args(), now=drop_start + 3723)
     timer.finish("test")
     assert elapsed == "1h02m03s"
     assert started == patch_cia.format_started_at(drop_start)
@@ -300,9 +298,12 @@ def test_resolve_patch_log_path_default_and_flags(tmp_path: Path, monkeypatch):
     assert default == tmp_path / "out" / "log.txt"
 
     custom = tmp_path / "my.log"
-    assert patch_cia.resolve_patch_log_path(
-        argparse.Namespace(log=str(custom), no_log=False)
-    ) == custom.resolve()
+    assert (
+        patch_cia.resolve_patch_log_path(
+            argparse.Namespace(log=str(custom), no_log=False)
+        )
+        == custom.resolve()
+    )
 
     log_dir = tmp_path / "somewhere"
     log_dir.mkdir()
@@ -355,7 +356,12 @@ def test_cleanup_out_dir_keeps_prefixed_install_outputs(tmp_path: Path, monkeypa
     out = tmp_path / "out"
     out.mkdir()
     (out / "scratch.bin").write_bytes(b"x")
-    luma = out / patch_cia.OUT_LAYEREDFS_PREFIX / patch_cia.LAYEREDFS_DIR_NAME / "00040000000F4E00"
+    luma = (
+        out
+        / patch_cia.OUT_LAYEREDFS_PREFIX
+        / patch_cia.LAYEREDFS_DIR_NAME
+        / "00040000000F4E00"
+    )
     luma.mkdir(parents=True)
     cia = out / patch_cia.CIA_FILENAME
     cia.write_bytes(b"cia")
@@ -423,7 +429,9 @@ def test_summary_ok_when_gemini_copy_was_cleaned_up(tmp_path: Path, monkeypatch)
 def test_zip_layeredfs_for_dev_testing_packs_sd_layout(tmp_path: Path):
     import zipfile
 
-    out = tmp_path / "out" / patch_cia.OUT_DEV_TESTING_NAME / patch_cia.LAYEREDFS_DIR_NAME
+    out = (
+        tmp_path / "out" / patch_cia.OUT_DEV_TESTING_NAME / patch_cia.LAYEREDFS_DIR_NAME
+    )
     title = out / patch_cia.TITLE_ID
     (title / "romfs").mkdir(parents=True)
     (title / "code.bin").write_bytes(b"code")
@@ -472,3 +480,76 @@ def test_write_layeredfs_readme_says_broken(tmp_path: Path, monkeypatch):
     assert "THIS DOES NOT WORK" in text
     assert "USE THE CIA INSTEAD" in text
     assert "No support will be provided" in text
+
+
+def test_zip_layeredfs_leaves_nonempty_parent_and_tolerates_rmdir_error(
+    tmp_path: Path, monkeypatch
+):
+    out = tmp_path / "luma"
+    (out / patch_cia.TITLE_ID).mkdir(parents=True)
+    (out / patch_cia.TITLE_ID / "code.bin").write_bytes(b"c")
+    (out / "other.txt").write_text("keep", encoding="utf-8")
+    patch_cia.zip_layeredfs_for_dev_testing(out)
+    assert (out / "other.txt").is_file()  # folder not empty: left in place
+    assert not (out / patch_cia.TITLE_ID).exists()
+
+    out2 = tmp_path / "x" / "luma"
+    (out2 / patch_cia.TITLE_ID).mkdir(parents=True)
+    (out2 / patch_cia.TITLE_ID / "code.bin").write_bytes(b"c")
+
+    def deny(self):
+        raise OSError("busy")
+
+    monkeypatch.setattr(Path, "rmdir", deny)
+    zip_path = patch_cia.zip_layeredfs_for_dev_testing(out2)
+    assert zip_path.is_file()
+    assert out2.is_dir()  # rmdir failure is ignored
+
+
+def test_write_layeredfs_patch_code_skips_sd_install(tmp_path: Path, monkeypatch):
+    import patch_code
+
+    calls = []
+    monkeypatch.setattr(patch_cia, "install_luma_title_code", lambda p: calls.append(p))
+    monkeypatch.setattr(
+        patch_code,
+        "write_patched_code_bin",
+        lambda src, dest, force=True: dest.write_bytes(b"patched"),
+    )
+    monkeypatch.setattr(
+        patch_cia, "NAME_INPUT_CODE", tmp_path / "absent_name_input.bin"
+    )
+    dbin = tmp_path / "dbin"
+    for pack in patch_cia.PACKS:
+        (dbin / pack).mkdir(parents=True)
+    vanilla = tmp_path / "vanilla_code.bin"
+    vanilla.write_bytes(b"v")
+    out = tmp_path / "luma"
+    patch_cia.write_layeredfs(
+        out,
+        dbin,
+        patch_code=True,
+        code_bin_src=vanilla,
+        skip_name_patches=True,
+        install_sd_code=False,
+    )
+    assert calls == []
+    assert (out / patch_cia.TITLE_ID / "code.bin").read_bytes() == b"patched"
+
+
+def test_summary_names_dev_testing_zip(tmp_path: Path):
+    out = tmp_path / "dev_testing" / "luma"
+    out.mkdir(parents=True)
+    zipped = out.parent / patch_cia.LAYEREDFS_ZIP_NAME
+    zipped.write_bytes(b"PK")
+    lines = patch_cia.build_patch_summary(
+        out_cia=None,
+        packed_img=None,
+        layered_img=None,
+        layeredfs_out=out,
+        romfs_overlay=None,
+        args=_args(),
+    )
+    text = "\n".join(lines)
+    assert str(zipped) in text
+    assert "BROKEN on hardware, dev testing only" in text
