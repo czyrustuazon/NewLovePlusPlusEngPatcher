@@ -264,6 +264,7 @@ def test_baseline_name_kanji_rebuilds_and_deploys(tmp_path: Path, monkeypatch, c
     for fn in (
         "apply_shared_serial_passwords",
         "apply_weather_weekdays",
+        "apply_photo_info_labels",
         "apply_called_readings",
         "apply_honorific_suffixes",
         "append_confirm_message",
@@ -274,7 +275,7 @@ def test_baseline_name_kanji_rebuilds_and_deploys(tmp_path: Path, monkeypatch, c
 
     assert name_kanji.main(["--deploy-azahar"]) == 0
     out = tmp_path / "out" / "textresource_jpn_namekanji.trb"
-    assert out.read_bytes() == b"trb+rapplyapplyapplyapplyappenappen"
+    assert out.read_bytes() == b"trb+rapplyapplyapplyapplyapplyappenappen"
     assert (azahar / "textresource_jpn.trb").read_bytes() == out.read_bytes()
     assert (azahar / "textresource_jpn.trb.bak_pre_namekanji").read_bytes() == b"old"
     assert (azahar / "textresource_config.trb").read_bytes() == b"cfg" + str(0xC0000).encode()
@@ -462,8 +463,8 @@ def test_layeredfs_falls_back_to_release_code_when_inject_unset(
     readme = (out / "README.txt").read_text(encoding="utf-8")
     assert "optionally code.bin" not in readme
     assert "still kept on disk" not in readme
-    assert "English graphics load only when code.bin is in this folder." in readme
-    assert "failed CIA rebuild deletes this folder" in readme
+    assert "English graphics load only with it beside romfs/" in readme
+    assert "THIS DOES NOT WORK" in readme
 
 
 def test_cia_failure_deletes_layeredfs_without_code_bin(tmp_path: Path, capsys):
@@ -492,9 +493,10 @@ def test_cia_failure_deletes_layeredfs_with_code_bin(
     (out / "README.txt").write_text("install me\n", encoding="utf-8")
     cia = out_root / patch_cia.CIA_FILENAME
     cia.write_bytes(b"partial")
-    note = out_root / patch_cia.OUT_NOT_BOTH_NAME
-    note.mkdir(parents=True)
-    (note / "README.txt").write_text("pick one\n", encoding="utf-8")
+    note = out_root / patch_cia.OUT_DEV_TESTING_NAME
+    note.mkdir(parents=True, exist_ok=True)
+    (note / patch_cia.DEV_TESTING_README_NAME).write_text("broken\n", encoding="utf-8")
+    (note / patch_cia.LAYEREDFS_ZIP_NAME).write_bytes(b"PK")
     monkeypatch.setattr(patch_cia, "ROOT", tmp_path)
     patch_cia._discard_outputs_after_cia_failure(out, out_cia=cia)
     assert not title.exists()

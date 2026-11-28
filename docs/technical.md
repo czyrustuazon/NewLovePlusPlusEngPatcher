@@ -659,6 +659,7 @@ Texture dump (`Utility_DumpTextures`) floods `Texture size (1x1) is not multiple
 | Business Card submenu | A8 Text04_02 @ **5240** | Deployed (header + My/Friends/Direct Exchange/StreetPass) |
 | Communication settings rows `すれちがい通信` / `いつの間に通信` / `ダブルデート` | RGBA4444 `Commu_Op_Text02/03/04` @ **4185** | **StreetPass** / **SpotPass** / **Double Date**. Zhoumaru Text02/Text04 are ToDoList / Gallery. Help line `Commu_Op_Text01` is the Zhoumaru ON/OFF sentence composited from alpha (RGB dump was noisy). The SpotPass row (`Pos_Text03`, `Pos_Btn_Change02`) and the DATA button (`Pos_Data_Btn`) are hidden and moved to y −1000 in `Lyt_Commu_Option.bclyt`: SpotPass state is read back from BOSS queries that `patch_spotpass_embed` stubs to 1, so OFF never stuck, and DATA needs the servers. The operator code (`0x104000..0x106800`) is vanilla. `tools/deploy_commu_option_en.py` |
 | Communication settings header `通信設定` | ETC1A4 `Com_M_Sel_Plate_Text04_04_00` @ **5241** (144×28) | **Communication Settings**, same cap line and face as the Gallery plates (Zhoumaru button glyphs, y=8). Mode 6 on the settings open binds this plate from the Communication archive. The menu row is the same words: `Com_M_Sel_Btn_Text04_04_00` (246×48, Geomanist). MultiWin `Text04_04_00` @ **5237** and the Options plate @ **5245** were already EN and are not this bar. `tools/deploy_commu_settings_header_en.py` (after `deploy_msel_menus_en.py`). |
+| StreetPass Settings slot badge `登録中` | ETC1A4 `Com_PassMarker02` (48×16) @ **5237**, `Pts_PassMarker` (arrow icon is `Com_PassMarker01`, no text) | **REC.** Zhoumaru `NCommon.check` master, vanilla yellow. `tools/deploy_multiwin_headers_en.py` (the 5237 last writer; in both the `--full` and the extras list). |
 | Select Save Data / StreetPass / Friends headers | plates @ **5240** | Deployed |
 | Select Save Data **表面 / 裏面** toggle | ETC1A4 `B_Card_b_btn_lite` @ **5238** (highlight `B_Card_b_btn_on`, pill `B_Card_b_btn_base` stay) | **Front Side / Back Side** — Zhoumaru `NCommonIcon.check`. Last-writer on **5238** after Restore Default so the softkey chain cannot drop it. `tools/deploy_card_side_btn_en.py` |
 | Friends list sort `受信日時` | LA8 `Flist_Txt03` @ Card **4152** | Deployed (`Received Date`; Zhoumaru `Card.check` master as LA8. fmt 3 is LA8, so the old "yellow key / cyan ink" read was LA8 bytes decoded as RGB565 and shipped a 1-bit slab) |
@@ -891,6 +892,8 @@ The patch also reorders three dates whose screens are not identified yet: `0x003
 **Web weather dates in ASCII (2026-10-27)**
 
 The weather string builder at file `0x005cc680` is the only code that reads TRB packs `0xD000`–`0xD002`. It builds every date out of vanilla full-width pieces: formats `%s%s／%s%s` and `%s%s／%s%s～%s%s／%s%s` (`0xD000` slots 0–1), weekdays (`0xD001`: bare `日`… in slots 0–6 for the forecast row, `（日）`… in slots 7–13 for today, which `translations.json` made `Ｓｕｎ`…), and digits `０`–`３１` (`0xD002`, tens and ones for dates, whole numbers for the day pills). Full-width glyphs are one em wide, so `１０／２０` and `Ｔｕｅ` drew with a gap after every character. `src/patch_weather_weekdays.py` (run by `deploy_name_kanji_trb.py`) appends ASCII rows and retargets only these INDX slots: `%s%s/%s%s`, `…-…`, `Su`…`Sa`, `Sun`…`Sat`, `0`–`31`. The vanilla STRI rows stay, because the day counter and the month unit share them.
+
+Anywhere Date → View Photo → Edit → i draws every picker value (Ssn., Time, Wx., Mood, Loc., Sit., plus the restaurant and transport lists) from TRB pack `0xC001` (INDX cat `0xC0` sub 1, 78 slots). Slots 5–8, 13, 14, 16 and 76 point at the shared single-kanji rows `朝 昼 夕 夜 雨 雪 雷 船`. The name-kanji rebuild leaves those rows Japanese, so the Time and Wx. boxes showed `昼` and `雨`. The small boxes are ~96 px and the Loc./Sit. boxes ~163 px, at ~9.7 px per ASCII column, and labels are centered and clip on both sides (`Early morning` drew as `rly mornin`). `src/patch_photo_info_labels.py` (run by `deploy_name_kanji_trb.py`) appends one ASCII row per slot and retargets only this pack, at most 9 columns in the small boxes (slots 0–34) and 15 in the wide ones. Its table, not `translations.json`, owns the English on this screen.
 
 The setter at `0x001ff868` also sets each text object's per-glyph spacing (`+0x178`, added to every advance in the draw at `0x0054b880`). It is -3 px for `Txt_Week` (the `10/21-10/27` range) and -2 px for `Txt_Week_%02d` (the day pills). That tightened the em-wide digits, but ASCII digits overlap at -3, and at -2 the first digit of `31` was clipped. `src/patch_weather_day_text.py` sets both to 0 (`0x001ffbf8`, `0x001ffcd0`: `mvn r0, #n` → `mov r0, #0`), next to its 64×28 `Txt_Day` capture. Months and days below 10 keep a leading zero (`09/05`) because the builder always looks up a tens digit.
 
@@ -1214,7 +1217,7 @@ Budget after lossless zopfli of Konami (~2875) + ProductionLogo (~8021) + 16×16
 | `tools/deploy_cesa_en.py` | Re-render CESA + companion then splice rebuilt pkg **90** |
 | `tools/rebuild_bake_img.py` | Gold bake: PNG pack → TRB → ordered deploys → SMS → `release/bake_img.bin` + `name_input_code.bin` |
 | `tools/fetch_release_bake.py` | Optional: download `bake_img.bin` + `romfs_overlay.zip` from **nlpp-gold-maker** GitHub Release tag `gold`, plus `name_input_code.bin` when that Release has it (`--best-effort` for Drop CIA fallback) |
-| `src/patch_cia.py` | Decrypted CIA/3DS in → inject scripts + gold bake + TRB overlay + name patches → CIA out (`out/NewLovePlusPlus-EN.cia`). LayeredFS only with `--layeredfs-out` (white-screens on hardware, see README) |
+| `src/patch_cia.py` | Decrypted CIA/3DS in → inject scripts + gold bake + TRB overlay + name patches → CIA out (`out/NewLovePlusPlus-EN.cia`). LayeredFS with `--layeredfs-out` (white-screens on hardware, see README); Drop adds `--layeredfs-zip` to pack it as the dev-testing-only zip in `out/dev_testing/` |
 | `src/extract_vanilla_from_rom.py` | Decrypt/extract vanilla `img.bin` + TRBs from dropped `.cia`/`.3ds` → `cache/vanilla_from_rom/` |
 | `src/exact_zlib.py` | Exact-length zlib: **empty-block first**, then zopfli / gap-tune / near-miss |
 | `src/run_timer.py` | Elapsed time on the same bottom row as the progress bar and current file (plain log + 60s heartbeat if not a TTY / ``NLPP_PLAIN_LOG=1``) |
@@ -1341,7 +1344,7 @@ First successful **self-contained** gold bake on a clean clone (no sibling `New 
 
 | Piece | Role |
 |-------|------|
-| `timg/Eng_Patch.bclim` | Separate ETC1A4 strip (`Eng Patch {PATCHER_RELEASE}` + newloveplus.loc.moe; currently **`v1.0.0-rc5.4`** on main); **Konami copyright style**: Heisei Gothic W5 half-width 12px, dark gray ink + white halo (`render_copyright_line`) |
+| `timg/Eng_Patch.bclim` | Separate ETC1A4 strip (`Eng Patch {PATCHER_RELEASE}` + newloveplus.loc.moe; currently **`v1.0.0-rc5.5`** on main); **Konami copyright style**: Heisei Gothic W5 half-width 12px, dark gray ink + white halo (`render_copyright_line`) |
 | `timg/Copyright.bclim` | **Vanilla Konami only** — never overwrite with Eng text |
 | `blyt/Pts_Copyright.bclyt` | `Pic_EngPatch` under `Nul_Copyright` (`ENG_PANE_TY=20`, `NUL_H=56`); DMST path, not `Lyt_Copyright` pics |
 | Deploy | `tools/deploy_title_engpatch_en.py` (hub labels + Eng insert); bake list last-writer for **5261** |
@@ -1466,7 +1469,7 @@ Working recipe: Pts wire + standalone BCLIM (Aug 2026 confirm). Soft white-only 
 
 ### 15.5 Gold bake acquisition workflow (Drop CIA — 2026-09-01)
 
-Design goal: **self-contained clone** — everything needed to *build* the bake is in git; the bake binary itself is not. Optional **nlpp-gold-maker** CI can publish a pre-built bake to skip the first local pack (typically about 40 minutes to 2 hours, depending on hardware; historically ~16h sequential zopfli) when that infra exists. This tree on **main** is still stamped **`v1.0.0-rc5.4`** (`PATCHER_RELEASE` / Eng Patch badge). `CIA_TITLE_VERSION` is **9**.
+Design goal: **self-contained clone** — everything needed to *build* the bake is in git; the bake binary itself is not. Optional **nlpp-gold-maker** CI can publish a pre-built bake to skip the first local pack (typically about 40 minutes to 2 hours, depending on hardware; historically ~16h sequential zopfli) when that infra exists. This tree on **main** is still stamped **`v1.0.0-rc5.5`** (`PATCHER_RELEASE` / Eng Patch badge). `CIA_TITLE_VERSION` is **10**.
 
 #### What git contains vs what a patched CIA needs
 
@@ -2047,7 +2050,7 @@ a/b guide: **`ab_test/README.md`**.
 
 Umbrella rollback: `exefs/code.bin.bak_pre_name_input_en`. Optional mode-tab BCLIM: `tools/deploy_input_keyboard_en.py` (pkg **5190**).
 
-**Live checklist:** first-boot Register Last name and Profile name edit open on the **grid** in **ABC** (not the CLEAR handwriting pad); only ABC, Symbols and Delete show in the button column; no pencil/grid tab, and tapping where the hidden buttons were does nothing. **Hiragana/Kata** show Hepburn romaji on the gojūon grid (not an empty checkerboard); tap → romaji in name field; **Kanji** tab has no candidate list (empty candidate chrome is OK — the gojūon keyboard itself must still show keys); ABC/Lower insert **ASCII** (not fullwidth `Ａ`); name length still ≤8 chars; Called list shows the typed ASCII name (not leftover `づ`).
+**Live checklist:** first-boot Register Last name and Profile name edit open on the **grid** in **ABC** (not the CLEAR handwriting pad); only ABC, Symbols and Delete show in the button column; no pencil/grid tab, and tapping where the hidden buttons were does nothing. **Hiragana/Kata** show Hepburn romaji on the gojūon grid (not an empty checkerboard); tap → romaji in name field; **Kanji** tab has no candidate list (empty candidate chrome is OK — the gojūon keyboard itself must still show keys); ABC/Lower insert **ASCII** (not fullwidth `Ａ`); name length still ≤8 chars (Spot Name in Anywhere Date › photo info takes its vanilla 10: `patch_input_strcat_raw` caps at max(caller r3, 8), and r3 is each field's vanilla glyph limit, 4 on the Profile name fields); Called list shows the typed ASCII name (not leftover `づ`).
 
 ### 17.2 Hard ban: `candmode_reset` (`+0x24 = 0`)
 
@@ -2247,6 +2250,24 @@ Three keyboard patches (sync after open, sync after resume, press the highlighte
 
 - **Log markers.** A throwaway `code.bin` in A's `exefs/` hooked kit open / sync / suspend / resume / `RedrawKeyboard` with `svc 0x3D` (`OutputDebugString`) and a **negative** length `-lr`. Azahar logs `OutputDebugString called with invalid length -N` at Warning, which the default `*:Info` filter shows, so `N` is the caller's VA. Only open (`0x24FF30`) and sync (`0x24E6DC`) appeared: no suspend or resume.
 - **Vanilla split in A.** Vanilla `img.bin` with patched code stayed broken. Vanilla code worked (popup, filled grid, Back/OK). That put the cause in `code.bin`. `tests/snapshots/code_patch_map.json` then showed which steps touch the Card handler (`0x14D000`–`0x151400`).
+
+### 17.12 Text-entry length: each field's own limit, at least 8 (2026-11-28)
+
+Symptom: Anywhere Date → View Photo → Edit → i → Spot Name stopped at 8 characters. Its grid has 10 boxes, and vanilla takes 10.
+
+The kit's join `FUN_002573ac(dest, maxbytes, pending, maxglyphs)` is reached from the two kit ticks `FUN_0025601c` (grid) and `FUN_002567a8` (gojūon). Both pass their own `r3` through, and every screen that opens the kit sets it as a constant. In vanilla, the join trims `dest` to `maxglyphs − 1` glyphs (MakeStr) and then `strncat`s. The `r3` values in vanilla:
+
+| `r3` | Call sites (grid tick) | Field |
+|------|------------------------|-------|
+| 4 | `0x34DE04`, `0x34E94C` | Profile register name (four kana) |
+| 8 | `0x133F04`, `0x34EE18`, `0x34F67C`, `0x34FD8C` | Called / nickname |
+| 10 | `0x2BA7C8`, `0x2DA6F0`, `0x4BF9E8` | Spot Name |
+| 15 / 16 | `0x26937C`; `0x14E980`, `0x4DDECC` | longer text (comments) |
+| table | `0x36D240`, `0x370868`, `0x374F4C` | per-row limit from a table |
+
+`patch_input_strcat_raw` used to cap every field at a hardcoded 8, because the Profile name's `r3 = 4` stopped Hepburn at two taps (KAKE). Now it keeps `r3` in `r7` at entry (`Runtime_StrNCpyZeroFill` clobbers `r3`) and caps at `max(r3, NAME_FLOOR = 8)`. Fields at 8 or below get 8, as before, and Spot Name gets its 10. No field drops below the old cap. Romaji ASCII is narrower than the kana each limit was sized for, so nothing overflows.
+
+The cave `0x68FDB4..0x68FEE4` has no spare bytes: `ADDR_DIALOG_BREAK_CAVE` starts at its end. The two new instructions were paid for by the dot strip, which now stores the `r1` it has just tested as zero instead of loading a fresh 0. Verified in Azahar A: Spot Name takes 10 and the Profile name still stops at 8. Test: `test_strcat_raw_replaces_makestr_join`.
 
 ---
 
@@ -2989,7 +3010,7 @@ Do **not** ship the game dump, `cache/`, `out/`, or `*.bak_pre_*` sidecars. CIA 
 
 ### 25.4 Gold bake on every Drop CIA
 
-**Drop CIA wipes `out/`, `release/`, and `cache/` first,** then downloads the published GitHub gold bake. If that Release is missing or GitHub cannot be reached, it packs from this tree and re-extracts a full RomFS (`Plus/` included) from the dropped ROM. `PATCHER_RELEASE` is **`v1.0.0-rc5.4`** on main. `CIA_TITLE_VERSION` is **9**. `NLPP_USE_PACK_CACHE` does not survive that wipe. `set NLPP_SKIP_GOLD_FETCH=1` skips the download and packs locally. `set NLPP_REUSE_BAKE=1` skips the stamp check on a leftover local bake. `rebuild_bake_img.py --skip-pack` does **not** refresh the PNG fingerprint when PNGs changed, and it does not wipe `out/`, `release/`, or `cache/`.
+**Drop CIA wipes `out/`, `release/`, and `cache/` first,** then downloads the published GitHub gold bake. If that Release is missing or GitHub cannot be reached, it packs from this tree and re-extracts a full RomFS (`Plus/` included) from the dropped ROM. `PATCHER_RELEASE` is **`v1.0.0-rc5.5`** on main. `CIA_TITLE_VERSION` is **10**. `NLPP_USE_PACK_CACHE` does not survive that wipe. `set NLPP_SKIP_GOLD_FETCH=1` skips the download and packs locally. `set NLPP_REUSE_BAKE=1` skips the stamp check on a leftover local bake. `rebuild_bake_img.py --skip-pack` does **not** refresh the PNG fingerprint when PNGs changed, and it does not wipe `out/`, `release/`, or `cache/`.
 
 The drop bat then runs:
 
@@ -3284,5 +3305,5 @@ python src/patcher.py build --clean
 
 ---
 
-*Last updated 2026-11-27 — patcher build / ops reference moved here from the root README (§25). 2026-11-06 — generated-choice needles `▲生成選択肢Ｎ▲` stay Japanese (§24.10). 2026-10-29 — dialogue fit, font glyphs, `●` and "you" Gemini passes, To-Do art/titles, credits, BONUS! digits, Dixie's (§24). 2026-10-23: Drop Gemini opt-in now covers Nene `a*`, Rinko `k*`, and SMS (§15.6, §19.1, §19.4). Contributor dialogue still wins and leaves `assets/gemini_heroines/` untouched. fmt 3 packs as LA8 (§5.1); English mini-game `.l2mgtex` screens (§12); My Camera Select tab and Restore Default with a Yes/No confirm; Communication Settings (StreetPass without the terms check, SpotPass row hidden); Called-name romaji lookup (§17.8); US date order and AM/PM on the home clock. Player marks `▲苗字▲` / `▲名前▲` still draw themselves (§23). Workbench ingest is still planned, not built (§20). Still `v1.0.0-rc5.4` / CIA title version 9. UI PNG masters **1765** mapped (**101 / 101** folders) / **564** chrome. Dialogue scripts **522 / 578 (90.3%)** with the Gemini machine pass; SMS machine pass **1822 / 1822**, off unless Drop opts in. The gold bake file stays Japanese.*
+*Last updated 2026-11-27 — patcher build / ops reference moved here from the root README (§25). 2026-11-06 — generated-choice needles `▲生成選択肢Ｎ▲` stay Japanese (§24.10). 2026-10-29 — dialogue fit, font glyphs, `●` and "you" Gemini passes, To-Do art/titles, credits, BONUS! digits, Dixie's (§24). 2026-10-23: Drop Gemini opt-in now covers Nene `a*`, Rinko `k*`, and SMS (§15.6, §19.1, §19.4). Contributor dialogue still wins and leaves `assets/gemini_heroines/` untouched. fmt 3 packs as LA8 (§5.1); English mini-game `.l2mgtex` screens (§12); My Camera Select tab and Restore Default with a Yes/No confirm; Communication Settings (StreetPass without the terms check, SpotPass row hidden); Called-name romaji lookup (§17.8); US date order and AM/PM on the home clock. Player marks `▲苗字▲` / `▲名前▲` still draw themselves (§23). Workbench ingest is still planned, not built (§20). Still `v1.0.0-rc5.5` / CIA title version 10. UI PNG masters **1765** mapped (**101 / 101** folders) / **564** chrome. Dialogue scripts **522 / 578 (90.3%)** with the Gemini machine pass; SMS machine pass **1822 / 1822**, off unless Drop opts in. The gold bake file stays Japanese.*
 

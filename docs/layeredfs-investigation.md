@@ -120,7 +120,7 @@ the index. Their notes mention a white screen after repacking images, fixed by a
 
 ## Emulator LayeredFS folders (moved from the root README)
 
-LayeredFS still works for emulator tests. Pass `--layeredfs-out <folder>` to `src/patch_cia.py` to write one by hand, then copy it into Azahar/Citra’s `load/mods/`. The A/B workflow in `ab_test/` does this for you.
+LayeredFS still works for emulator tests. Drop writes one for dev testing and debugging only: `out/dev_testing/` holds a store-only zip named `IF YOU USE THIS YOU ACKNOWLEDGE IT DOES NOT WORK AT ALL - NO SUPPORT WILL BE PROVIDED.zip` (SD layout: `luma/titles/00040000000F4E00/`) and a README that sends people to the CIA (`--layeredfs-out ... --layeredfs-zip`, which never copies `code.bin` onto a mounted SD card). Pass `--layeredfs-out <folder>` alone to `src/patch_cia.py` for a loose folder, then copy it into Azahar/Citra’s `load/mods/`. The A/B workflow in `ab_test/` does this for you.
 
 The crash-guards added for the title scene (null panes, bad name-walk offsets, non-heap texture pointers) came from LayeredFS runs. They ride along in `name_input_code.bin`, which the CIA also uses, and the CIA boots fine.
 

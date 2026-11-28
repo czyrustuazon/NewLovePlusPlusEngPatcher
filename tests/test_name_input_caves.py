@@ -273,8 +273,10 @@ def test_strcat_raw_replaces_makestr_join():
         if tgt == strcat_raw.ADDR_STRCAT
     ]
     assert blx_offs, "strcat cave must BLX Thumb FUN_00000b1c"
-    # Hardcoded 8 glyphs after strncpy (caller r3 is not kept).
-    assert bytes.fromhex("0870a0e3") in blob  # mov r7, #8
+    # Caller r3 (field glyph limit) is kept in r7 before strncpy clobbers r3,
+    # then floored at 8: Profile name (r3 = 4) gets 8, Spot Name keeps 10.
+    assert blob[20:24] == bytes.fromhex("0370a0e1")  # mov r7, r3
+    assert bytes.fromhex("080057e3") + bytes.fromhex("0870a033") in blob  # cmp r7,#8; movlo r7,#8
     hi = [
         off
         for off in range(0, len(blob), 4)

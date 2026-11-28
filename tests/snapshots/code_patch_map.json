@@ -1,6 +1,6 @@
 {
  "vanilla_sha256": "a83d349d0a000a127f93f743c038921903a2aae111b4b9005aadd446324ab890",
- "final_sha256": "d7734501de9e14629e96eea95e4867c71d12b4738e73c7a392b87d7048836ad3",
+ "final_sha256": "7eed12373a3905e9ac7b69e478fea8ba1e317a203b10ddbbf74508a76dc3fa20",
  "steps": [
   {
    "name": "apply_name_pane_patches",
@@ -108,7 +108,7 @@
   },
   {
    "name": "apply_strcat_raw",
-   "written_sha256": "4be7ed57fff333511786a36a9950628b7c43376422f4bea39e383b486f4b5c97",
+   "written_sha256": "79179cb8c915034b5f7de45aa1d1f5df8d223931691b5a81087a59eb0c36b01e",
    "ranges": [
     "0x2573ac-0x2573b0",
     "0x68fdb4-0x68fee4"

@@ -347,10 +347,12 @@ REM   NLPP_REUSE_BAKE=1  skip the stamp check on a leftover local bake
 if not exist "%~dp0cache" mkdir "%~dp0cache"
 REM Keep quotes inside the value so paths with spaces survive expansion
 REM (e.g. E:\zip game\... GitHub unzip folders).
-REM LayeredFS is off: it white-screens on real hardware (Luma v10.3 and v13).
-REM Only the CIA is built. Pass --layeredfs-out to patch_cia.py by hand to
-REM get an emulator overlay.
-set "LAYEREDFS="
+REM LayeredFS white-screens on real hardware (Luma v10.3 and v13). The CIA is
+REM the only supported install. LayeredFS is still built for dev testing and
+REM debugging only: --layeredfs-zip packs it into one store-only zip under
+REM out\dev_testing\ whose name says it does not work, next to a README that
+REM sends people to the CIA. It never copies code.bin onto a mounted SD card.
+set LAYEREDFS=--layeredfs-out "%~dp0out\dev_testing\luma" --layeredfs-zip
 set "PACKED_IMG=%~dp0release\bake_img.bin"
 if exist "%~dp0release\bake_img.bin" (
   echo Using gold bake: release\bake_img.bin
@@ -562,7 +564,11 @@ if not "%ERR%"=="0" (
 
 echo [+] Patched CIA:
 echo     %~dp0out\NewLovePlusPlus-EN.cia
-echo     Install it with FBI. LayeredFS is not built ^(it does not boot on hardware^).
+echo     Install it with FBI. The CIA is the only supported install.
+echo.
+echo [!] IGNORE out\dev_testing\ - that LayeredFS zip is BROKEN ^(white screen on
+echo     real hardware^). It is there for dev testing and debugging only.
+echo     No support will be provided for it. Use the CIA.
 echo.
 if defined NLPP_T0 (
   set "NLPP_ELAPSED="

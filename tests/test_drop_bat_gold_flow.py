@@ -146,9 +146,13 @@ def test_bat_requires_name_input_and_rejects_images_off():
     assert 'INJECT_CODE=--inject-code "%~dp0release\\name_input_code.bin"' in text
     # Unquoted %~dp0 paths split on spaces (E:\zip game\...) and argparse
     # reports the leftover as unrecognized arguments: ...\name_input_code.bin
-    # LayeredFS is off (white screen on hardware). The CIA sits directly in out\.
-    assert 'set "LAYEREDFS="' in text
-    assert "--layeredfs-out" not in text.split('set "LAYEREDFS="')[1].split("\n")[0]
+    # LayeredFS white-screens on hardware: Drop zips it into out\dev_testing\
+    # for dev testing only. The CIA sits directly in out\.
+    assert (
+        r'set LAYEREDFS=--layeredfs-out "%~dp0out\dev_testing\luma" --layeredfs-zip'
+        in text
+    )
+    assert r"IGNORE out\dev_testing" in text
     assert text.count("!LAYEREDFS!") == 2
     assert r'out\NewLovePlusPlus-EN.cia' in text
     assert "1_[Either use this-CIA]" not in text

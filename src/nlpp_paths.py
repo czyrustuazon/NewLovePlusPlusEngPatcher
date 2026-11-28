@@ -48,16 +48,25 @@ AZAHAR_INSTANCES = ROOT / "ab_test" / "azahar_instances"
 # project is open. Never under OUT — Drop CIA deletes that tree.
 GHIDRA_PROJECT = ROOT / "ghidra_nlpp"
 
-# Drop-bat / patch_cia ship artifacts. The CIA sits directly in out/. LayeredFS
-# is off by default (it does not boot on real hardware, see README) and only
-# written when patch_cia is given --layeredfs-out.
-OUT_LAYEREDFS_PREFIX = "2_[Or this-LayeredFS]"
-OUT_NOT_BOTH_NAME = "3_[but not both]"
+# Drop-bat / patch_cia ship artifacts. The CIA sits directly in out/ and is
+# the only supported install. LayeredFS white-screens on real hardware (see
+# docs/layeredfs-investigation.md). Drop still builds it for dev testing and
+# debugging only: out/dev_testing/ holds one store-only zip whose name says it
+# does not work, plus a README telling people to use the CIA.
+OUT_DEV_TESTING_NAME = "dev_testing"
+OUT_LAYEREDFS_PREFIX = OUT_DEV_TESTING_NAME
 LAYEREDFS_DIR_NAME = "luma"
+LAYEREDFS_ZIP_NAME = (
+    "IF YOU USE THIS YOU ACKNOWLEDGE IT DOES NOT WORK AT ALL - "
+    "NO SUPPORT WILL BE PROVIDED.zip"
+)
+LAYEREDFS_ZIP_README = "README - BROKEN, DEV TESTING ONLY, USE THE CIA.txt"
+DEV_TESTING_README_NAME = "READ ME FIRST - BROKEN, USE THE CIA INSTEAD.txt"
 CIA_FILENAME = "NewLovePlusPlus-EN.cia"
-OUT_LAYEREDFS = OUT / OUT_LAYEREDFS_PREFIX / LAYEREDFS_DIR_NAME
+OUT_DEV_TESTING = OUT / OUT_DEV_TESTING_NAME
+OUT_LAYEREDFS = OUT_DEV_TESTING / LAYEREDFS_DIR_NAME
+OUT_LAYEREDFS_ZIP = OUT_DEV_TESTING / LAYEREDFS_ZIP_NAME
 OUT_CIA = OUT / CIA_FILENAME
-OUT_NOT_BOTH = OUT / OUT_NOT_BOTH_NAME
 # One Drop log: image pack + gold rebuild + PATCH SUMMARY. Not out/logs/.
 OUT_LOG_NAME = "log.txt"
 OUT_LOG = OUT / OUT_LOG_NAME
