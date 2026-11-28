@@ -58,6 +58,9 @@ Copy `out/NewLovePlusPlus-EN.cia` to the SD card and install it with FBI.
 **White bottom screen after the warnings on a real 3DS**
 That happens with a Luma LayeredFS folder. Delete `sdmc:/luma/titles/00040000000F4E00/` and install the CIA instead. LayeredFS is not supported on hardware ([details](docs/layeredfs-investigation.md)).
 
+**What is `out/dev_testing/`?**
+Ignore it. It holds a LayeredFS zip that **does not work** (white screen on a real 3DS). It is only there so developers can test and debug, and no support is given for it. Install `out/NewLovePlusPlus-EN.cia` instead.
+
 **Some lines or textures are still Japanese**
 The translation isn't complete yet. Nene's and Rinko's routes are mostly Japanese unless you answer **yes** to the Gemini question. The phone messages are only English with that **yes** too.
 

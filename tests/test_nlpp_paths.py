@@ -12,13 +12,17 @@ def test_title_id_constant():
 
 
 def test_drop_output_prefix_layout():
-    assert paths.OUT_LAYEREDFS_PREFIX == "2_[Or this-LayeredFS]"
-    assert paths.OUT_NOT_BOTH_NAME == "3_[but not both]"
+    assert paths.OUT_DEV_TESTING_NAME == "dev_testing"
+    assert paths.OUT_LAYEREDFS_PREFIX == "dev_testing"
     assert paths.LAYEREDFS_DIR_NAME == "luma"
     assert paths.CIA_FILENAME == "NewLovePlusPlus-EN.cia"
     assert paths.OUT_LAYEREDFS == paths.OUT / paths.OUT_LAYEREDFS_PREFIX / "luma"
     assert paths.OUT_CIA == paths.OUT / "NewLovePlusPlus-EN.cia"
-    assert paths.OUT_NOT_BOTH == paths.OUT / "3_[but not both]"
+    assert paths.OUT_DEV_TESTING == paths.OUT / "dev_testing"
+    assert paths.OUT_LAYEREDFS_ZIP == paths.OUT_DEV_TESTING / paths.LAYEREDFS_ZIP_NAME
+    assert "DOES NOT WORK AT ALL" in paths.LAYEREDFS_ZIP_NAME
+    assert "NO SUPPORT" in paths.LAYEREDFS_ZIP_NAME
+    assert paths.LAYEREDFS_ZIP_NAME.endswith(".zip")
     assert paths.OUT_LOG == paths.OUT / "log.txt"
 
 

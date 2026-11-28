@@ -463,8 +463,8 @@ def test_layeredfs_falls_back_to_release_code_when_inject_unset(
     readme = (out / "README.txt").read_text(encoding="utf-8")
     assert "optionally code.bin" not in readme
     assert "still kept on disk" not in readme
-    assert "English graphics load only when code.bin is in this folder." in readme
-    assert "failed CIA rebuild deletes this folder" in readme
+    assert "English graphics load only with it beside romfs/" in readme
+    assert "THIS DOES NOT WORK" in readme
 
 
 def test_cia_failure_deletes_layeredfs_without_code_bin(tmp_path: Path, capsys):
@@ -493,9 +493,10 @@ def test_cia_failure_deletes_layeredfs_with_code_bin(
     (out / "README.txt").write_text("install me\n", encoding="utf-8")
     cia = out_root / patch_cia.CIA_FILENAME
     cia.write_bytes(b"partial")
-    note = out_root / patch_cia.OUT_NOT_BOTH_NAME
-    note.mkdir(parents=True)
-    (note / "README.txt").write_text("pick one\n", encoding="utf-8")
+    note = out_root / patch_cia.OUT_DEV_TESTING_NAME
+    note.mkdir(parents=True, exist_ok=True)
+    (note / patch_cia.DEV_TESTING_README_NAME).write_text("broken\n", encoding="utf-8")
+    (note / patch_cia.LAYEREDFS_ZIP_NAME).write_bytes(b"PK")
     monkeypatch.setattr(patch_cia, "ROOT", tmp_path)
     patch_cia._discard_outputs_after_cia_failure(out, out_cia=cia)
     assert not title.exists()

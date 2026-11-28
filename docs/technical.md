@@ -1217,7 +1217,7 @@ Budget after lossless zopfli of Konami (~2875) + ProductionLogo (~8021) + 16×16
 | `tools/deploy_cesa_en.py` | Re-render CESA + companion then splice rebuilt pkg **90** |
 | `tools/rebuild_bake_img.py` | Gold bake: PNG pack → TRB → ordered deploys → SMS → `release/bake_img.bin` + `name_input_code.bin` |
 | `tools/fetch_release_bake.py` | Optional: download `bake_img.bin` + `romfs_overlay.zip` from **nlpp-gold-maker** GitHub Release tag `gold`, plus `name_input_code.bin` when that Release has it (`--best-effort` for Drop CIA fallback) |
-| `src/patch_cia.py` | Decrypted CIA/3DS in → inject scripts + gold bake + TRB overlay + name patches → CIA out (`out/NewLovePlusPlus-EN.cia`). LayeredFS only with `--layeredfs-out` (white-screens on hardware, see README) |
+| `src/patch_cia.py` | Decrypted CIA/3DS in → inject scripts + gold bake + TRB overlay + name patches → CIA out (`out/NewLovePlusPlus-EN.cia`). LayeredFS with `--layeredfs-out` (white-screens on hardware, see README); Drop adds `--layeredfs-zip` to pack it as the dev-testing-only zip in `out/dev_testing/` |
 | `src/extract_vanilla_from_rom.py` | Decrypt/extract vanilla `img.bin` + TRBs from dropped `.cia`/`.3ds` → `cache/vanilla_from_rom/` |
 | `src/exact_zlib.py` | Exact-length zlib: **empty-block first**, then zopfli / gap-tune / near-miss |
 | `src/run_timer.py` | Elapsed time on the same bottom row as the progress bar and current file (plain log + 60s heartbeat if not a TTY / ``NLPP_PLAIN_LOG=1``) |

@@ -2517,7 +2517,7 @@ def test_cia_code_images_and_summary(monkeypatch, tmp_path: Path):
     note_root = tmp_path / "note"
     note = patch_cia.write_install_choice_note(note_root)
     assert note.is_file() and note.parent.is_dir()
-    blocker = note_root / patch_cia.OUT_NOT_BOTH_NAME
+    blocker = note_root / patch_cia.OUT_DEV_TESTING_NAME
     shutil.rmtree(blocker)
     blocker.write_text("file", encoding="utf-8")
     assert patch_cia.write_install_choice_note(note_root).is_file()
@@ -2533,7 +2533,7 @@ def test_cia_code_images_and_summary(monkeypatch, tmp_path: Path):
     patch_cia._discard_partial_out_cia(cia)
     assert not cia.exists()
     patch_cia._discard_install_choice_note()
-    (patch_cia.ROOT / "out" / patch_cia.OUT_NOT_BOTH_NAME).mkdir(parents=True)
+    (patch_cia.ROOT / "out" / patch_cia.OUT_DEV_TESTING_NAME).mkdir(parents=True)
     patch_cia._discard_install_choice_note()
     patch_cia._discard_outputs_after_cia_failure(None, out_cia=None)
     patch_cia._discard_outputs_after_cia_failure(drop, out_cia=cia)

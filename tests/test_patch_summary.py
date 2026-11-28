@@ -6,6 +6,8 @@ import argparse
 from datetime import datetime
 from pathlib import Path
 
+import pytest
+
 from conftest import SRC, load_module
 
 patch_cia = load_module("patch_cia", SRC / "patch_cia.py")
@@ -362,12 +364,15 @@ def test_cleanup_out_dir_keeps_prefixed_install_outputs(tmp_path: Path, monkeypa
     assert luma.is_dir()
     assert cia.is_file()
     assert note.parent.is_dir()
-    assert note.parent.name == patch_cia.OUT_NOT_BOTH_NAME
+    assert note.parent.name == patch_cia.OUT_DEV_TESTING_NAME
+    assert note.name == patch_cia.DEV_TESTING_README_NAME
     assert note.is_file()
     text = note.read_text(encoding="utf-8")
-    assert "Do not use both" in text
-    assert "Use the CIA, not LayeredFS" in text
+    assert "DOES NOT WORK" in text
+    assert "NO SUPPORT WILL BE PROVIDED" in text
+    assert "USE THE CIA" in text
     assert "white screen" in text
+    assert patch_cia.LAYEREDFS_ZIP_NAME in text
     assert not (out / "scratch.bin").exists()
 
 
@@ -413,3 +418,57 @@ def test_summary_ok_when_gemini_copy_was_cleaned_up(tmp_path: Path, monkeypatch)
     assert "gold bake + Gemini SMS" in text
     assert "[OK]      Eng Patch title badge" in text
     assert "[SKIPPED] UI img.bin" not in text
+
+
+def test_zip_layeredfs_for_dev_testing_packs_sd_layout(tmp_path: Path):
+    import zipfile
+
+    out = tmp_path / "out" / patch_cia.OUT_DEV_TESTING_NAME / patch_cia.LAYEREDFS_DIR_NAME
+    title = out / patch_cia.TITLE_ID
+    (title / "romfs").mkdir(parents=True)
+    (title / "code.bin").write_bytes(b"code")
+    (title / "romfs" / "img.bin").write_bytes(b"img")
+    (out / "README.txt").write_text("broken\n", encoding="utf-8")
+
+    zip_path = patch_cia.zip_layeredfs_for_dev_testing(out)
+
+    assert zip_path == out.parent / patch_cia.LAYEREDFS_ZIP_NAME
+    assert not out.exists()  # loose folder removed; only the zip is left
+    with zipfile.ZipFile(zip_path) as zf:
+        assert all(i.compress_type == zipfile.ZIP_STORED for i in zf.infolist())
+        names = set(zf.namelist())
+    base = f"luma/titles/{patch_cia.TITLE_ID}"
+    assert names == {
+        patch_cia.LAYEREDFS_ZIP_README,
+        f"{base}/code.bin",
+        f"{base}/romfs/img.bin",
+    }
+
+
+def test_zip_layeredfs_keep_folder_and_missing_title(tmp_path: Path):
+    out = tmp_path / "luma"
+    with pytest.raises(patch_cia.PatchError, match="no LayeredFS folder"):
+        patch_cia.zip_layeredfs_for_dev_testing(out)
+    (out / patch_cia.TITLE_ID).mkdir(parents=True)
+    (out / patch_cia.TITLE_ID / "code.bin").write_bytes(b"c")
+    patch_cia.zip_layeredfs_for_dev_testing(out, keep_folder=True)
+    assert (out / patch_cia.TITLE_ID / "code.bin").is_file()
+
+
+def test_write_layeredfs_readme_says_broken(tmp_path: Path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(patch_cia, "install_luma_title_code", lambda p: calls.append(p))
+    dbin = tmp_path / "dbin"
+    for pack in patch_cia.PACKS:
+        (dbin / pack).mkdir(parents=True)
+    code = tmp_path / "code.bin"
+    code.write_bytes(b"c")
+    out = tmp_path / "luma"
+    patch_cia.write_layeredfs(
+        out, dbin, patched_code=code, skip_name_patches=True, install_sd_code=False
+    )
+    assert calls == []  # dev_testing zip never touches a mounted SD card
+    text = (out / "README.txt").read_text(encoding="utf-8")
+    assert "THIS DOES NOT WORK" in text
+    assert "USE THE CIA INSTEAD" in text
+    assert "No support will be provided" in text
