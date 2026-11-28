@@ -26,6 +26,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -37,8 +38,11 @@ from nlpp_paths import (
     LAYEREDFS_DIR_NAME,
     NAME_INPUT_CODE,
     OUT_CIA,
+    DEV_TESTING_README_NAME,
+    LAYEREDFS_ZIP_NAME,
+    LAYEREDFS_ZIP_README,
+    OUT_DEV_TESTING_NAME,
     OUT_LAYEREDFS_PREFIX,
-    OUT_NOT_BOTH_NAME,
     find_vanilla_code,
     install_luma_title_code,
 )
@@ -712,6 +716,51 @@ def resolve_code_bin_src(args: argparse.Namespace) -> Path | None:
     return find_vanilla_code()
 
 
+_BROKEN_BANNER = (
+    "!" * 66,
+    "!!  BROKEN. DOES NOT WORK. DEV TESTING AND DEBUGGING ONLY.       !!",
+    "!!  USE THE CIA (out/NewLovePlusPlus-EN.cia). NO SUPPORT GIVEN.  !!",
+    "!" * 66,
+    "",
+)
+
+
+def zip_layeredfs_for_dev_testing(
+    layeredfs_out: Path, *, keep_folder: bool = False
+) -> Path:
+    """Pack a LayeredFS drop into one store-only zip beside it, then drop the folder.
+
+    The zip lays files out as on an SD card (``luma/titles/<tid>/...``) and
+    carries the README. Store-only: img.bin barely compresses and this keeps
+    Drop fast. The zip name itself says the overlay does not work.
+    """
+    title_dir = _layeredfs_title_dir(layeredfs_out)
+    if not title_dir.is_dir():
+        raise PatchError(f"no LayeredFS folder to zip: {title_dir}")
+    zip_path = layeredfs_out.parent / LAYEREDFS_ZIP_NAME
+    part = zip_path.with_name(zip_path.name + ".part")
+    part.unlink(missing_ok=True)
+    print(f"[layeredfs] zipping (store only) -> {zip_path}")
+    with zipfile.ZipFile(part, "w", compression=zipfile.ZIP_STORED) as zf:
+        readme = layeredfs_out / "README.txt"
+        if readme.is_file():
+            zf.write(readme, LAYEREDFS_ZIP_README)
+        for f in sorted(title_dir.rglob("*")):
+            if f.is_file():
+                rel = f.relative_to(title_dir).as_posix()
+                zf.write(f, f"{LAYEREDFS_DIR_NAME}/titles/{TITLE_ID}/{rel}")
+    part.replace(zip_path)
+    if not keep_folder:
+        remove_scratch(title_dir, label=f"zipped LayeredFS {title_dir}")
+        (layeredfs_out / "README.txt").unlink(missing_ok=True)
+        try:
+            if layeredfs_out.is_dir() and not any(layeredfs_out.iterdir()):
+                layeredfs_out.rmdir()
+        except OSError:
+            pass
+    return zip_path
+
+
 def write_layeredfs(
     out_dir: Path,
     dbin_root: Path,
@@ -723,8 +772,13 @@ def write_layeredfs(
     patched_code: Path | None = None,
     skip_name_patches: bool = False,
     romfs_overlay: Path | None = None,
+    install_sd_code: bool = True,
 ) -> int:
-    """Emit a Luma/Azahar LayeredFS drop (same format as Makein/NLPPATCH releases)."""
+    """Emit a Luma/Azahar LayeredFS drop (same format as Makein/NLPPATCH releases).
+
+    ``install_sd_code=False`` never touches a mounted SD card. Drop's
+    dev_testing zip passes it so a user's card is left alone.
+    """
     title_root = out_dir / TITLE_ID
     title_romfs = title_root / "romfs"
     title_dir = title_romfs / "script" / "bin"
@@ -780,7 +834,8 @@ def write_layeredfs(
         dest_code.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(prebuilt, dest_code)
         print(f"[layeredfs] code.bin <- {prebuilt}")
-        install_luma_title_code(prebuilt)
+        if install_sd_code:
+            install_luma_title_code(prebuilt)
     elif patch_code:
         src = code_bin_src if code_bin_src and code_bin_src.is_file() else find_vanilla_code()
         if src is None or not src.is_file():
@@ -794,7 +849,8 @@ def write_layeredfs(
 
         write_patched_code_bin(src, dest_code, force=True)
         print("[layeredfs] code.bin (single-pane name draw)")
-        install_luma_title_code(dest_code)
+        if install_sd_code:
+            install_luma_title_code(dest_code)
 
     if romfs_overlay is not None:
         apply_romfs_overlay(title_romfs, romfs_overlay)
@@ -807,59 +863,42 @@ def write_layeredfs(
     readme.write_text(
         "\n".join(
             [
-                "New Love Plus+ English — Luma / LayeredFS install",
+                *_BROKEN_BANNER,
+                "New Love Plus+ English — LayeredFS overlay (DEV TESTING ONLY)",
                 f"Title ID: {TITLE_ID}",
                 "",
-                "=== Real 3DS (Luma CFW) ===",
+                "THIS DOES NOT WORK. It white-screens on real 3DS hardware with",
+                "Luma (v10.3 and v13), even with an unmodified img.bin. It is here",
+                "only so developers can test and debug. No support will be provided.",
                 "",
-                "1. You need New Love Plus+ already installed on the console",
-                "   (retail cartridge or CIA from your own dump).",
+                "USE THE CIA INSTEAD: install out/NewLovePlusPlus-EN.cia with FBI.",
+                "Never use this overlay and the CIA together: that applies the",
+                "patch twice.",
                 "",
-                "2. On your SD card, open:",
-                "     luma/titles/",
-                "   (create the folders if they are missing)",
+                "=== Dev testing: emulator (Azahar / Citra) ===",
                 "",
-                f"3. Copy this entire folder onto the SD card:",
-                f"     {title_folder}",
-                "   so you end up with:",
-                f"     SD:/luma/titles/{title_folder}/",
-                "   (the folder must contain romfs/ and code.bin)",
-                "",
-                "4. In Luma configuration, enable:",
-                "     Enable game patching",
-                "",
-                "5. Boot the game from the Home Menu as usual.",
-                "   LayeredFS overlays the English files on top of the install.",
-                "",
-                "=== Emulator (Azahar / Citra) ===",
-                "",
-                f"Copy the {title_folder} folder to:",
+                f"Copy luma/titles/{title_folder} from this zip to:",
                 "  %AppData%/Azahar/load/mods/",
                 "  (or your Citra load/mods/ folder)",
+                "",
+                "=== Dev testing: real 3DS (expect a white screen) ===",
+                "",
+                "Copy the luma folder from this zip to the root of the SD card so",
+                f"you get SD:/luma/titles/{title_folder}/ (romfs/ + code.bin), then",
+                "turn on Enable game patching in Luma config. To undo, delete",
+                f"SD:/luma/titles/{title_folder}/ and install the CIA.",
                 "",
                 "=== What is inside ===",
                 "",
                 "  romfs/script/bin/{NLP_01,NLP_02,script}/*.dbin2  — English dialog",
                 "  romfs/SystemData/.../textresource_resident_jpn.trb — heroine names",
                 "  romfs/img.bin — English UI textures (when UI bake was included)",
-                "  code.bin — this repo's patched ExeFS, beside romfs/",
-                "    Retail code loads a valid BCLIM. This file is still required:",
-                "    - title hub: skip a null Eng Patch pane so the menu can finish drawing",
-                "    - CESA thank-you: keep the 240x320 logo instead of a 400x400 quad",
-                "Dialog nickname tokens (▲高嶺＊＊▲ etc.) are kept in scripts;",
-                "resident TRB / img.bin use plain English heroine names — see src/patch_names.py.",
+                "  code.bin — release/name_input_code.bin from the same build",
+                "    (English graphics load only with it beside romfs/).",
                 "",
-                "WARNING: LayeredFS did not boot on real 3DS hardware with Luma",
-                "(v10.3 and v13): white screen, even with an unmodified img.bin.",
-                "Install the patched CIA instead. Keep this folder for emulator tests.",
-                "Do not also install the patched CIA — pick one.",
-                "Same install style as LovePlusProject/NLPPATCH releases.",
+                "Why it fails: docs/layeredfs-investigation.md",
                 "",
-                "English graphics load only when code.bin is in this folder.",
-                "That file is release/name_input_code.bin from the same build, not a",
-                "vanilla or leftover ExeFS. A failed CIA rebuild deletes this folder",
-                "so a half-finished Drop never leaves installable leftovers.",
-                "",
+                *_BROKEN_BANNER,
             ]
         ),
         encoding="utf-8",
@@ -1137,8 +1176,8 @@ def _discard_partial_out_cia(out_cia: Path) -> None:
 
 
 def _discard_install_choice_note() -> None:
-    """Remove out/3_[but not both] written before a failed CIA rebuild."""
-    folder = ROOT / "out" / OUT_NOT_BOTH_NAME
+    """Remove out/dev_testing/ (README + LayeredFS zip) after a failed CIA rebuild."""
+    folder = ROOT / "out" / OUT_DEV_TESTING_NAME
     if not folder.exists():
         return
     remove_scratch(folder, label=f"install-choice note {folder}")
@@ -1744,7 +1783,18 @@ def build_patch_summary(
     else:
         lines.append(_summary_line("WARN", "Output CIA", "missing"))
 
-    if layeredfs_out is not None and _layeredfs_title_dir(layeredfs_out).is_dir():
+    zipped = (
+        layeredfs_out.parent / LAYEREDFS_ZIP_NAME if layeredfs_out is not None else None
+    )
+    if zipped is not None and zipped.is_file():
+        lines.append(
+            _summary_line(
+                "OK",
+                "Luma LayeredFS",
+                f"{zipped} (BROKEN on hardware, dev testing only)",
+            )
+        )
+    elif layeredfs_out is not None and _layeredfs_title_dir(layeredfs_out).is_dir():
         lines.append(
             _summary_line(
                 "OK",
@@ -2050,6 +2100,7 @@ def _cmd_patch_body_impl(
 
     layeredfs_out: Path | None = None
     layeredfs_written = False
+    layeredfs_zip: Path | None = None
     if args.layeredfs_out:
         layeredfs_out = Path(args.layeredfs_out).resolve()
         timer.mark("writing LayeredFS")
@@ -2064,8 +2115,13 @@ def _cmd_patch_body_impl(
             patched_code=Path(args.inject_code) if args.inject_code else None,
             skip_name_patches=args.skip_name_patches,
             romfs_overlay=romfs_overlay,
+            install_sd_code=not getattr(args, "layeredfs_zip", False),
         )
         layeredfs_written = _layeredfs_title_dir(layeredfs_out).is_dir()
+        if layeredfs_written and getattr(args, "layeredfs_zip", False):
+            layeredfs_zip = zip_layeredfs_for_dev_testing(
+                layeredfs_out, keep_folder=args.keep_work
+            )
         write_install_choice_note()
     tick("LayeredFS", 1.0)
 
@@ -2125,7 +2181,11 @@ def _cmd_patch_body_impl(
     print(f"Time:        {elapsed}  (started {started_at})")
     if packed_img is not None and packed_img.is_file():
         print(f"Packed UI:   {packed_img}")
-    if layeredfs_written and layeredfs_out is not None:
+    if layeredfs_zip is not None:
+        print(f"LayeredFS:   {layeredfs_zip}")
+        print("             BROKEN, dev testing only. Install the CIA.")
+        write_install_choice_note()
+    elif layeredfs_written and layeredfs_out is not None:
         print(f"LayeredFS:   {layeredfs_out}")
         write_install_choice_note()
     summary = build_patch_summary(
@@ -2165,7 +2225,7 @@ def _cmd_patch_body_impl(
         cleanup_out_dir(out_cia=out_cia, extra_keep=_log_keep_paths(log_path))
         print(
             "  - out/ cleaned (kept the CIA, "
-            f"{OUT_LOG_NAME}, extdata_backup/)."
+            f"{OUT_DEV_TESTING_NAME}/, {OUT_LOG_NAME}, extdata_backup/)."
         )
         print("  - SpotPass: Watcher #28 is built into code.bin (nothing to install).")
     _emit_patch_log(log_path, summary, rom_in=rom_in, out_cia=out_cia)
@@ -2271,8 +2331,7 @@ def cleanup_patch_artifacts(
 # Dirs under out/ that survive post-patch cleanup (not patch scratch).
 _OUT_KEEP_DIRS = frozenset(
     {
-        OUT_LAYEREDFS_PREFIX,  # LayeredFS drop (contains luma/)
-        OUT_NOT_BOTH_NAME,  # folder: pick the CIA or LayeredFS, not both
+        OUT_DEV_TESTING_NAME,  # broken LayeredFS zip + README (dev testing only)
         LAYEREDFS_DIR_NAME,  # leftover unprefixed luma/ from older builds
         "extdata_backup",  # Azahar extra-data / title-save snapshots
     }
@@ -2281,32 +2340,44 @@ _OUT_KEEP_FILES = frozenset({OUT_LOG_NAME})
 
 
 def write_install_choice_note(out_root: Path | None = None) -> Path:
-    """Write out/3_[but not both]/ — use the CIA or LayeredFS, not both."""
+    """Write the out/dev_testing/ README: LayeredFS is broken, use the CIA."""
     root = Path(out_root) if out_root is not None else (ROOT / "out")
     root.mkdir(parents=True, exist_ok=True)
-    folder = root / OUT_NOT_BOTH_NAME
+    folder = root / OUT_DEV_TESTING_NAME
     if folder.is_file():
         folder.unlink()
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / "README.txt"
+    path = folder / DEV_TESTING_README_NAME
     path.write_text(
         "\n".join(
             [
-                "Use the CIA, not LayeredFS. Do not use both.",
+                *_BROKEN_BANNER,
+                "STOP. YOU PROBABLY WANT THE CIA, NOT ANYTHING IN THIS FOLDER.",
                 "",
-                f"{CIA_FILENAME} (in out/)",
-                "  Install it with FBI, or open it in Azahar/Citra.",
+                f"  Install out/{CIA_FILENAME} with FBI (or open it in Azahar/Citra).",
+                "  That is the only supported way to play the English patch.",
                 "",
-                f"{OUT_LAYEREDFS_PREFIX}/",
-                "  Experimental. It does not boot on real 3DS hardware with Luma",
-                "  (white screen), so use it for emulator tests only.",
+                "This folder holds a LayeredFS overlay for developers to test and",
+                "debug with. It DOES NOT WORK: on a real 3DS with Luma (v10.3 and",
+                "v13) it boots to a white screen. NO SUPPORT WILL BE PROVIDED for",
+                "it.",
                 "",
-                "LayeredFS on top of the English CIA would apply the patch twice.",
+                f"  {LAYEREDFS_ZIP_NAME}",
                 "",
+                "If you unzip it anyway, you accept that it does not work. Never",
+                "use it together with the CIA: that applies the patch twice. If you",
+                f"already copied it, delete SD:/luma/titles/{TITLE_ID}/ and install",
+                "the CIA.",
+                "",
+                "Why it fails: docs/layeredfs-investigation.md",
+                "",
+                *_BROKEN_BANNER,
             ]
         ),
         encoding="utf-8",
     )
+    # Earlier builds of this note used a plain README.txt name.
+    (folder / "README.txt").unlink(missing_ok=True)
     return path
 
 
@@ -2440,11 +2511,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Only write LayeredFS overlay (skip CIA rebuild)",
     )
     p.add_argument(
+        "--layeredfs-zip",
+        action="store_true",
+        help="Pack the --layeredfs-out folder into one store-only zip beside it "
+        "(Drop's out/dev_testing/; broken on hardware, dev testing only) and "
+        "never copy code.bin onto a mounted SD card",
+    )
+    p.add_argument(
         "--keep-work",
         action="store_true",
         help="Keep out/ scratch after a successful build "
-        f"(default: leave the CIA, {OUT_LAYEREDFS_PREFIX}/, "
-        f"{OUT_NOT_BOTH_NAME}, out/{OUT_LOG_NAME}, "
+        f"(default: leave the CIA, {OUT_DEV_TESTING_NAME}/, "
+        f"out/{OUT_LOG_NAME}, "
         "out/extdata_backup/)",
     )
     p.add_argument(

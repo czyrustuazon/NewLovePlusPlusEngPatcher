@@ -723,7 +723,7 @@ $go.Add_Click({
     if ($p.ExitCode -eq 0) {
         $status.Text = "Done. Install out\NewLovePlusPlus-EN.cia with FBI."
         [System.Windows.Forms.MessageBox]::Show(
-            "Patched CIA (install with FBI):`n$ciaOut`n`nBefore installing, back up your save and extdata (Checkpoint / JKSM).`nInstall over the existing game; do not delete it first.`n`nPatch log (PATCH SUMMARY):`n$logPath`n`nScratch work files were cleaned up.",
+            "Patched CIA (install with FBI):`n$ciaOut`n`nBefore installing, back up your save and extdata (Checkpoint / JKSM).`nInstall over the existing game; do not delete it first.`n`nPatch log (PATCH SUMMARY):`n$logPath`n`nIGNORE out\dev_testing\ - that LayeredFS zip is BROKEN (white screen on real hardware), dev testing only, no support. Use the CIA.`n`nScratch work files were cleaned up.",
             "Patch complete",
             [Windows.Forms.MessageBoxButtons]::OK,
             [Windows.Forms.MessageBoxIcon]::Information

@@ -1005,6 +1005,16 @@ def test_gallery_main_branches(tmp_path, monkeypatch):
     monkeypatch.setattr(gallery, "compress_exact_with_gap_tune", fast_exact)
     assert gallery.main() is None
 
+    # Every real label has a Zhoumaru or pinned master; a stem with neither
+    # is rendered without asking find_ui_png.
+    with monkeypatch.context() as m:
+        m.setattr(gallery, "ZHOUMARU_STEMS", frozenset())
+        m.setattr(gallery, "find_ui_png", lambda *a, **k: pytest.fail("no lookup"))
+        write_img(img, {gallery.PKG: arc_package(_gallery_files())})
+        bind(m, tmp_path, gallery, img)
+        m.setattr(gallery, "compress_exact_with_gap_tune", fast_exact)
+        assert gallery.main() is None
+
     tiny = tmp_path / "tiny.png"
     Image.new("RGBA", (4, 4), (255, 0, 0, 255)).save(tiny)
     monkeypatch.setattr(gallery, "find_ui_png", lambda *a, **k: tiny)

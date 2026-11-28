@@ -108,9 +108,7 @@ def _blob(moveq: bytes, jt: bytes | None = None, nops: bool | None = None) -> by
     data[sp.ADDR_14B890_MULTIWIN : sp.ADDR_14B890_MULTIWIN + 4] = (
         sp.VANILLA_14B890_MULTIWIN
     )
-    data[sp.ADDR_14E648_ERROR : sp.ADDR_14E648_ERROR + 4] = (
-        sp.PATCHED_14E648_ERROR if nops else sp.VANILLA_14E648_ERROR
-    )
+    data[sp.ADDR_14E648_ERROR : sp.ADDR_14E648_ERROR + 4] = sp.VANILLA_14E648_ERROR
     data[sp.ADDR_14ED_ST3_MULTIWIN : sp.ADDR_14ED_ST3_MULTIWIN + 4] = (
         sp.VANILLA_14ED_ST3_MULTIWIN
     )
@@ -224,7 +222,7 @@ def test_spotpass_skip_rewrites_error_imm():
     assert data[sp.ADDR_14B890_MULTIWIN : sp.ADDR_14B890_MULTIWIN + 4] == (
         sp.VANILLA_14B890_MULTIWIN
     )
-    assert data[sp.ADDR_14E648_ERROR : sp.ADDR_14E648_ERROR + 4] == sp.PATCHED_14E648_ERROR
+    assert data[sp.ADDR_14E648_ERROR : sp.ADDR_14E648_ERROR + 4] == sp.VANILLA_14E648_ERROR
     assert data[sp.ADDR_14ED_ST3_MULTIWIN : sp.ADDR_14ED_ST3_MULTIWIN + 4] == (
         sp.VANILLA_14ED_ST3_MULTIWIN
     )
@@ -320,6 +318,24 @@ def test_spotpass_skip_upgrades_namecard_back_to_exit():
     assert data[sp.ADDR_14ED_ST3_MULTIWIN : sp.ADDR_14ED_ST3_MULTIWIN + 4] == (
         sp.VANILLA_14ED_ST3_MULTIWIN
     )
+    assert sp.is_patched(data)
+
+
+def test_spotpass_skip_restores_edit_message_notice():
+    """Profile Card Edit Message: the 0x9d01 slot 4 notice gate is vanilla.
+
+    Its OK resumes the input kit and sets +0x810 (editing). The old skip
+    (beq -> epilogue) left an empty grid (pager 0/0) and dead Back/OK.
+    """
+    data = _blob(sp.PATCHED_MOVEQ)
+    assert sp.is_patched(data)
+    site = sp.ADDR_14E648_ERROR
+    assert data[site : site + 4] == sp.VANILLA_14E648_ERROR
+    # An older build with the skip upgrades back to vanilla.
+    data[site : site + 4] = sp.OLD_14E648_SKIP
+    assert not sp.is_patched(data)
+    assert sp.apply_patch(data) is True
+    assert data[site : site + 4] == sp.VANILLA_14E648_ERROR
     assert sp.is_patched(data)
 
 
@@ -511,7 +527,7 @@ def test_spotpass_skip_upgrades_hide_without_ui2():
     assert data[sp.ADDR_14B890_MULTIWIN : sp.ADDR_14B890_MULTIWIN + 4] == (
         sp.VANILLA_14B890_MULTIWIN
     )
-    assert data[sp.ADDR_14E648_ERROR : sp.ADDR_14E648_ERROR + 4] == sp.PATCHED_14E648_ERROR
+    assert data[sp.ADDR_14E648_ERROR : sp.ADDR_14E648_ERROR + 4] == sp.VANILLA_14E648_ERROR
     assert data[sp.ADDR_14ED_ST3_MULTIWIN : sp.ADDR_14ED_ST3_MULTIWIN + 4] == (
         sp.VANILLA_14ED_ST3_MULTIWIN
     )

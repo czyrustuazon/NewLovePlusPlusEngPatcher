@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""EN for the save-card name tabs — RGBA4444 B_Card04_txt01 / txt06 @ pkg 4152.
+"""EN for Edit Display (Back Side) @ Card pkg 4152 (Lyt_B_Card04_btn).
 
-名前 / カノジョの名前 are gray glyphs on a transparent 128×28 sheet. The white
-tab and the save's name are other panes. Zhoumaru Card.check paints txt01 as
-"Last Name" (that is 苗字, not 名前) and crams "Girlfriend's Name" to the
-sheet edge. Same Heisei path as the white headers: W5, size 15, 2× bilinear,
-ink (68,68,68), left-aligned on a 16px strip at the top of the sheet.
+B_Card04_txt01 / txt06 (名前 / カノジョの名前, RGBA4444 128x28) ship the
+Zhoumaru masters "Name Display" / "GF's Name", so they match the other seven
+Zhoumaru row labels (Heisei W5 render only if a master is missing). The 本名 /
+HN toggle Bc_04_b_btn1_lite keeps Zhoumaru's "Full Name / Username" glyphs,
+scaled onto each half of the pill. The row Vis_ panes go back to vanilla
+(hidden).
 
 Live Card.arc first so Flist Received Date and any packed card EN stay.
 Runs after deploy_card_flist_en.py.
@@ -50,13 +51,26 @@ PKG = 4152
 # Vanilla ink starts at x≈13. Right margin keeps "Girlfriend's Name" inside 128.
 PAD_X = 13
 LABELS = [
-    ("timg/B_Card04_txt01.bclim", "Name"),
-    ("timg/B_Card04_txt06.bclim", "Girlfriend's Name"),
+    ("timg/B_Card04_txt01.bclim", "Name Display"),
+    ("timg/B_Card04_txt06.bclim", "GF's Name"),
 ]
-# Lyt_B_Card04_btn field row. Vanilla stores these with pane flag bit 0
-# clear. A later --skip-pack on a bake that already set the bit must still
-# find them; only a missing name is an error.
-SHOW_PANES = {
+# Zhoumaru paints the whole Edit Display (Back Side) row set (txt01..09) in one
+# face, ink and left edge. Ship its txt01 / txt06 so these two rows match the
+# other seven; the Heisei render is only a fallback if a master goes missing.
+ZHOUMARU_DIR = ROOT / "assets" / "images" / "Card.check" / "timg"
+# 本名 / HN toggle (RGBA4444 126x44). Zhoumaru's "Full Name  Username" spans
+# x 6..54 and 70..120 and runs past the pill. Each half of the pill has about
+# 42 / 44 px inside its border, centred on the ON / OFF columns (x 34 / 83).
+TOGGLE = "timg/Bc_04_b_btn1_lite.bclim"
+TOGGLE_CELLS = ((34, 42), (83, 44))  # (centre x, max glyph width)
+# Lyt_B_Card04_btn is the Edit Display (Back Side) toggle list: six rows
+# under Anm_Btn_P01 (page 1) and three under Anm_Btn_P02 (page 2). Vanilla
+# stores every row Vis_ pane hidden (flag bit 0 clear) and the game shows the
+# current page's rows. An older deploy forced all of them visible chasing the
+# main-menu Name Card (not this layout, §12.4.6): page 2 then drew over page 1
+# and every ON/OFF tap data-aborted at 0x6C2FD0 (null +4, LR 0x6C7198).
+# Clear the bit again so bakes that still carry the flip go back to vanilla.
+HIDE_PANES = {
     "Vis_White_Base",
     *(f"Vis_com_btn_m_{i:02d}" for i in range(9)),
 }
@@ -74,11 +88,11 @@ def _deploy_targets() -> list[Path]:
     return targets
 
 
-def show_field_row(layout: bytes) -> bytes:
-    """Set the visible bit on the card field-row panes. Same file length.
+def hide_field_row(layout: bytes) -> bytes:
+    """Restore vanilla: clear the visible bit on the field-row Vis_ panes.
 
-    Idempotent. ``--skip-pack`` re-runs this on a bake whose bits are already
-    set; counting only a hidden-to-visible flip aborts the gold rebuild.
+    Same file length. Idempotent, so it also undoes the old forced-visible
+    flip on a live bake. Only a missing pane name is an error.
     """
     import struct
 
@@ -89,18 +103,18 @@ def show_field_row(layout: bytes) -> bytes:
     if magic != b"CLYT" or file_size != len(data):
         raise RuntimeError("bad card field layout")
     off = header_size
-    shown = []
+    seen = []
     for _ in range(section_count):
         tag = bytes(data[off : off + 4])
         size = struct.unpack_from("<I", data, off + 4)[0]
         if tag in (b"pan1", b"pic1"):
             name = bytes(data[off + 12 : off + 36]).split(b"\x00", 1)[0].decode("ascii")
-            if name in SHOW_PANES:
-                data[off + 8] = data[off + 8] | 1
-                shown.append(name)
+            if name in HIDE_PANES:
+                data[off + 8] = data[off + 8] & ~1 & 0xFF
+                seen.append(name)
         off += size
-    if set(shown) != SHOW_PANES:
-        raise RuntimeError(f"field-row panes missing: {sorted(SHOW_PANES - set(shown))}")
+    if set(seen) != HIDE_PANES:
+        raise RuntimeError(f"field-row panes missing: {sorted(HIDE_PANES - set(seen))}")
     return bytes(data)
 
 
@@ -140,6 +154,47 @@ def render_tab_label(w: int, h: int, text: str) -> Image.Image:
     raise RuntimeError(f"cannot fit {text!r} into {w}x{h}")
 
 
+def zhoumaru_master(stem: str, size: tuple[int, int]) -> Image.Image | None:
+    png = ZHOUMARU_DIR / f"{stem}.png"
+    if not png.is_file():
+        return None
+    with Image.open(png) as im:
+        rgba = im.convert("RGBA")
+    return rgba if rgba.size == size else None
+
+
+def fit_toggle(master: Image.Image) -> Image.Image:
+    """Shrink each toggle word onto its pill half, keeping Zhoumaru's glyphs.
+
+    The words are split at the widest empty column run. Both get the same
+    scale (the tighter of the two) so they stay one size, then are centred on
+    the ON / OFF columns at the master's own vertical centre.
+    """
+    w, h = master.size
+    alpha = np.array(master.getchannel("A"))
+    cols = np.where((alpha > 24).any(axis=0))[0]
+    rows = np.where((alpha > 24).any(axis=1))[0]
+    if len(cols) < 2:
+        raise RuntimeError("toggle master has no glyphs")
+    gaps = np.diff(cols)
+    cut = int(np.argmax(gaps))
+    words = [(int(cols[0]), int(cols[cut]) + 1), (int(cols[cut + 1]), int(cols[-1]) + 1)]
+    y0, y1 = int(rows.min()), int(rows.max()) + 1
+    scale = min(
+        1.0,
+        *(limit / (x1 - x0) for (x0, x1), (_c, limit) in zip(words, TOGGLE_CELLS)),
+    )
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    cy = (y0 + y1) / 2
+    for (x0, x1), (centre, _limit) in zip(words, TOGGLE_CELLS):
+        crop = master.crop((x0, y0, x1, y1))
+        nw = max(1, round((x1 - x0) * scale))
+        nh = max(1, round((y1 - y0) * scale))
+        crop = crop.resize((nw, nh), Image.Resampling.LANCZOS)
+        out.alpha_composite(crop, (round(centre - nw / 2), round(cy - nh / 2)))
+    return out
+
+
 def main() -> int:
     if not MOD_IMG.is_file():
         raise SystemExit(f"missing {MOD_IMG}")
@@ -175,21 +230,42 @@ def main() -> int:
         _pix, w, h, fmt, _ft = parse_bclim(orig_b)
         if fmt != 8:
             raise SystemExit(f"{path} fmt {fmt:#x} not RGBA4444")
-        rgba = render_tab_label(w, h, en)
+        rgba = zhoumaru_master(Path(path).stem, (w, h))
+        src = "Zhoumaru"
+        if rgba is None:
+            rgba = render_tab_label(w, h, en)
+            src = "Heisei W5"
         png = tmp / f"{Path(path).stem}.png"
         orig = tmp / f"{Path(path).stem}.bclim"
         rgba.save(png)
         orig.write_bytes(orig_b)
         darc.replace_same_size(entry, png_to_bclim_rgba4444_same_size(png, orig))
         rgba.save(OUT / f"{Path(path).stem}_en.png")
-        print(f"OK {path} -> {en!r} {w}x{h} Heisei W5", flush=True)
+        print(f"OK {path} -> {en!r} {w}x{h} {src}", flush=True)
+
+    t_entry = darc.find(TOGGLE)
+    if t_entry is None:
+        raise SystemExit(f"missing {TOGGLE}")
+    t_orig = darc.extract_file(t_entry)
+    _pix, tw, th, tfmt, _ft = parse_bclim(t_orig)
+    t_master = zhoumaru_master(Path(TOGGLE).stem, (tw, th))
+    if tfmt != 8 or t_master is None:
+        raise SystemExit(f"{TOGGLE}: need RGBA4444 + Zhoumaru {tw}x{th} master")
+    t_rgba = fit_toggle(t_master)
+    t_png = tmp / f"{Path(TOGGLE).stem}.png"
+    t_bclim = tmp / f"{Path(TOGGLE).stem}.bclim"
+    t_rgba.save(t_png)
+    t_bclim.write_bytes(t_orig)
+    darc.replace_same_size(t_entry, png_to_bclim_rgba4444_same_size(t_png, t_bclim))
+    t_rgba.save(OUT / f"{Path(TOGGLE).stem}_en.png")
+    print(f"OK {TOGGLE} -> Full Name / Username fitted to the pill", flush=True)
 
     lyt_path = "blyt/Lyt_B_Card04_btn.bclyt"
     lyt_entry = darc.find(lyt_path)
     if lyt_entry is None:
         raise SystemExit(f"missing {lyt_path}")
-    darc.replace_same_size(lyt_entry, show_field_row(darc.extract_file(lyt_entry)))
-    print("OK field row visible", flush=True)
+    darc.replace_same_size(lyt_entry, hide_field_row(darc.extract_file(lyt_entry)))
+    print("OK field row Vis_ flags back to vanilla (hidden)", flush=True)
 
     patched = bytes(darc.data)
     fast = try_fast_exact_slot(patched, cmp_len)

@@ -70,3 +70,34 @@ def test_gallery_common_on_bake_chrome_list():
     assert "deploy_gallery_common_en.py" in text
     # Keep pkg comment so bake order reviewers still see 5153.
     assert "5153" in text.split("deploy_gallery_common_en.py", 1)[1][:80]
+
+
+def test_trip_memory_lock_buttons_ship_zhoumaru():
+    """Trip Memory Gallery top-right 解除 / lock toggle is Zhoumaru paint."""
+    by_path = dict(deploy.LABELS)
+    for stem, en in (
+        ("Com_btn_rk01_b", "Lock"),
+        ("Com_btn_rk01_bON", "Lock"),
+        ("Com_btn_rk02_b", "Unlock"),
+        ("Com_btn_rk02_bON", "Unlock"),
+    ):
+        assert by_path[f"timg/{stem}.bclim"] == en
+        assert stem in deploy.ZHOUMARU_STEMS
+        master = deploy.PINNED_MASTERS[stem]
+        assert master.is_file(), master
+        # Top-level timg ("Lock"), not the nested "Locked" revision.
+        assert master.parent.parent.name == "Gallery_Common.check"
+        with Image.open(master) as im:
+            assert im.size == (36, 36)
+
+
+def test_special_gallery_zoom_buttons_ship_zhoumaru_zoom_in_out():
+    """拡大 / 縮小 softkeys use the "Zoom In" / "Zoom Out" Zhoumaru revision."""
+    by_path = dict(deploy.LABELS)
+    for stem, en in (("Gal_Kakudai01", "Zoom In"), ("Gal_Kakudai03", "Zoom Out")):
+        assert by_path[f"timg/{stem}.bclim"] == en
+        assert stem in deploy.ZHOUMARU_STEMS
+        master = deploy_common.find_ui_png(deploy.FOLDERS, stem, (40, 40))
+        assert master is not None, stem
+        # Nested revision says "Zoom In/Out"; top-level timg says only In/Out.
+        assert master.parent.parent.name == "Gallery_Common", master

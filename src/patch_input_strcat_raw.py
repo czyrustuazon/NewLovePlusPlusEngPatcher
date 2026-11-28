@@ -9,14 +9,22 @@ This rewrite:
   1. Copies pending to a stack slot
   2. Strips a trailing '.' (Hepburn cell canary)
   3. Collapses doubled-consonant 3-letter pending (KKE → KE)
-  4. Truncates dest to 8 UTF-8 characters (hardcoded; strncpy clobbers r3)
+  4. Truncates dest to max(caller r3, 8) UTF-8 characters
   5. Skips the join when dest+pending would exceed that cap
   6. strncat onto dest (same FUN_00000b1c as vanilla, via BLX)
 
+Caller r3 is the field's vanilla glyph limit: 4 on the Profile register name
+fields (four kana), 8 on the Called / nickname fields, 10 on Spot Name, 15/16
+on comments. The floor of 8 lets romaji names reach 8 letters where vanilla
+allowed four kana (r3==4 alone caps Hepburn at two taps, KAKE). Fields whose
+vanilla limit is above 8 (Spot Name 10) keep it.
+
 Do not drop step 4/5 — TickPoller passes dest capacity 0x20/0x40 bytes, but the
 name plate / save slot is 8 glyphs. Uncapped strcat overflows the dialogue tag.
-Do not trust caller r3 across Runtime_StrNCpyZeroFill — a leftover r3==4
-caps Hepburn at two taps (KAKE).
+r3 is saved in r7 at entry: Runtime_StrNCpyZeroFill clobbers it.
+
+The cave has no spare bytes (ADDR_DIALOG_BREAK_CAVE starts at its end), so
+the dot strip stores the r1 it just tested as zero instead of loading a 0.
 """
 from __future__ import annotations
 
@@ -37,6 +45,7 @@ from patch_input_romaji import (
     ldrb_imm,
     ldrb_post,
     mov_imm,
+    mov_imm_cond,
     mov_reg,
     pop,
     push,
@@ -52,6 +61,8 @@ ADDR_STRN = ADDR_MEMCPY7
 ADDR_STRCAT = 0x00000B1C
 VANILLA_HEAD = bytes.fromhex("f0402de90160a0e1")
 NOP = bytes.fromhex("00f020e3")
+# Romaji names get at least 8 letters (name plate / save slot is 8 glyphs).
+NAME_FLOOR = 8
 
 
 def strb_imm(rd: int, rn: int, imm: int = 0) -> bytes:
@@ -81,6 +92,7 @@ def build_blob(base: int = ADDR) -> bytes:
     OP(mov_reg(4, 0))  # dest
     OP(mov_reg(5, 1))  # maxbytes (pending copy cap)
     OP(mov_reg(6, 2))  # pending
+    OP(mov_reg(7, 3))  # field glyph limit (r3 does not survive strncpy)
 
     OP(mov_imm(0, 0))
     OP(str_imm(0, 13, 0))
@@ -97,8 +109,7 @@ def build_blob(base: int = ADDR) -> bytes:
     OP(ldrb_imm(1, 13, 3))
     OP(cmp_imm(1, 0))
     B("try_dot1", 0x1)
-    OP(mov_imm(0, 0))
-    OP(strb_imm(0, 13, 2))
+    OP(strb_imm(1, 13, 2))  # r1 == 0
     B("collapse", None)
 
     L("try_dot1")
@@ -108,8 +119,7 @@ def build_blob(base: int = ADDR) -> bytes:
     OP(ldrb_imm(1, 13, 2))
     OP(cmp_imm(1, 0))
     B("collapse", 0x1)
-    OP(mov_imm(0, 0))
-    OP(strb_imm(0, 13, 1))
+    OP(strb_imm(1, 13, 1))  # r1 == 0
 
     # KKE / TTA / PPA → drop the extra consonant
     L("collapse")
@@ -128,7 +138,8 @@ def build_blob(base: int = ADDR) -> bytes:
     OP(strb_imm(3, 13, 2))
 
     L("cap")
-    OP(mov_imm(7, 8))  # after strncpy; 8 ASCII / 8 kana
+    OP(cmp_imm(7, NAME_FLOOR))  # cap = max(field limit, 8)
+    OP(mov_imm_cond(0x3, 7, NAME_FLOOR))  # movlo
     OP(mov_reg(0, 4))
     OP(mov_imm(3, 0))
     L("trunc")

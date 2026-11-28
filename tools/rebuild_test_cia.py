@@ -174,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     subprocess.check_call(cmd, cwd=ROOT, env=env)
     print(f"\n[done] {out}")
     print(f"[done] LayeredFS {OUT_LAYEREDFS / TITLE_ID}")
-    print("Install the CIA or the LayeredFS folder, not both.")
+    print("LayeredFS is broken on hardware (dev testing only). Install the CIA.")
     return 0
 
 

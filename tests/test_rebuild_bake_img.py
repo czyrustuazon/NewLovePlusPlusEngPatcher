@@ -191,8 +191,10 @@ def test_card_name_labels_after_flist():
     text = (TOOLS / "deploy_card_name_labels_en.py").read_text(encoding="utf-8")
     assert "B_Card04_txt01" in text
     assert "B_Card04_txt06" in text
-    assert '"Name"' in text
-    assert "Girlfriend's Name" in text
+    # Zhoumaru row copy (same set as txt02..09); Heisei stays the fallback.
+    assert '"Name Display"' in text
+    assert "GF's Name" in text
+    assert "Bc_04_b_btn1_lite" in text
     assert "HEADER_CORE_PX" in text
     assert "render_header_aa" not in text
 

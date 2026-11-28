@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """List English script lines too wide for the game, for the stems you name.
 
-The game cuts talk text at 30 columns and choice buttons at 28, mid-word
-(``src/dialog_wrap.py``). The patcher re-wraps those lines at spaces on
+The game cuts talk text at 30 columns, mid-word, and a choice button shows
+only 26 before the screen edge (``src/dialog_wrap.py``). The patcher re-wraps those lines at spaces on
 inject, so this is about wording, not crashes. Run it on each stem as it
 goes into the patcher (ingest, review, proofread) and re-break or shorten
 every line it lists. Older shipped text is left until its stem is added.

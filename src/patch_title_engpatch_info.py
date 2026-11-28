@@ -128,7 +128,7 @@ CREDITS: tuple[tuple[str, tuple[str, ...] | None], ...] = (
     (" ", None),
     ("[UI Texture Overhaul]", ("Zhoumaru",)),
     (" ", None),
-    ("[Translation]", ("Armando Esteban Quito", "Dnnz.Cstr")),
+    ("[Translation]", ("Armando Esteban Quito", "Dnnz.Cstr", "Lyud")),
     (" ", None),
     ("[QA & Proofreading]", ("Dragios", "D.", "THE DRIZZLE", "Lieutenant Dan")),
     (" ", None),

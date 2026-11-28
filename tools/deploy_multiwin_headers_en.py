@@ -4,7 +4,8 @@
 Girlfriend Comm / Communication submenus bind Com_MultiWin_W01_Text04_* via
 FUN_00255a18, NOT the MSel Plate_Text04_* A8 assets (those are home plates).
 
-Also keeps Delete Save Data Text05_01 so a vanilla rebuild of 5237 does not
+Also the StreetPass Settings 登録中 badge (Com_PassMarker02 → REC.), and
+keeps Delete Save Data Text05_01 so a vanilla rebuild of 5237 does not
 wipe the earlier datadelete header patch.
 """
 from __future__ import annotations
@@ -64,6 +65,9 @@ HEADER_LABELS = [
     ("timg/Com_MultiWin_W01_Text04_03_00.bclim", "Communication Battle"),  # 0x17
     # Data Management
     ("timg/Com_MultiWin_W01_Text05_01_00.bclim", "Delete Save Data"),  # 0x1a
+    # StreetPass Settings slot badge 登録中 (Pts_PassMarker, 48x16). Zhoumaru
+    # NCommon.check master reads "REC." in the vanilla yellow.
+    ("timg/Com_PassMarker02.bclim", "REC."),
 ]
 # Incremental: Communication substrips on the live ARC only.
 # Vanilla+zopfli of extras together with the Gallery --full pass is a bad
@@ -84,6 +88,7 @@ EXTRA_LABELS = [
     ("timg/Com_MultiWin_W01_Text04_03_00.bclim", "Communication Battle"),
     ("timg/Com_MultiWin_W01_Text04_04_00.bclim", "Communication Settings"),
     ("timg/Com_MultiWin_W01_Text03_05_00.bclim", "Password Input"),
+    ("timg/Com_PassMarker02.bclim", "REC."),
 ]
 # MultiWin Text02_01_01 PNG is "Friend's Memory"; keep that painted strip
 # rather than stretching MSel "Confession Memories" to fill 192×16.

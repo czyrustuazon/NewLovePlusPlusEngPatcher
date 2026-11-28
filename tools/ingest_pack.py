@@ -20,7 +20,7 @@ A drop in ``※`` or ``▼`` on a line the volunteer changed is rejected. ``●`
 player's "I" (shown as 俺/僕), so a translated line that still has it is a
 warning. Circle and punctuation placeholders are locked.
 
-A changed line wider than the game draws (30 columns of talk, 28 on a choice
+A changed line wider than the game draws (30 columns of talk, 26 on a choice
 button, see ``dialog_wrap``) is a warning. Re-break those lines in the merged
 script before committing; ``tools/audit_dialog_width.py <stem>`` lists them.
 """

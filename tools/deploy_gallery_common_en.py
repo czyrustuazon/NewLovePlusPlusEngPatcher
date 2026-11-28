@@ -9,6 +9,11 @@ Girl-select list chrome:
   Gallery_txt08 — Playback Speed (ETC1A4; Gallery Options)
   Gallery_txt09 — Called As: (ETC1A4; Gallery Options 呼ばれ方 — same copy as Profile)
   Gal_girl_select{M,N,R} — Dream Gallery girl buttons (RGBA4444)
+  Com_btn_rk01_b{,ON} — Lock (施錠) top-right button on the Trip Memory
+      Gallery date list (RGBA4444 36×36)
+  Com_btn_rk02_b{,ON} — Unlock (解除), same slot
+  Gal_Kakudai01 / Gal_Kakudai03 — Zoom In (拡大) / Zoom Out (縮小) softkeys on
+      the Special Gallery picture view (RGBA4444 40×40)
 
 Gallery_txt07 is already Latin BGM in vanilla. Zhoumaru's 32×16 dump says
 Fitness (Status pack mis-paint) — leave the slot alone.
@@ -61,8 +66,30 @@ ZHOUMARU_STEMS = frozenset(
         "Gal_girl_selectM",
         "Gal_girl_selectR",
         "Gal_girl_selectN",
+        "Com_btn_rk01_b",
+        "Com_btn_rk01_bON",
+        "Com_btn_rk02_b",
+        "Com_btn_rk02_bON",
+        # Nested Gallery_Common/timg revision ("Zoom In" / "Zoom Out"), which
+        # find_ui_png ranks first; the top-level copy says only In / Out.
+        "Gal_Kakudai01",
+        "Gal_Kakudai03",
     }
 )
+
+# Zhoumaru ships two revisions of the lock toggle. find_ui_png ranks the
+# nested Gallery_Common/timg copy first, and that one reads "Locked" (a
+# state). ロック is the action, and the NCommonIcon twin @ 5238 says "Lock",
+# so pin these to the top-level timg masters.
+PINNED_MASTERS = {
+    stem: ROOT / "assets" / "images" / "Gallery_Common.check" / "timg" / f"{stem}.png"
+    for stem in (
+        "Com_btn_rk01_b",
+        "Com_btn_rk01_bON",
+        "Com_btn_rk02_b",
+        "Com_btn_rk02_bON",
+    )
+}
 
 LABELS = [
     ("timg/Gallery_txt01.bclim", "Preview"),
@@ -79,6 +106,15 @@ LABELS = [
     ("timg/Gal_girl_selectM.bclim", "Takane Manaka"),
     ("timg/Gal_girl_selectR.bclim", "Kobayakawa Rinko"),
     ("timg/Gal_girl_selectN.bclim", "Anegasaki Nene"),
+    # Trip Memory Gallery lock toggle (top right, 36×36 buttons). Zhoumaru
+    # paint only — the render fallback cannot draw the button chrome.
+    ("timg/Com_btn_rk01_b.bclim", "Lock"),
+    ("timg/Com_btn_rk01_bON.bclim", "Lock"),
+    ("timg/Com_btn_rk02_b.bclim", "Unlock"),
+    ("timg/Com_btn_rk02_bON.bclim", "Unlock"),
+    # Special Gallery zoom softkeys (40×40 buttons; Zhoumaru paint only).
+    ("timg/Gal_Kakudai01.bclim", "Zoom In"),
+    ("timg/Gal_Kakudai03.bclim", "Zoom Out"),
 ]
 
 VANILLA_CANDIDATES = [
@@ -262,9 +298,12 @@ def main() -> None:
         png = tmp / f"{stem}.png"
         orig = tmp / f"{stem}.bclim"
         orig.write_bytes(raw)
-        master = (
-            find_ui_png(FOLDERS, stem, (w, h)) if stem in ZHOUMARU_STEMS else None
-        )
+        if stem in PINNED_MASTERS:
+            master = PINNED_MASTERS[stem]
+        elif stem in ZHOUMARU_STEMS:
+            master = find_ui_png(FOLDERS, stem, (w, h))
+        else:
+            master = None
         if master is not None:
             with Image.open(master) as im:
                 rgba = im.convert("RGBA")
