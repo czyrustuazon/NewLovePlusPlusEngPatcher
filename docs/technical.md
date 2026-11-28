@@ -2047,7 +2047,7 @@ a/b guide: **`ab_test/README.md`**.
 
 Umbrella rollback: `exefs/code.bin.bak_pre_name_input_en`. Optional mode-tab BCLIM: `tools/deploy_input_keyboard_en.py` (pkg **5190**).
 
-**Live checklist:** first-boot Register Last name and Profile name edit open on the **grid** in **ABC** (not the CLEAR handwriting pad); only ABC, Symbols and Delete show in the button column; no pencil/grid tab, and tapping where the hidden buttons were does nothing. **Hiragana/Kata** show Hepburn romaji on the gojūon grid (not an empty checkerboard); tap → romaji in name field; **Kanji** tab has no candidate list (empty candidate chrome is OK — the gojūon keyboard itself must still show keys); ABC/Lower insert **ASCII** (not fullwidth `Ａ`); name length still ≤8 chars; Called list shows the typed ASCII name (not leftover `づ`).
+**Live checklist:** first-boot Register Last name and Profile name edit open on the **grid** in **ABC** (not the CLEAR handwriting pad); only ABC, Symbols and Delete show in the button column; no pencil/grid tab, and tapping where the hidden buttons were does nothing. **Hiragana/Kata** show Hepburn romaji on the gojūon grid (not an empty checkerboard); tap → romaji in name field; **Kanji** tab has no candidate list (empty candidate chrome is OK — the gojūon keyboard itself must still show keys); ABC/Lower insert **ASCII** (not fullwidth `Ａ`); name length still ≤8 chars (Spot Name in Anywhere Date › photo info takes its vanilla 10: `patch_input_strcat_raw` caps at max(caller r3, 8), and r3 is each field's vanilla glyph limit, 4 on the Profile name fields); Called list shows the typed ASCII name (not leftover `づ`).
 
 ### 17.2 Hard ban: `candmode_reset` (`+0x24 = 0`)
 
@@ -2247,6 +2247,24 @@ Three keyboard patches (sync after open, sync after resume, press the highlighte
 
 - **Log markers.** A throwaway `code.bin` in A's `exefs/` hooked kit open / sync / suspend / resume / `RedrawKeyboard` with `svc 0x3D` (`OutputDebugString`) and a **negative** length `-lr`. Azahar logs `OutputDebugString called with invalid length -N` at Warning, which the default `*:Info` filter shows, so `N` is the caller's VA. Only open (`0x24FF30`) and sync (`0x24E6DC`) appeared: no suspend or resume.
 - **Vanilla split in A.** Vanilla `img.bin` with patched code stayed broken. Vanilla code worked (popup, filled grid, Back/OK). That put the cause in `code.bin`. `tests/snapshots/code_patch_map.json` then showed which steps touch the Card handler (`0x14D000`–`0x151400`).
+
+### 17.12 Text-entry length: each field's own limit, at least 8 (2026-11-28)
+
+Symptom: Anywhere Date → View Photo → Edit → i → Spot Name stopped at 8 characters. Its grid has 10 boxes, and vanilla takes 10.
+
+The kit's join `FUN_002573ac(dest, maxbytes, pending, maxglyphs)` is reached from the two kit ticks `FUN_0025601c` (grid) and `FUN_002567a8` (gojūon). Both pass their own `r3` through, and every screen that opens the kit sets it as a constant. In vanilla, the join trims `dest` to `maxglyphs − 1` glyphs (MakeStr) and then `strncat`s. The `r3` values in vanilla:
+
+| `r3` | Call sites (grid tick) | Field |
+|------|------------------------|-------|
+| 4 | `0x34DE04`, `0x34E94C` | Profile register name (four kana) |
+| 8 | `0x133F04`, `0x34EE18`, `0x34F67C`, `0x34FD8C` | Called / nickname |
+| 10 | `0x2BA7C8`, `0x2DA6F0`, `0x4BF9E8` | Spot Name |
+| 15 / 16 | `0x26937C`; `0x14E980`, `0x4DDECC` | longer text (comments) |
+| table | `0x36D240`, `0x370868`, `0x374F4C` | per-row limit from a table |
+
+`patch_input_strcat_raw` used to cap every field at a hardcoded 8, because the Profile name's `r3 = 4` stopped Hepburn at two taps (KAKE). Now it keeps `r3` in `r7` at entry (`Runtime_StrNCpyZeroFill` clobbers `r3`) and caps at `max(r3, NAME_FLOOR = 8)`. Fields at 8 or below get 8, as before, and Spot Name gets its 10. No field drops below the old cap. Romaji ASCII is narrower than the kana each limit was sized for, so nothing overflows.
+
+The cave `0x68FDB4..0x68FEE4` has no spare bytes: `ADDR_DIALOG_BREAK_CAVE` starts at its end. The two new instructions were paid for by the dot strip, which now stores the `r1` it has just tested as zero instead of loading a fresh 0. Verified in Azahar A: Spot Name takes 10 and the Profile name still stops at 8. Test: `test_strcat_raw_replaces_makestr_join`.
 
 ---
 
