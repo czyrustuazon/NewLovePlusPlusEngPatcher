@@ -26,6 +26,7 @@ from patch_camera_defaults_reset import append_confirm_message  # noqa: E402
 from patch_title_engpatch_info import append_info_message  # noqa: E402
 from patch_password_serials import apply_shared_serial_passwords  # noqa: E402
 from patch_weather_weekdays import apply_weather_weekdays  # noqa: E402
+from patch_photo_info_labels import apply_photo_info_labels  # noqa: E402
 from patch_textresource import (  # noqa: E402
     AZAHAR_DIR,
     DEFAULT_TRANSLATIONS,
@@ -93,6 +94,8 @@ def main(argv: list[str] | None = None) -> int:
     rebuilt, day_logs = apply_weather_weekdays(rebuilt)
     for line in day_logs:
         print(f"[name-kanji-trb] weekday {line}", flush=True)
+    rebuilt, photo_logs = apply_photo_info_labels(rebuilt)
+    print(f"[name-kanji-trb] photo info: {len(photo_logs)} slots", flush=True)
     rebuilt, reading_logs = apply_called_readings(rebuilt, vanilla_trb.read_bytes(), lookup)
     print(f"[name-kanji-trb] Called readings: {len(reading_logs)} rewritten as Hepburn", flush=True)
     rebuilt, suffix_logs = apply_honorific_suffixes(rebuilt, vanilla_trb.read_bytes(), lookup)

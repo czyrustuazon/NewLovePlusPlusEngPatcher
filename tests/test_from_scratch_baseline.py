@@ -264,6 +264,7 @@ def test_baseline_name_kanji_rebuilds_and_deploys(tmp_path: Path, monkeypatch, c
     for fn in (
         "apply_shared_serial_passwords",
         "apply_weather_weekdays",
+        "apply_photo_info_labels",
         "apply_called_readings",
         "apply_honorific_suffixes",
         "append_confirm_message",
@@ -274,7 +275,7 @@ def test_baseline_name_kanji_rebuilds_and_deploys(tmp_path: Path, monkeypatch, c
 
     assert name_kanji.main(["--deploy-azahar"]) == 0
     out = tmp_path / "out" / "textresource_jpn_namekanji.trb"
-    assert out.read_bytes() == b"trb+rapplyapplyapplyapplyappenappen"
+    assert out.read_bytes() == b"trb+rapplyapplyapplyapplyapplyappenappen"
     assert (azahar / "textresource_jpn.trb").read_bytes() == out.read_bytes()
     assert (azahar / "textresource_jpn.trb.bak_pre_namekanji").read_bytes() == b"old"
     assert (azahar / "textresource_config.trb").read_bytes() == b"cfg" + str(0xC0000).encode()
