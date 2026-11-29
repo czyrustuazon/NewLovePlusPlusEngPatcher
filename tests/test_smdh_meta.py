@@ -202,3 +202,82 @@ def test_patch_extdata_icon_skips_unexpected_img(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(patch_cia, "patch_img_extdata_icon", lambda p: _bad(p))
     patch_cia._patch_extdata_icon(tmp_path / "img.bin")
     assert "left as is" in capsys.readouterr().out
+
+
+class _FakeEntry:
+    def __init__(self, typ: bytes, size: int, base: int = 0x1234):
+        self.typ = typ
+        self.fw = type("FW", (), {"len": lambda _s: size, "base_offset": base})()
+
+
+def _fake_img_module(entries):
+    import types
+
+    closed = []
+
+    class Image:
+        def __init__(self, _name):
+            self.entries = []
+            self.fh = type("FH", (), {"close": lambda _s: closed.append(True)})()
+
+        def parse(self, _recursive):
+            self.entries = entries
+
+    return types.SimpleNamespace(Image=Image), closed
+
+
+def _use_fake_img(monkeypatch, entries, *, tools_on_path=False):
+    import sys
+
+    mod, closed = _fake_img_module(entries)
+    monkeypatch.setitem(sys.modules, "img", mod)
+    path = [p for p in sys.path if "nlpp-tools" not in p]
+    if tools_on_path:
+        path.insert(0, str(Path(smdh.__file__).resolve().parents[1] / "tools" / "nlpp-tools"))
+    monkeypatch.setattr(sys, "path", path)
+    return closed
+
+
+def _entries_with(entry):
+    out = [None] * (smdh.IMG_EXTDATA_ICON_INDEX + 1)
+    out[smdh.IMG_EXTDATA_ICON_INDEX] = entry
+    return out
+
+
+def test_img_extdata_icon_offset_finds_icn(tmp_path, monkeypatch):
+    closed = _use_fake_img(
+        monkeypatch, _entries_with(_FakeEntry(b"ICN ", smdh.SMDH_SIZE, 0x289C1800))
+    )
+    assert smdh._img_extdata_icon_offset(tmp_path / "img.bin") == 0x289C1800
+    assert closed == [True]
+
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.parametrize(
+    "entries, msg",
+    [
+        ([None] * 10, "has no entry"),
+        (_entries_with(None), "is not ICN"),
+        (_entries_with(_FakeEntry(b"PAK ", smdh.SMDH_SIZE)), "is not ICN"),
+        (_entries_with(_FakeEntry(b"ICN ", 0x100)), "bytes, not"),
+    ],
+)
+def test_img_extdata_icon_offset_rejects_unexpected(tmp_path, monkeypatch, entries, msg):
+    closed = _use_fake_img(monkeypatch, entries, tools_on_path=True)
+    with pytest.raises(ValueError, match=msg):
+        smdh._img_extdata_icon_offset(tmp_path / "img.bin")
+    assert closed == [True]
+
+
+def test_patch_extdata_icon_reports_change(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(patch_cia, "patch_img_extdata_icon", lambda _p: True)
+    patch_cia._patch_extdata_icon(tmp_path / "img.bin")
+    assert "New Love Plus+" in capsys.readouterr().out
+
+
+def test_patch_extdata_icon_quiet_when_already_english(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(patch_cia, "patch_img_extdata_icon", lambda _p: False)
+    patch_cia._patch_extdata_icon(tmp_path / "img.bin")
+    assert capsys.readouterr().out == ""
