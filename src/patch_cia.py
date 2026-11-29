@@ -24,6 +24,7 @@ import hashlib
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import zipfile
@@ -63,6 +64,7 @@ from smdh_meta import (
     SHORT_TITLE,
     find_exefs_icon,
     patch_icon_file,
+    patch_img_extdata_icon,
     patch_ncch_product_code,
     read_ncch_product_code,
     resolve_region,
@@ -823,6 +825,7 @@ def write_layeredfs(
         dest_img = title_romfs / "img.bin"
         print(f"[layeredfs] copying img.bin ({img_bin.stat().st_size:,} bytes) ...")
         shutil.copy2(img_bin, dest_img)
+        _patch_extdata_icon(dest_img)
 
     dest_code = title_root / "code.bin"
     # Drop leaves LayeredFS off. When it is turned back on, still ship the
@@ -970,6 +973,23 @@ def _title_pkg_has_eng_patch(img_path: Path, *, pkg_idx: int = 5261) -> bool:
             tmp.unlink()
         except OSError:
             pass
+
+
+def _patch_extdata_icon(img_path: Path) -> None:
+    """English name for System Settings > Data Management > Extra Data.
+
+    Patches the injected copy, never the gold bake, so every bake gets it.
+    """
+    try:
+        changed = patch_img_extdata_icon(img_path)
+    except (ValueError, OSError, struct.error) as exc:
+        print(f"[meta] extra-data SMDH left as is: {exc}")
+        return
+    if changed:
+        print(
+            f"[meta] extra-data SMDH (img.bin ICN 5376) -> {SHORT_TITLE!r}; "
+            "applies to extra data created after install"
+        )
 
 
 def _require_img_idx_sync(img_path: Path, *, context: str) -> None:
@@ -1300,6 +1320,7 @@ def rebuild_patched_cia(
         dest_img = romfs_dir / "img.bin"
         print(f"[inject] img.bin -> {dest_img}")
         shutil.copy2(packed_img, dest_img)
+        _patch_extdata_icon(dest_img)
         _require_eng_patch(dest_img, context="injected img.bin")
         _require_img_idx_sync(dest_img, context="injected img.bin")
 

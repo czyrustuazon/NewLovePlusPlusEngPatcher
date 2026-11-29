@@ -175,3 +175,109 @@ def test_parser_cia_region_defaults_to_usa():
         ["--cia", "game.cia", "--cia-region", "free"]
     )
     assert args.cia_region == "free"
+
+def test_patch_img_extdata_icon_rewrites_titles_in_place(tmp_path, monkeypatch):
+    raw = _blank_smdh()
+    img = tmp_path / "img.bin"
+    head, tail = bytes([0xAA]) * 0x800, bytes([0xBB]) * 0x40
+    img.write_bytes(head + bytes(raw) + tail)
+    monkeypatch.setattr(smdh, "_img_extdata_icon_offset", lambda _p: 0x800)
+
+    assert smdh.patch_img_extdata_icon(img) is True
+    out = img.read_bytes()
+    assert len(out) == 0x800 + smdh.SMDH_SIZE + 0x40
+    assert out[:0x800] == head and out[-0x40:] == tail
+    icon = out[0x800 : 0x800 + smdh.SMDH_SIZE]
+    for lang in range(smdh.N_LANGUAGES):
+        assert smdh.smdh_short_title(icon, lang) == smdh.SHORT_TITLE
+    # The extra-data SMDH keeps its own region lock.
+    assert smdh.smdh_region_lock(icon) == smdh.REGION_JAPAN
+    assert smdh.patch_img_extdata_icon(img) is False
+
+
+def test_patch_extdata_icon_skips_unexpected_img(tmp_path, monkeypatch, capsys):
+    def _bad(_p):
+        raise ValueError("img.bin entry 5376 is not ICN")
+
+    monkeypatch.setattr(patch_cia, "patch_img_extdata_icon", lambda p: _bad(p))
+    patch_cia._patch_extdata_icon(tmp_path / "img.bin")
+    assert "left as is" in capsys.readouterr().out
+
+
+class _FakeEntry:
+    def __init__(self, typ: bytes, size: int, base: int = 0x1234):
+        self.typ = typ
+        self.fw = type("FW", (), {"len": lambda _s: size, "base_offset": base})()
+
+
+def _fake_img_module(entries):
+    import types
+
+    closed = []
+
+    class Image:
+        def __init__(self, _name):
+            self.entries = []
+            self.fh = type("FH", (), {"close": lambda _s: closed.append(True)})()
+
+        def parse(self, _recursive):
+            self.entries = entries
+
+    return types.SimpleNamespace(Image=Image), closed
+
+
+def _use_fake_img(monkeypatch, entries, *, tools_on_path=False):
+    import sys
+
+    mod, closed = _fake_img_module(entries)
+    monkeypatch.setitem(sys.modules, "img", mod)
+    path = [p for p in sys.path if "nlpp-tools" not in p]
+    if tools_on_path:
+        path.insert(0, str(Path(smdh.__file__).resolve().parents[1] / "tools" / "nlpp-tools"))
+    monkeypatch.setattr(sys, "path", path)
+    return closed
+
+
+def _entries_with(entry):
+    out = [None] * (smdh.IMG_EXTDATA_ICON_INDEX + 1)
+    out[smdh.IMG_EXTDATA_ICON_INDEX] = entry
+    return out
+
+
+def test_img_extdata_icon_offset_finds_icn(tmp_path, monkeypatch):
+    closed = _use_fake_img(
+        monkeypatch, _entries_with(_FakeEntry(b"ICN ", smdh.SMDH_SIZE, 0x289C1800))
+    )
+    assert smdh._img_extdata_icon_offset(tmp_path / "img.bin") == 0x289C1800
+    assert closed == [True]
+
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.parametrize(
+    "entries, msg",
+    [
+        ([None] * 10, "has no entry"),
+        (_entries_with(None), "is not ICN"),
+        (_entries_with(_FakeEntry(b"PAK ", smdh.SMDH_SIZE)), "is not ICN"),
+        (_entries_with(_FakeEntry(b"ICN ", 0x100)), "bytes, not"),
+    ],
+)
+def test_img_extdata_icon_offset_rejects_unexpected(tmp_path, monkeypatch, entries, msg):
+    closed = _use_fake_img(monkeypatch, entries, tools_on_path=True)
+    with pytest.raises(ValueError, match=msg):
+        smdh._img_extdata_icon_offset(tmp_path / "img.bin")
+    assert closed == [True]
+
+
+def test_patch_extdata_icon_reports_change(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(patch_cia, "patch_img_extdata_icon", lambda _p: True)
+    patch_cia._patch_extdata_icon(tmp_path / "img.bin")
+    assert "New Love Plus+" in capsys.readouterr().out
+
+
+def test_patch_extdata_icon_quiet_when_already_english(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(patch_cia, "patch_img_extdata_icon", lambda _p: False)
+    patch_cia._patch_extdata_icon(tmp_path / "img.bin")
+    assert capsys.readouterr().out == ""

@@ -166,3 +166,59 @@ def resolve_region(name: str) -> tuple[int, str, str]:
             f"unknown CIA region {name!r} (use usa, japan, europe, or free)"
         )
     return REGION_PRESETS[key]
+
+
+# img.bin carries a second SMDH (idx 5376, type ``ICN ``, raw 0x36C0 bytes).
+# The game passes it to FS CreateExtSaveData, which stores it as the extra
+# data's ``icon``. System Settings > Data Management > Extra Data shows that
+# copy (vanilla ``NEWラブプラス＋``), not the ExeFS one. Only extra data created
+# after the swap picks it up; existing extra data keeps the icon it was made with.
+IMG_EXTDATA_ICON_INDEX = 5376
+IMG_EXTDATA_ICON_TYPE = b"ICN "
+
+
+def _img_extdata_icon_offset(img_path: Path) -> int:
+    import sys
+
+    tools = Path(__file__).resolve().parents[1] / "tools" / "nlpp-tools"
+    if str(tools) not in sys.path:
+        sys.path.insert(0, str(tools))
+    from img import Image  # type: ignore
+
+    image = Image(str(img_path))
+    try:
+        image.parse(False)
+        if len(image.entries) <= IMG_EXTDATA_ICON_INDEX:
+            raise ValueError(f"img.bin has no entry {IMG_EXTDATA_ICON_INDEX}")
+        res = image.entries[IMG_EXTDATA_ICON_INDEX]
+        if res is None or res.typ != IMG_EXTDATA_ICON_TYPE:
+            raise ValueError(
+                f"img.bin entry {IMG_EXTDATA_ICON_INDEX} is not ICN "
+                f"({None if res is None else res.typ!r})"
+            )
+        if res.fw.len() != SMDH_SIZE:
+            raise ValueError(
+                f"img.bin ICN {IMG_EXTDATA_ICON_INDEX} is {res.fw.len():#x} bytes, "
+                f"not {SMDH_SIZE:#x}"
+            )
+        return res.fw.base_offset
+    finally:
+        image.fh.close()
+
+
+def patch_img_extdata_icon(img_path: Path) -> bool:
+    """Rewrite the extra-data SMDH in img.bin in place (same size, same offset).
+
+    Only the 16 title slots change; icons and the SMDH's own region lock stay.
+    Returns False when it was already English.
+    """
+    off = _img_extdata_icon_offset(img_path)
+    with Path(img_path).open("r+b") as fh:
+        fh.seek(off)
+        raw = fh.read(SMDH_SIZE)
+        new = patch_smdh(raw, region_lock=smdh_region_lock(raw))
+        if new == raw:
+            return False
+        fh.seek(off)
+        fh.write(new)
+    return True
