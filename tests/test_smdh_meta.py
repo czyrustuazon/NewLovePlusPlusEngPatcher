@@ -175,3 +175,30 @@ def test_parser_cia_region_defaults_to_usa():
         ["--cia", "game.cia", "--cia-region", "free"]
     )
     assert args.cia_region == "free"
+
+def test_patch_img_extdata_icon_rewrites_titles_in_place(tmp_path, monkeypatch):
+    raw = _blank_smdh()
+    img = tmp_path / "img.bin"
+    head, tail = bytes([0xAA]) * 0x800, bytes([0xBB]) * 0x40
+    img.write_bytes(head + bytes(raw) + tail)
+    monkeypatch.setattr(smdh, "_img_extdata_icon_offset", lambda _p: 0x800)
+
+    assert smdh.patch_img_extdata_icon(img) is True
+    out = img.read_bytes()
+    assert len(out) == 0x800 + smdh.SMDH_SIZE + 0x40
+    assert out[:0x800] == head and out[-0x40:] == tail
+    icon = out[0x800 : 0x800 + smdh.SMDH_SIZE]
+    for lang in range(smdh.N_LANGUAGES):
+        assert smdh.smdh_short_title(icon, lang) == smdh.SHORT_TITLE
+    # The extra-data SMDH keeps its own region lock.
+    assert smdh.smdh_region_lock(icon) == smdh.REGION_JAPAN
+    assert smdh.patch_img_extdata_icon(img) is False
+
+
+def test_patch_extdata_icon_skips_unexpected_img(tmp_path, monkeypatch, capsys):
+    def _bad(_p):
+        raise ValueError("img.bin entry 5376 is not ICN")
+
+    monkeypatch.setattr(patch_cia, "patch_img_extdata_icon", lambda p: _bad(p))
+    patch_cia._patch_extdata_icon(tmp_path / "img.bin")
+    assert "left as is" in capsys.readouterr().out
