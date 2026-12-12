@@ -281,3 +281,64 @@ def test_patch_extdata_icon_quiet_when_already_english(tmp_path, monkeypatch, ca
     monkeypatch.setattr(patch_cia, "patch_img_extdata_icon", lambda _p: False)
     patch_cia._patch_extdata_icon(tmp_path / "img.bin")
     assert capsys.readouterr().out == ""
+
+
+def _extdata_icon(user: Path, *, ext_id: str = "00000F4E") -> Path:
+    icon = (
+        user / "sdmc" / "Nintendo 3DS" / ("0" * 32) / ("0" * 32)
+        / "extdata" / "00000000" / ext_id / "icon"
+    )
+    icon.parent.mkdir(parents=True)
+    icon.write_bytes(bytes(_blank_smdh()))
+    return icon
+
+
+def test_find_extdata_icons_only_nlpp(tmp_path: Path) -> None:
+    assert smdh.find_extdata_icons(tmp_path) == []
+    ours = _extdata_icon(tmp_path)
+    _extdata_icon(tmp_path / "other", ext_id="00000321")
+    other_root = tmp_path / "sdmc" / "Nintendo 3DS" / ("0" * 32) / ("0" * 32)
+    (other_root / "extdata" / "00000000" / "00000321").mkdir(parents=True)
+    (other_root / "extdata" / "00000000" / "00000321" / "icon").write_bytes(b"x")
+    assert smdh.find_extdata_icons(tmp_path) == [ours]
+
+
+def test_patch_extdata_icon_file_keeps_region(tmp_path: Path) -> None:
+    icon = _extdata_icon(tmp_path)
+    assert smdh.patch_extdata_icon_file(icon) is True
+    data = icon.read_bytes()
+    assert smdh.smdh_short_title(data, 0) == smdh.SHORT_TITLE
+    assert smdh.smdh_short_title(data, 1) == smdh.SHORT_TITLE
+    assert smdh.smdh_region_lock(data) == smdh.REGION_JAPAN
+    assert smdh.patch_extdata_icon_file(icon) is False
+
+
+def test_patch_extdata_icon_tool(tmp_path: Path, monkeypatch, capsys) -> None:
+    from conftest import TOOLS
+
+    tool = load_module("patch_extdata_icon", TOOLS / "patch_extdata_icon.py")
+    icon = _extdata_icon(tmp_path)
+    img = tmp_path / "img.bin"
+
+    # No img.bin: extdata still gets renamed, exit 1.
+    assert tool.main(["--user-dir", str(tmp_path), "--img", str(img)]) == 1
+    assert smdh.smdh_short_title(icon.read_bytes(), 0) == smdh.SHORT_TITLE
+
+    img.write_bytes(b"\x00" * 16)
+    calls = iter([True, False])
+    monkeypatch.setattr(tool, "patch_img_extdata_icon", lambda p: next(calls))
+    assert tool.main(["--user-dir", str(tmp_path), "--img", str(img)]) == 0
+    assert tool.main(["--user-dir", str(tmp_path), "--img", str(img)]) == 0
+    out = capsys.readouterr().out
+    assert "-> 'New Love Plus+'" in out and "already English" in out
+
+    def boom(p):
+        raise ValueError("bad img")
+
+    monkeypatch.setattr(tool, "patch_img_extdata_icon", boom)
+    assert tool.main(["--user-dir", str(tmp_path), "--img", str(img), "--no-extdata"]) == 1
+    assert "left as is: bad img" in capsys.readouterr().out
+    assert tool.main(["--user-dir", str(tmp_path), "--no-img"]) == 0
+
+    monkeypatch.setenv("NLPP_AZAHAR_USER_DIR", str(tmp_path))
+    assert tool.main(["--no-extdata"]) == 1  # default mod img.bin missing

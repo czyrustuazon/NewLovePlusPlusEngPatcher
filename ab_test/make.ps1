@@ -243,11 +243,13 @@ function Install-PostBake([string]$Id) {
     Copy-Item $code (Join-Path $mod "code.bin") -Force
     Copy-Item (Join-Path $release "romfs_overlay\*") $romfs -Recurse -Force
     Invoke-Python @("src\script_inject.py", "--layeredfs", $romfs)
+    Invoke-Python @("tools\patch_extdata_icon.py", "--user-dir", (Get-InstanceUser $Id))
     Write-Host "Installed post-bake LayeredFS -> $mod"
     Write-Host "  img.bin  <- release\bake_img.bin"
     Write-Host "  code.bin <- release\name_input_code.bin"
     Write-Host "  romfs    <- release\romfs_overlay"
     Write-Host "  dialog   <- rebuild_dbin2 (.dbin2, same layers as the CIA)"
+    Write-Host "  Extra Data name -> New Love Plus+ (img.bin ICN 5376 + existing extdata icon)"
 
     $roamingConfig = Join-Path $env:APPDATA "Azahar\config\qt-config.ini"
     $instConfigDir = Join-Path (Get-InstanceUser $Id) "config"

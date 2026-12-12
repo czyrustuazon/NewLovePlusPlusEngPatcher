@@ -2278,3 +2278,23 @@ def test_leftover_branches(tmp_path, monkeypatch):
     monkeypatch.setattr(minigame.zlib, "compress", lambda data, level=9: real_compress(b"nope", 9))
     monkeypatch.setattr(zz, "compress", lambda data: real_compress(data, 9))
     assert zlib.decompress(minigame.try_compress_to_slot(b"x", 200)) == b"x"
+
+
+def test_bleeding_english_extdata_name(tmp_path, monkeypatch, capsys):
+    import smdh_meta
+
+    user = tmp_path / "user"
+    icon = (
+        user / "sdmc" / "Nintendo 3DS" / ("0" * 32) / ("0" * 32)
+        / "extdata" / "00000000" / "00000F4E" / "icon"
+    )
+    icon.parent.mkdir(parents=True)
+    smdh = bytearray(smdh_meta.SMDH_SIZE)
+    smdh[0:4] = smdh_meta.SMDH_MAGIC
+    icon.write_bytes(bytes(smdh))
+    monkeypatch.setenv("NLPP_AZAHAR_USER_DIR", str(user))
+    monkeypatch.setattr(smdh_meta, "patch_img_extdata_icon", lambda p: True)
+    bleeding._english_extdata_name(tmp_path / "img.bin")
+    out = capsys.readouterr().out
+    assert "ICN 5376) -> English" in out and "existing Extra Data icon" in out
+    assert smdh_meta.smdh_short_title(icon.read_bytes(), 0) == smdh_meta.SHORT_TITLE

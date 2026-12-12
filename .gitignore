@@ -52,6 +52,7 @@ tools/*
 !tools/smoke_boot_azahar.py
 !tools/verify_name_input_code.py
 !tools/export_azahar_patches.py
+!tools/patch_extdata_icon.py
 !tools/build_spotpass_inject.py
 !tools/scan_nl_spotpass_zip.py
 !tools/spotpass/
