@@ -82,6 +82,7 @@ runs the same check after each published bake (nlpp-gold-maker `smoke.yml`).
 | Deploy current post-bake stack → A | `.\ab_test\make.ps1 deploy-a` |
 | Same → B | `.\ab_test\make.ps1 deploy-b` |
 | Launch A / B | `.\ab_test\make.ps1 launch-a` / `launch-b` |
+| Rebuild the bake, then deploy and launch A and B | Double-click `ab_test\Rebuild and Deploy A B.bat` |
 
 `NLPP_EMU_NAME_WALK_ABORT=1` before launch makes Azahar force the 2026-10-01 18:36
 directory offset (`0x746954`) and data-abort the vanilla `ldrh` at `0x644D78`.

@@ -351,6 +351,54 @@ function Move-LayeredFsBackups([string]$Id) {
     }
 }
 
+function Stop-InstanceAzahar([string]$Id) {
+    # LayeredFS keeps img.bin / code.bin open. Quit this instance's exe
+    # before copying a new bake over those files.
+    $exe = Join-Path $Paths.Instances "$Id\azahar.exe"
+    if (-not (Test-Path -LiteralPath $exe)) { return }
+    $exePath = (Resolve-Path -LiteralPath $exe).Path
+    $procs = @(Get-CimInstance Win32_Process -Filter "Name='azahar.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.ExecutablePath -and ($_.ExecutablePath -ieq $exePath) })
+    foreach ($proc in $procs) {
+        Write-Host "Quitting Azahar $Id (pid $($proc.ProcessId)) so LayeredFS reloads"
+        Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue
+    }
+    if ($procs.Count -eq 0) { return }
+    $deadline = (Get-Date).AddSeconds(8)
+    do {
+        Start-Sleep -Milliseconds 300
+        $still = @(Get-CimInstance Win32_Process -Filter "Name='azahar.exe'" -ErrorAction SilentlyContinue |
+            Where-Object { $_.ExecutablePath -and ($_.ExecutablePath -ieq $exePath) })
+    } while ($still.Count -gt 0 -and (Get-Date) -lt $deadline)
+    if ($still.Count -gt 0) {
+        throw "Azahar $Id did not quit (pid $($still[0].ProcessId)). Close it, then run this again."
+    }
+}
+
+function Rebuild-Deploy-Both {
+    # From-scratch gold bake, then the same copy deploy-a/b does, then launch.
+    if (-not $Paths.RomPath -or -not (Test-Path -LiteralPath $Paths.RomPath)) {
+        throw "ROM not found. Set `$Paths.RomPath in ab_test\paths.local.ps1 or NLPP_ROM."
+    }
+    foreach ($id in @("a", "b")) {
+        $exe = Join-Path $Paths.Instances "$id\azahar.exe"
+        if (-not (Test-Path -LiteralPath $exe)) {
+            throw "Run '.\ab_test\make.ps1 instances' first. Missing $exe"
+        }
+    }
+    Write-Host ""
+    Write-Host "From-scratch gold bake, then deploy A and B and launch both."
+    Write-Host "ROM: $($Paths.RomPath)"
+    Write-Host "Deletes cache\ and repacks PNGs. Often 40 minutes to 2 hours."
+    Write-Host ""
+    Invoke-Python @("-u", "tools\rebuild_bake_img.py", "--rom", $Paths.RomPath)
+    foreach ($id in @("a", "b")) { Stop-InstanceAzahar $id }
+    Deploy-NameInput "a"
+    Launch-Instance "a"
+    Deploy-NameInput "b"
+    Launch-Instance "b"
+}
+
 function Launch-Instance([string]$Id) {
     Move-LayeredFsBackups $Id
     if ($env:NLPP_EMU_NAME_WALK_ABORT -eq "1") {
@@ -425,7 +473,11 @@ See ab_test\README.md
   combine-a/b    Post-bake img + name-input code, name-kanji TRB -> A/B
   combine        Same combine stack -> roaming Azahar
 
-  If release\bake_img.bin is missing, these stop and ask for a bake first.
+  If release\bake_img.bin is missing, deploy / seed / combine stop and ask for a bake first.
+
+  rebuild-ab     From-scratch gold bake, then deploy A and B and launch both.
+                 Deletes cache\. ROM from paths.local.ps1 or NLPP_ROM.
+                 Double-click ab_test\Rebuild and Deploy A B.bat
   restore-a/b    Restore default-stack baseline in instance
   restore        Restore baseline in roaming Azahar
 
@@ -454,6 +506,7 @@ Override paths: copy ab_test\paths.local.ps1.example -> ab_test\paths.local.ps1
     "seed-b" = { Install-PostBake "b" }
     "deploy-a" = { Deploy-NameInput "a" }
     "deploy-b" = { Deploy-NameInput "b" }
+    "rebuild-ab" = { Rebuild-Deploy-Both }
     "combine-a" = { Deploy-Combined "a" }
     "combine-b" = { Deploy-Combined "b" }
     "combine" = { Deploy-Combined "" }
