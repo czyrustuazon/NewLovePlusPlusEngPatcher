@@ -2227,6 +2227,13 @@ def _cmd_patch_body_impl(
     print("  - Output is a decrypted CIA (works with FBI on CFW, Azahar, Citra).")
     print("  - Install over the existing title (do not delete title+ticket first).")
     print(
+        "  - On a 3DS, empty or delete sdmc:/luma/titles/00040000000F4E00/ first."
+    )
+    print(
+        "    Mods or an old LayeredFS patch there load on top of the CIA and can"
+    )
+    print("    freeze the game or black out the bottom screen.")
+    print(
         f"  - CIA title version is {CIA_TITLE_VERSION} ({PATCHER_RELEASE}); "
         "bump CIA_TITLE_VERSION when merging an RC into main."
     )
