@@ -2074,7 +2074,34 @@ def _bind_bleeding(monkeypatch, tmp_path: Path):
         TEXTRESOURCE=tmp_path / "textresource",
     )
     monkeypatch.setattr(bleeding, "ROOT", root)
+    # Never reach the real %APPDATA%\Azahar extra data from a test.
+    monkeypatch.setenv("NLPP_AZAHAR_USER_DIR", str(tmp_path / "user"))
     return root, mod
+
+
+def test_bleeding_english_extdata_name_branches(tmp_path, monkeypatch):
+    import smdh_meta
+
+    _bind_bleeding(monkeypatch, tmp_path)
+    img = tmp_path / "img.bin"
+    img.write_bytes(b"IMG")
+    icons = [tmp_path / "icon_a", tmp_path / "icon_b"]
+    seen = []
+    monkeypatch.setattr(smdh_meta, "find_extdata_icons", lambda user: seen.append(user) or icons)
+    monkeypatch.setattr(smdh_meta, "patch_extdata_icon_file", lambda p: p == icons[0])
+
+    results = iter([True, False])
+
+    def patch_img(path):
+        r = next(results, None)
+        if r is None:
+            raise ValueError("no ICN 5376")
+        return r
+
+    monkeypatch.setattr(smdh_meta, "patch_img_extdata_icon", patch_img)
+    for _ in range(3):  # English, already English, unreadable
+        bleeding._english_extdata_name(img)
+    assert seen == [tmp_path / "user"] * 3
 
 
 def test_bleeding_refresh_and_deploy(tmp_path, monkeypatch):
