@@ -97,6 +97,23 @@ def refresh_artifacts(*, vanilla_code: Path | None) -> None:
     print(f"[combine] refreshed {NAME_INPUT_CODE.name} + name-kanji TRB", flush=True)
 
 
+def _english_extdata_name(img: Path) -> None:
+    """Data Management > Extra Data: img.bin ICN 5376 + any existing extdata icon."""
+    import struct
+
+    from nlpp_paths import azahar_user_dir
+    from smdh_meta import find_extdata_icons, patch_extdata_icon_file, patch_img_extdata_icon
+
+    try:
+        if patch_img_extdata_icon(img):
+            print("[combine] Extra Data SMDH (img.bin ICN 5376) -> English", flush=True)
+    except (ValueError, OSError, struct.error) as exc:
+        print(f"[combine] Extra Data SMDH left as is: {exc}", flush=True)
+    for icon in find_extdata_icons(azahar_user_dir()):
+        if patch_extdata_icon_file(icon):
+            print(f"[combine] existing Extra Data icon -> English ({icon})", flush=True)
+
+
 def deploy_combined(*, also_code_bak: bool = True) -> None:
     if not BAKE_IMG.is_file():
         raise SystemExit(f"missing gold bake: {BAKE_IMG}\nRun rebuild_bake_img.py first.")
@@ -133,6 +150,7 @@ def deploy_combined(*, also_code_bak: bool = True) -> None:
             print(f"[combine] bak img -> {bak.name}", flush=True)
     shutil.copy2(BAKE_IMG, dest_img)
     print(f"[combine] img <- bake ({BAKE_IMG.stat().st_size:,} bytes)", flush=True)
+    _english_extdata_name(dest_img)
 
     dest_code = AZAHAR_MOD_CODE
     if also_code_bak and dest_code.is_file():
