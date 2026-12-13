@@ -106,6 +106,20 @@ def test_fit_font_swaps_glyphs_the_dialog_font_lacks():
     assert dw.fit_font("Hi？ ▲Takane＊＊▲ ―") == "Hi？ ▲Takane＊＊▲ ―"
 
 
+def test_fit_font_makes_fullwidth_letters_and_digits_ascii_in_english():
+    assert dw.fit_font("Member Ａ") == "Member A"
+    assert dw.fit_font("ＨＩＮＴ") == "HINT"
+    assert dw.fit_font("Out！ ３０－３０！") == "Out！ 30－30！"
+    assert dw.fit_font("Face-to-face(３Ｄ)") == "Face-to-face(3D)"
+    assert dw.fit_font("ｈｉ ｚｚ ９") == "hi zz 9"
+    # Markers keep their bytes; the text around them is still converted.
+    assert dw.fit_font("▲生成選択肢１▲") == "▲生成選択肢１▲"
+    assert dw.fit_font("Hi ▲ＨＮ＊＊＊＊▲, Ｂ？") == "Hi ▲ＨＮ＊＊＊＊▲, B？"
+    # Japanese (untranslated) lines are left alone.
+    assert dw.fit_font("Ａ組の部員") == "Ａ組の部員"
+    assert dw.fit_font("１０、９、８、７……。") == "１０、９、８、７……。"
+
+
 def test_fit_font_turns_a_typed_out_break_into_a_real_one():
     typed = "(What kind of storefront says all that？)" + "\\" + "n"
     assert dw.fit_font(typed) == "(What kind of storefront says all that？)"

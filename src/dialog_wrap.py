@@ -91,9 +91,41 @@ _ACCENTED_RE = re.compile(r"[À-ÖØ-öø-ɏ]")
 _TYPED_BREAK_RE = re.compile(r"\\n")
 
 
+# Fullwidth 0-9 A-Z a-z (U+FF10..) -> ASCII. The font draws them as wide
+# Japanese glyphs, so "Member Ａ" shows a kanji-width A in an English line.
+_FULLWIDTH_ALNUM = str.maketrans(
+    {
+        chr(c): chr(c - 0xFEE0)
+        for c in (*range(0xFF10, 0xFF1A), *range(0xFF21, 0xFF3B), *range(0xFF41, 0xFF5B))
+    }
+)
+# Japanese punctuation: a line with these is untranslated ("１０、９、８……。").
+_JP_PUNCT_RE = re.compile(r"[、。「」『』]")
+
+
+def _halfwidth_alnum(text: str) -> str:
+    """ASCII letters and digits in an English dialog. Markers keep their bytes."""
+    bare = _MARKER_RE.sub("", text)
+    if _JAPANESE_RE.search(bare) or _JP_PUNCT_RE.search(bare):
+        return text
+    if bare.translate(_FULLWIDTH_ALNUM) == bare:
+        return text
+    out: list[str] = []
+    pos = 0
+    for m in _MARKER_RE.finditer(text):
+        out.append(text[pos : m.start()].translate(_FULLWIDTH_ALNUM))
+        out.append(m.group(0))
+        pos = m.end()
+    out.append(text[pos:].translate(_FULLWIDTH_ALNUM))
+    return "".join(out)
+
+
 def fit_font(text: str) -> str:
-    """Swap glyphs the dialog font lacks; turn a typed-out ``\\n`` into a break."""
-    text = text.translate(FONT_SUBSTITUTES)
+    """Swap glyphs the dialog font lacks; turn a typed-out ``\\n`` into a break.
+
+    Fullwidth letters and digits in an English dialog become ASCII.
+    """
+    text = _halfwidth_alnum(text.translate(FONT_SUBSTITUTES))
     if _TYPED_BREAK_RE.search(text):
         text = _TYPED_BREAK_RE.sub("\n", text).strip("\n")
     return _ACCENTED_RE.sub(
