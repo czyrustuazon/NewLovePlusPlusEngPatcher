@@ -34,6 +34,8 @@ You bring your own **decrypted** game dump. The patcher turns it into an English
 
 The title ID is unchanged, so your saves still match.
 
+> **On a 3DS, keep `sdmc:/luma/titles/00040000000F4E00/` empty.** Delete it, or move it off the SD card, before you play. Anything in it (an old LayeredFS patch, a `code.bin` or `code.ips`, a `romfs` folder, or any other mod) loads on top of the CIA and can freeze the game or black out the bottom screen partway through. The CIA already contains everything the patch needs.
+
 > Each run **deletes the `out/`, `release/`, and `cache/` folders** and builds from scratch. Copy the CIA somewhere else if you want to keep an older one.
 
 `out/log.txt` records what the run did. Attach it when you report a problem.
@@ -57,6 +59,9 @@ Copy `out/NewLovePlusPlus-EN.cia` to the SD card and install it with FBI.
 
 **White bottom screen after the warnings on a real 3DS**
 That happens with a Luma LayeredFS folder. Delete `sdmc:/luma/titles/00040000000F4E00/` and install the CIA instead. LayeredFS is not supported on hardware ([details](docs/layeredfs-investigation.md)).
+
+**The game freezes, or the bottom screen goes black with music still playing**
+Check `sdmc:/luma/titles/00040000000F4E00/`. Any mod there (an old LayeredFS patch, `code.bin`, `code.ips`, `romfs/`) is loaded on top of the CIA and can mix old files with new ones. Delete the folder, or move it off the SD card, and start the game again. If it still happens, report it with `out/log.txt` and your save (exported with Checkpoint or JKSM).
 
 **What is `out/dev_testing/`?**
 Ignore it. It holds a LayeredFS zip that **does not work** (white screen on a real 3DS). It is only there so developers can test and debug, and no support is given for it. Install `out/NewLovePlusPlus-EN.cia` instead.
