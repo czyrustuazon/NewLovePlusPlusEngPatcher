@@ -589,7 +589,7 @@ saying you want to, too?</Dialog>
 It's just, y'know, hard
 not to notice.</Dialog>
           <Dialog>Hehe, you're all flustered.
-...So cute, ▼.</Dialog>
+...So cute▼</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -769,7 +769,7 @@ but you, ▲姉ヶ崎＊▲!</Dialog>
 answer.</Dialog>
           <Dialog>It's a one-choice question.</Dialog>
           <Dialog>You're trying so hard.
-So cute, ▼.</Dialog>
+So cute▼</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1836,7 +1836,7 @@ best to only believe
 the good ones.</Dialog>
           <Dialog>That really is the best way.
 Yeah, let's do that.</Dialog>
-          <Dialog>What do you mean？</Dialog>
+          <Dialog>Is something wrong？</Dialog>
           <Dialog>I just read a magazine
 fortune and... Yeah,
 I shouldn't worry about it!</Dialog>
@@ -2030,7 +2030,7 @@ to her every single day.</Dialog>
           <Dialog>Hey. How do you feel
 about me...？</Dialog>
           <Dialog>Ah... 'I love you.'</Dialog>
-          <Dialog>Yeah, 'I love you' too, ▼.</Dialog>
+          <Dialog>Yeah, 'I love you' too▼</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3169,8 +3169,7 @@ you doing that for me.</Dialog>
 softly in your ear, too？
 Let's see here...</Dialog>
           <Dialog>Whoa... Not right now!</Dialog>
-          <Dialog>Hehe, you're so cute,
-▼.</Dialog>
+          <Dialog>Hehe, you're so cute▼</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4060,7 +4059,7 @@ if someone we know sees us
 out on a date like this.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>You're so bashful.
-It's cute, ▼.</Dialog>
+It's cute▼</Dialog>
           <Dialog>Well, you know, they might
 tease us about it the next day.</Dialog>
           <Dialog>We aren't doing anything
@@ -5165,7 +5164,7 @@ a closing down sale.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Hehe, is that what
 you thought？</Dialog>
-          <Dialog>Why？</Dialog>
+          <Dialog>What do you mean？</Dialog>
           <Dialog>That store is always having
 a closing down sale. Nobody
 complains since you can get
@@ -5860,7 +5859,7 @@ is that?)</Dialog>
           <Dialog>It really is strange,
 isn't it?</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Scared of what？</Dialog>
+          <Dialog>What is？</Dialog>
           <Dialog>When we first met,
 I never could've imagined
 us walking side-by-side
