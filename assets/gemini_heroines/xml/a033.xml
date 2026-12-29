@@ -81,7 +81,8 @@
 question？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>Am I good for you？</Dialog>
+          <Dialog>Are you sure I'm the right
+one for you？</Dialog>
           <Dialog>Eh？ Why did you ask me all of
 a sudden...？</Dialog>
           <Dialog>Because... I'm older than
@@ -303,8 +304,8 @@ question.</Dialog>
           <Dialog>Can I ask you a question？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah. What is it？</Dialog>
-          <Dialog>What do you think about
-lovers？</Dialog>
+          <Dialog>What do you think it means to
+become lovers？</Dialog>
           <Dialog>When people are in love, they
 become lovers, right？</Dialog>
           <Dialog>Hey, think more seriously.</Dialog>
@@ -313,9 +314,9 @@ there's someone important to
 you and you want to be with
 that person. It's that
 feeling.</Dialog>
-          <Dialog>But, lovers these days break
-up very easily, right？ I
-wonder if we'll be okay...</Dialog>
+          <Dialog>But once you're together, you
+start to waver, right？ Like,
+am I really good enough...？</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>...Hehe, this question is
 probably still too difficult
@@ -424,11 +425,10 @@ know it has to be this
 specific person...</Dialog>
           <Dialog>Right... When I think about
 it, this is mysterious.</Dialog>
-          <Dialog>Yeah... We started out as
-strangers, but then we knew
-that it really had to be this
-one person...</Dialog>
-          <Dialog>It had to be？</Dialog>
+          <Dialog>Yeah... They were strangers
+until recently, but now you
+can't go on without them...</Dialog>
+          <Dialog>Can't go on？</Dialog>
           <Dialog>Days and nights, you only
 think of this person... It's
 painful. It makes you feel
@@ -436,8 +436,9 @@ happy and lonely at the same
 time.</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 is that how you feel？</Dialog>
-          <Dialog>Hehe. Who knows？ I'm just a
-dreamy girl.</Dialog>
+          <Dialog>Hehe. Who knows？ But I'd
+still like to be a dreamy girl
+for a while longer.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -656,8 +657,9 @@ Birthday" to me and that's
 all.</Dialog>
           <Dialog>That's all？ How about a
 celebration？</Dialog>
-          <Dialog>I used to do that... but not
-anymore.</Dialog>
+          <Dialog>Maybe when I was little...
+But isn't it like that for
+everyone？</Dialog>
           <Dialog>It's fine if your friends
 don't celebrate it, but I'm
 your girlfriend, so it's
@@ -888,9 +890,9 @@ all I need, ▲姉ヶ崎＊▲.</Dialog>
 present...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Oh, my birthday...</Dialog>
-          <Dialog>I'll celebrate your birthday
-with you, so you just come to
-see me on that day.</Dialog>
+          <Dialog>For starters, you'll have me.
+I'll come to see you, I
+promise.</Dialog>
           <Dialog>Okay, thanks.</Dialog>
           <Dialog>And then, about the present.
 What should I do？</Dialog>
@@ -1013,16 +1015,16 @@ have a big celebration.</Dialog>
           <Dialog>It's okay. I'm not... in the
 mood for a celebration.</Dialog>
           <Dialog>...Why？</Dialog>
-          <Dialog>Because I'm getting closer to
-be an old woman...</Dialog>
-          <Dialog>Ah, is that so？</Dialog>
-          <Dialog>"Is that so？"...</Dialog>
+          <Dialog>Because I'm one step closer to
+being an old lady...</Dialog>
+          <Dialog>Ah, is that all？</Dialog>
+          <Dialog>"Is that all？"...</Dialog>
           <Dialog>But when I'm 90 years old,
 you'll be a 91 year-old
 grandma. We won't be much
 different, right？</Dialog>
-          <Dialog>You didn't have to try to say
-anything about it...</Dialog>
+          <Dialog>That's not making me feel any
+better...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1229,19 +1231,15 @@ I love.</Dialog>
           <Dialog>Yeah, that's right.</Dialog>
           <Dialog>But I've never thought I'd be
 able to have that chance.</Dialog>
-          <Dialog>No way.
-▲姉ヶ崎＊▲.
-is pretty, so you must be
-popular among guys.</Dialog>
-          <Dialog>I'm not popular. I like to
-meddle with people's business
-and I think others think that
-I'm weird.</Dialog>
-          <Dialog>Really？ You like to take care
-of people and you're
-kind-hearted. Something like
-that makes people fall in love
-with you.</Dialog>
+          <Dialog>No way. You're so pretty, you
+must be popular with guys.</Dialog>
+          <Dialog>I'm not. I'm a busybody, so I
+just end up looking after
+people. That isn't love.</Dialog>
+          <Dialog>Really？ You call it looking
+after people, but I don't
+think you can care that much
+unless you like them.</Dialog>
           <Dialog>......</Dialog>
           <Dialog>Did I say something weird？</Dialog>
           <Dialog>...I see... So you'd say that
@@ -1325,9 +1323,9 @@ up.</Dialog>
           <Dialog>For me, if you just say "Happy
 Birthday" to me, that will be
 enough.</Dialog>
-          <Dialog>At that time, I want to show
-you what a nice boyfriend I
-am...</Dialog>
+          <Dialog>But I want to act like a real
+boyfriend at times like this,
+at least...</Dialog>
           <Dialog>What you did for me is more
 than enough. You've already
 made me happy.</Dialog>
@@ -1454,10 +1452,9 @@ since I started dating
 ▲姉ヶ崎＊▲,
 huh？</Dialog>
           <Dialog>Many things happened, right？</Dialog>
-          <Dialog>Do you feel like it's so
-amazing？ Actually, it's
-always been amazing that I can
-be with you...</Dialog>
+          <Dialog>But doesn't it feel a little
+strange？ Like we've been
+together even longer...</Dialog>
           <Dialog>...Yeah, I think so. Hehe.
 Yeah, you're right.</Dialog>
         </Dialogs>
@@ -1566,27 +1563,27 @@ Yeah, you're right.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, did you remember about
-last year？</Dialog>
+          <Dialog>Hey, do you remember what
+happened a year ago？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>...Yeah.</Dialog>
-          <Dialog>When I confessed to you, I was
-really nervous. I thought that
-you'd reject me because I was
-old than you.</Dialog>
+          <Dialog>When I confessed to you, my
+heart was pounding. I thought
+you'd turn me down because I'm
+older.</Dialog>
           <Dialog>Hey, age doesn't matter...</Dialog>
-          <Dialog>So we've started dating since
-then.</Dialog>
+          <Dialog>That's when things started for
+us, huh？</Dialog>
           <Dialog>Yes, that's right.</Dialog>
           <Dialog>I'm quite surprised that we're
 now getting this close...</Dialog>
           <Dialog>...We'll always be together
 like this from now on as well,
 right？</Dialog>
-          <Dialog>Yeah... But just aim for the
-next anniversary first. I'm
-getting older and older and
-you might start to dislike me.</Dialog>
+          <Dialog>Yeah... I hope we make it to
+two years. I keep getting
+older, so you might get tired
+of me.</Dialog>
           <Dialog>That won't happen！ Even if
 you become an auntie or a
 grandma, I'll still love you.</Dialog>
@@ -1709,10 +1706,10 @@ I've changed.</Dialog>
 changed somehow, but...</Dialog>
           <Dialog>Ah, so you can't tell. This is
 cruel.</Dialog>
-          <Dialog>How should I say it...？ It's
-not that you totally changed,
-but... Aaaah, sorry. I'm not
-good at explaining.</Dialog>
+          <Dialog>How should I put it...？ What
+matters isn't whether you've
+changed, it's... Aah, sorry. I
+can't explain it.</Dialog>
           <Dialog>...You've never changed, huh？</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>Yeah... You're the same as
@@ -1835,15 +1832,15 @@ You said that people change
 when they're in love. But then
 you told me I hadn't changed
 at all.</Dialog>
-          <Dialog>A year before, I have no place
-in your heart, right？ But
-now, it's different.</Dialog>
+          <Dialog>A year ago, I wasn't in your
+heart, right？ But now I think
+that's different.</Dialog>
           <Dialog>Yeah. Right, it's totally
 different. And right now,
 I'm...</Dialog>
-          <Dialog>Don't say anymore！ I don't
-want to be overjoyed by the
-words from your mouth...</Dialog>
+          <Dialog>Don't say it！ If you say that
+out loud, the happiness might
+get away...</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 you're so poetic...</Dialog>
           <Dialog>Geez...</Dialog>
@@ -1938,14 +1935,14 @@ you're so poetic...</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Can I ask you a question？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>What？ Why do you become so
-formal？</Dialog>
+          <Dialog>What is it？ You're being so
+formal.</Dialog>
           <Dialog>Well, answer me honestly.
 Don't lie, okay？</Dialog>
           <Dialog>Yeah... Okay.</Dialog>
-          <Dialog>Am I good for you？</Dialog>
-          <Dialog>Eh！？ There's nothing bad
-about you, okay？</Dialog>
+          <Dialog>Are you sure I'm the right
+one for you？</Dialog>
+          <Dialog>Eh！？ Of course you are！</Dialog>
           <Dialog>Actually, you prefer a cute
 underclassman, right？</Dialog>
           <Dialog>No way. I have only
@@ -2182,9 +2179,8 @@ me, okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, do you think you can tell
-when you start to love
-someone？</Dialog>
+          <Dialog>Hey, when do you think the
+feeling of love begins？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>This is difficult...
 How about you,
@@ -2310,20 +2306,19 @@ you back, you feel happy,
 right？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah, certainly.</Dialog>
-          <Dialog>But are you really satisfied
-with that？ Don't you want
-that person to love you more
-and more？</Dialog>
+          <Dialog>But is happy all you'd feel？
+Wouldn't you fall for them
+even more？</Dialog>
           <Dialog>That's probably true.</Dialog>
-          <Dialog>It's like you want that person
-to know your feelings and
-return the feelings to you...</Dialog>
+          <Dialog>That feeling reaches them, and
+then comes back to you...
+Something like that.</Dialog>
           <Dialog>I understand that.</Dialog>
           <Dialog>Hehe. I'm glad that I love
 you...</Dialog>
           <Dialog>...？</Dialog>
-          <Dialog>It makes me feel happy just
-because I love you.</Dialog>
+          <Dialog>Loving you just makes me
+happier and happier.</Dialog>
           <Dialog>If you feel the same way, I'd
 be even happier.</Dialog>
           <Dialog>I feel the same...</Dialog>
@@ -2400,9 +2395,9 @@ be even happier.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>(By the way, should I tell
-▲姉ヶ崎＊▲
-about my birthday？)</Dialog>
+          <Dialog>(Come to think of it, did I
+tell ▲姉ヶ崎＊▲
+my birthday's soon？)</Dialog>
           <Dialog>Well, actually, it's going to
 be my bir--</Dialog>
           <Dialog>Anegasaki</Dialog>
@@ -2518,9 +2513,9 @@ about my birthday.)</Dialog>
           <Dialog>Ah, right. What do you think
 about a birthday party？</Dialog>
           <Dialog>W-What do you mean？</Dialog>
-          <Dialog>It's understandable if you're
-in grade school... But my
-classmate actually held it.</Dialog>
+          <Dialog>It's fine in grade school, but
+someone in my class still has
+them.</Dialog>
           <Dialog>Eh？ ...Is that so？</Dialog>
           <Dialog>Don't you think it's
 embarrassing for a high school
@@ -2742,8 +2737,8 @@ important, so...</Dialog>
 you knew it all along？</Dialog>
           <Dialog>Hehe. Who do you think I am？
 I'm your girlfriend.</Dialog>
-          <Dialog>Have you already planned about
-my birthday...？</Dialog>
+          <Dialog>Does that mean... you're
+planning to celebrate it？</Dialog>
           <Dialog>Well, what do you think？
 ...Hehe.</Dialog>
           <Dialog>(She got me...)</Dialog>
@@ -2847,10 +2842,9 @@ classmates？</Dialog>
           <Dialog>Of course, I mean among the
 girls. I don't think there are
 any guys who fuss over soaps.</Dialog>
-          <Dialog>Hmm, I don't know about the
-girls. I haven't heard anyone
-mentioned about soaps,
-though...</Dialog>
+          <Dialog>Hmm, I don't know about girls,
+but I haven't heard anything
+like that...</Dialog>
           <Dialog>The soaps are very popular in
 my class. People say they make
 your skin soft and smooth.</Dialog>
@@ -3068,18 +3062,17 @@ you, okay？</Dialog>
 ▲姉ヶ崎＊▲'s
 birthday soon...)</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hmm？ What's the matter？ You
-seem to be nervous.</Dialog>
+          <Dialog>Hmm？ What's up？ You look all
+fired up.</Dialog>
           <Dialog>▲姉ヶ崎＊▲！
 Well...</Dialog>
           <Dialog>Ah... Don't tell me you don't
 love me anymore. Are you
 getting bored of me？</Dialog>
           <Dialog>N-No way！！</Dialog>
-          <Dialog>Then did you fall in love with
-someone else？ Who？ Your
-classmate or someone in lower
-grade？</Dialog>
+          <Dialog>Then, have you fallen for
+someone else？ A classmate？
+Or someone younger？</Dialog>
           <Dialog>No, that's not it...</Dialog>
           <Dialog>...If that happened, you must
 tell me, okay？ It's better
@@ -3191,12 +3184,10 @@ to me, right？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>I...</Dialog>
           <Dialog>About my birthday, right？</Dialog>
-          <Dialog>▲姉ヶ崎＊▲,
-but you don't like to talk
-about your birthday...</Dialog>
-          <Dialog>Hehe... I think that you won't
-like it if I become an old
-woman.</Dialog>
+          <Dialog>It's not that your birthday's
+on my mind or anything...</Dialog>
+          <Dialog>Hehe. You think I mind getting
+older again, don't you？</Dialog>
           <Dialog>......</Dialog>
           <Dialog>I see... So from your point of
 view, you really see me as an
@@ -3419,15 +3410,15 @@ already...)</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>A year has gone by... It's
-just a blink of an eye...</Dialog>
+          <Dialog>It's been a year already...
+That went by in a flash...</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Yeah. It's really fast... Soon
-it'll be 5 years... and then
-10 years...</Dialog>
-          <Dialog>How about after 50 years？
-Does it called "golden wedding
-anniversary"？</Dialog>
+          <Dialog>Yeah. It went faster than I
+expected... I want us to last
+for 5 years, even 10 years.</Dialog>
+          <Dialog>What's it called after 50
+years？ A golden wedding
+anniversary？</Dialog>
           <Dialog>That's for the case that we
 got married... If we stay
 together until then, I'll be
@@ -3436,13 +3427,12 @@ an old grandma.</Dialog>
           <Dialog>...Hehe. You'll surely be a
 cute grandpa. Don't worry.
 I'll take care of you.</Dialog>
-          <Dialog>Why？ It's more likely that
-I'll be taking care of you,
+          <Dialog>Why am I the one being cared
+for？ It could be the reverse,
 right？</Dialog>
-          <Dialog>I wonder. But it'd be hard for
-you. If you wouldn't take care
-of me properly, I'd surely get
-mad at you.</Dialog>
+          <Dialog>I wonder. But I might be
+strict. If you don't take care
+of me properly, I'll get mad.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3562,9 +3552,9 @@ that you wanted to date a
 younger girl？</Dialog>
           <Dialog>No way. You're number one
 for me, ▲姉ヶ崎＊▲.</Dialog>
-          <Dialog>Supposed that I changed my job
-back then, would I be able to
-meet someone older？</Dialog>
+          <Dialog>Just supposing, if I'd changed
+jobs, would I have met an
+older guy？</Dialog>
           <Dialog>Eh...？ Eh！？</Dialog>
           <Dialog>If that happened, the one
 walking with me now wouldn't
@@ -3675,8 +3665,8 @@ cute...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>It's been another year that
-we've been together.</Dialog>
+          <Dialog>It's been a year since then,
+and here I am with you.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah, that's right.</Dialog>
           <Dialog>Although sometimes, you like
@@ -3800,7 +3790,8 @@ have a question.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What？</Dialog>
           <Dialog>I've been thinking about this
-lately. ...Am I good for you？</Dialog>
+lately... Are you sure I'm the
+right one for you？</Dialog>
           <Dialog>...Why do you ask all of a
 sudden？</Dialog>
           <Dialog>Because... Wouldn't it be more
@@ -3820,9 +3811,8 @@ to you...</Dialog>
 matter. I love
 ▲姉ヶ崎＊▲,
 okay？</Dialog>
-          <Dialog>Ah, wait. How did you say that
-here！？ Geez, this is
-embarrassing...</Dialog>
+          <Dialog>Ah, wait, not here！ Geez,
+that's embarrassing...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3924,15 +3914,16 @@ was happy.</Dialog>
           <Dialog>Really？ But I was always like
 that, right... Like, acting
 like your older sister...</Dialog>
-          <Dialog>Did you think I was acting
-like your stalker...？ That'd
-be detestable, right？</Dialog>
+          <Dialog>Like a pushy wife who just
+moves in... Some people hate
+that, right？</Dialog>
           <Dialog>Who knows？ Still, ▲姉ヶ崎＊▲,
 I love you because you're
 ▲姉ヶ崎＊▲...</Dialog>
           <Dialog>...Did you intentionally say
 that to cheer me up？</Dialog>
-          <Dialog>No. It was my assurance.</Dialog>
+          <Dialog>No, that's not it. I
+guarantee it.</Dialog>
           <Dialog>...Then I can have confidence
 in myself, right？</Dialog>
           <Dialog>Of course, you can.</Dialog>
@@ -4021,9 +4012,8 @@ a little better.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>The feeling of being in love
-is difficult to understand,
-right...？</Dialog>
+          <Dialog>Falling in love isn't about
+logic, is it...？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What is this all about？</Dialog>
           <Dialog>Like... It feels like
@@ -4038,9 +4028,8 @@ beating so fast and you think
 you become weird.</Dialog>
           <Dialog>Sorry. I don't understand what
 you mean...</Dialog>
-          <Dialog>They are just for examples.
-But have you ever felt like
-that？</Dialog>
+          <Dialog>I'm just giving examples, but
+don't you ever feel that way？</Dialog>
           <Dialog>With something piercing,
 nervous feeling, and heart
 beating fast？ ...I feel like
@@ -4138,7 +4127,7 @@ dentist？</Dialog>
           <Dialog>Seems like you remembered. But
 what I was trying to say was
 not about that.</Dialog>
-          <Dialog>Then...</Dialog>
+          <Dialog>Was it...？</Dialog>
           <Dialog>Hey, can I ask you a
 question？ Do you love me？</Dialog>
           <Dialog>Yes, I love you.</Dialog>
@@ -4146,10 +4135,10 @@ question？ Do you love me？</Dialog>
 say that.</Dialog>
           <Dialog>It's obvious that I'd say
 that.</Dialog>
-          <Dialog>You just said that word
-naturally. Yeah, that's what
-you'd do when you love
-someone. Thank you...</Dialog>
+          <Dialog>You say those words as
+naturally as breathing. That's
+what it means to love someone.
+Thank you...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4241,12 +4230,11 @@ someone. Thank you...</Dialog>
           <Dialog>Right. It's almost your
 birthday.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>My birthday？ Yeah, it's
-pretty soon, right？</Dialog>
-          <Dialog>Geez... It's your own
-birthday. If you don't act
-more exciting about it, it'd
-be boring.</Dialog>
+          <Dialog>My birthday？ Yeah, but it's
+not that soon, is it？</Dialog>
+          <Dialog>Geez... It's your birthday. It
+won't be any fun if you don't
+get excited.</Dialog>
           <Dialog>Okay, thanks.</Dialog>
           <Dialog>Hehe. You don't have to feel
 embarrassed. I can take any
@@ -4261,8 +4249,8 @@ expensive.</Dialog>
           <Dialog>Hmm... Right. If it's
 something too expensive, you
 wouldn't feel good about it.</Dialog>
-          <Dialog>Yeah. Just your feeling is
-more than enough.</Dialog>
+          <Dialog>Yeah. I'm happy with the
+thought, though.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4439,8 +4427,8 @@ about what I want, but...</Dialog>
 room？</Dialog>
           <Dialog>Eh？</Dialog>
           <Dialog>Then I'll clean your room.</Dialog>
-          <Dialog>I can't tell whether you're
-joking or not...</Dialog>
+          <Dialog>I was only joking. Or, well,
+it was just a passing idea...</Dialog>
           <Dialog>To think about it, isn't it a
 girlfriend's privilege to
 clean her boyfriend's room？</Dialog>
@@ -4534,9 +4522,8 @@ much if I really go to clean
 your room, right...？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Is it about my birthday？</Dialog>
-          <Dialog>Yeah, I don't want to act like
-a stalker or something like
-that...</Dialog>
+          <Dialog>Yeah, I don't want to be like
+a wife who just barges in...</Dialog>
           <Dialog>I wouldn't think of you like
 that. I just feel
 embarrassed...</Dialog>
@@ -4738,8 +4725,9 @@ intention... but I'm really
 concerned. So, can I ask
 you...？</Dialog>
           <Dialog>No！</Dialog>
-          <Dialog>Umm... Why do you hate to talk
-about your birthday so much？</Dialog>
+          <Dialog>Umm... Do you really hate
+talking about your birthday
+that much？</Dialog>
           <Dialog>I hate it. I really hate it.</Dialog>
           <Dialog>Is it because... I'm younger
 than you？</Dialog>
@@ -5199,10 +5187,9 @@ love with you, confessed to
 you, and started dating you...</Dialog>
           <Dialog>Yeah. We were just strangers
 to begin with.</Dialog>
-          <Dialog>Once I met you, gradually you
-had become the person I
-couldn't live without... Was
-it the same to you？</Dialog>
+          <Dialog>The more we met, the more
+irreplaceable you became... I
+never knew this could happen.</Dialog>
           <Dialog>Yeah, it was the same to me.</Dialog>
           <Dialog>Really？ Aren't you getting
 bored of me？ I'm older than
@@ -5296,8 +5283,8 @@ person.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, can we not celebrate our
-anniversary？</Dialog>
+          <Dialog>Hey, shouldn't we celebrate
+our anniversary？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>We don't really have to
 celebrate it, right？</Dialog>
@@ -5310,11 +5297,10 @@ anniversary and so on.</Dialog>
 that. But if we think about
 the future, we should keep
 celebrating it from now on.</Dialog>
-          <Dialog>From now on？</Dialog>
-          <Dialog>Who knows when you might get
-in an accident, or being
-tempted by other girls？ I
-wish these would never happen.</Dialog>
+          <Dialog>The future？</Dialog>
+          <Dialog>You know, to pray that you
+don't get in an accident, or
+fall for a scam, and so on.</Dialog>
           <Dialog>Do I look like someone who'd
 easily get into accidents？</Dialog>
           <Dialog>I don't know... Eh？ Now that
@@ -5406,9 +5392,9 @@ the anniversary to this...？)</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I've been worried since then,
-but it seems like you didn't
-get in any accident, right？</Dialog>
+          <Dialog>I got worried the other day,
+but accidents don't happen
+that often, right？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah... But I still have to
 always be careful.</Dialog>
