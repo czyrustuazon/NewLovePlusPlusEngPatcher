@@ -47,6 +47,8 @@ Before hunting strings, re-extracting packages, or inventing a new “global tex
 - **BCLIM load path (vanilla `code.bin`):** `FUN_00542c30` accepts a texture only when the pointer is 128-byte aligned and the `CLIM` / `imag` headers match; `FUN_00542828` maps the format byte through the table at `0x006E9964` and uploads with target `0x0DE1`. English LayeredFS still needs this repo’s `code.bin` for the title-loop guard and the CESA logo size — **§5.4**.
 - **CIA patcher input:** decrypted dumps only — no `decrypt.exe` in tree (user decrypts first).
 - **Patcher build / ops reference** (what Drop CIA does, gold bake env vars, known SHA-1s, outputs, pipeline, layout, CLI) moved out of the root README: **§25**.
+- **3D models** are Konami `MDL`/`BONE`/`SMES`/`SMAT` packages, not CGFX. Heroine rig is 254 bones with a separate ID table. Findings: **`docs/models.md`**. Dump: `python tools/dump_nlpp_model.py bones m_face`. **§26**.
+- **BGM / sound** is NintendoWare CSAR + external `.bcstm` under `romfs/Plus/Sound/`, not Siren. Stream cues are `STRM_*`; most `BGM_*` names are sequences inside `LP2_CTR.bcsar`. **`docs/music.md`**, **§27**.
 
 ---
 
@@ -57,6 +59,7 @@ Before hunting strings, re-extracting packages, or inventing a new “global tex
 | Title ID | `00040000000F4E00` |
 | Main code | `extracted/exefs/code.bin` |
 | Image archive | `extracted/romfs/img.bin` (~712 MB) |
+| Sound / BGM | `romfs/Plus/Sound/` — `LP2_CTR.bcsar` + `stream/*.bcstm` (`docs/music.md`, §27). Siren TTS is the same folder, different files |
 | TextResource | `extracted/romfs/SystemData/TextResource/textresource_jpn.trb` (+ `textresource_config.trb`) |
 | Resident / TOP blob | **Runtime:** `img.bin` pkg **5508** (custom `TOP` chunks). RomFS `textresource_resident_jpn.trb` is the same format but **unused** — not referenced in `code.bin` (dev leftover). |
 | Ghidra image base | `0` |
@@ -3306,5 +3309,30 @@ python src/patcher.py build --clean
 
 ---
 
-*Last updated 2026-11-27 — patcher build / ops reference moved here from the root README (§25). 2026-11-06 — generated-choice needles `▲生成選択肢Ｎ▲` stay Japanese (§24.10). 2026-10-29 — dialogue fit, font glyphs, `●` and "you" Gemini passes, To-Do art/titles, credits, BONUS! digits, Dixie's (§24). 2026-10-23: Drop Gemini opt-in now covers Nene `a*`, Rinko `k*`, and SMS (§15.6, §19.1, §19.4). Contributor dialogue still wins and leaves `assets/gemini_heroines/` untouched. fmt 3 packs as LA8 (§5.1); English mini-game `.l2mgtex` screens (§12); My Camera Select tab and Restore Default with a Yes/No confirm; Communication Settings (StreetPass without the terms check, SpotPass row hidden); Called-name romaji lookup (§17.8); US date order and AM/PM on the home clock. Player marks `▲苗字▲` / `▲名前▲` still draw themselves (§23). Workbench ingest is still planned, not built (§20). Still `v1.0.0-rc5.6` / CIA title version 12. UI PNG masters **1765** mapped (**101 / 101** folders) / **564** chrome. Dialogue scripts **522 / 578 (90.3%)** with the Gemini machine pass; SMS machine pass **1822 / 1822**, off unless Drop opts in. The gold bake file stays Japanese.*
+## 26. 3D models and bones (2026-12-29)
+
+Findings and full layout: [`docs/models.md`](models.md). Parser: `src/nlpp_model.py`. Dump: `python tools/dump_nlpp_model.py inventory|dump|bones|mot|manm|fsp`.
+
+- Not CGFX/BCH. `img.bin` has **1458** `MDL ` packages. Heroines: Manaka **244+**, Nene **904+**, Rinko **1519+**.
+- `BONE`: count, `u32` ID table, `i32` parents, 36-byte bind records (T/R/S, rotation in radians). Heroine parts share a **254**-bone tree; MOT and hair YAML key off **bone ID**, not index.
+- `SMES`: 64-byte vertices (pos/n/tan/uv + 4 palette bytes + 4 weights). Each draw has its own `BONI` palette of **skeleton indices**. After the bound vec4 sits an 11-float frame (two unit axes + extents).
+- `MOT `: track count, bone-ID table, pool A (value+tangents) and pool B (constants). Record = keys + mask + refs. Translations absolute, rotations radians.
+- `MANM`: curve tracks (`m_head_01` id 49, 40-frame toggle). Pkg **87** `FSP ` fashion tables: cloth 18-byte rows, hair 5, leg 10, item 13.
+- `rebuild_smes()` roundtrips vanilla SMES. `pe unpack` misses compressed model SERI; `pe repack` cannot rebuild SMES.
+
+---
+
+## 27. Music and sound archives (2026-12-29)
+
+Full layout: [`docs/music.md`](music.md). Vanilla tree: `cache/vanilla_from_rom/romfs/Plus/Sound/`.
+
+- Not Siren. Main archive `LP2_CTR.bcsar` (`CSAR` v`0x02030100`) plus **492** external `.bcstm` streams. Mini-games and DLC SE have their own `.bcsar` files.
+- **1745** sounds: **490** streams (`0x2201` → `stream/<name>.bcstm`) and **1255** sequences (`0x2203` inside the BCSAR). Cue name is what the game starts (`STRM_BGM_NLPP_001` ≠ `BGM_NLPP_001`).
+- Streams are CSTM DSP-ADPCM v`0x02020000`. Replace by filename under `Plus/Sound/stream/`; size may change. CIA overlay is `apply_romfs_overlay`; Drop still has to actually ship that overlay. Sequenced `BGM_*` needs a BCSAR edit.
+- `code.bin` loads `rom:/Plus/Sound/LP2_CTR.bcsar` (strings `0x744D3B` / `0x744D4C`; archive table `0x7A82B8`; setup `0x5D6F04`). `nw::snd` `0x5591B4`–`0x55C810`.
+- Still open: which cue title / room / date starts, `sbin2` BGM opcodes, sequence→bank→wave map. Do not follow `docs/title-konami-bgm.md` until that cue is known.
+
+---
+
+*Last updated 2026-12-29 — MOT / MANM / FSP / SMES frame and writer layout in `docs/models.md` (§26). Music / CSAR / BCSTM layouts in `docs/music.md` (§27). 2026-11-27 — patcher build / ops reference moved here from the root README (§25). 2026-11-06 — generated-choice needles `▲生成選択肢Ｎ▲` stay Japanese (§24.10). 2026-10-29 — dialogue fit, font glyphs, `●` and "you" Gemini passes, To-Do art/titles, credits, BONUS! digits, Dixie's (§24). 2026-10-23: Drop Gemini opt-in now covers Nene `a*`, Rinko `k*`, and SMS (§15.6, §19.1, §19.4). Contributor dialogue still wins and leaves `assets/gemini_heroines/` untouched. fmt 3 packs as LA8 (§5.1); English mini-game `.l2mgtex` screens (§12); My Camera Select tab and Restore Default with a Yes/No confirm; Communication Settings (StreetPass without the terms check, SpotPass row hidden); Called-name romaji lookup (§17.8); US date order and AM/PM on the home clock. Player marks `▲苗字▲` / `▲名前▲` still draw themselves (§23). Workbench ingest is still planned, not built (§20). Still `v1.0.0-rc5.6` / CIA title version 12. UI PNG masters **1765** mapped (**101 / 101** folders) / **564** chrome. Dialogue scripts **522 / 578 (90.3%)** with the Gemini machine pass; SMS machine pass **1822 / 1822**, off unless Drop opts in. The gold bake file stays Japanese.*
 

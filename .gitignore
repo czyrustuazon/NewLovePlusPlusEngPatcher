@@ -76,6 +76,7 @@ tools/*
 !tools/fetch_nlppatch_release.py
 !tools/integrate_nlppatch_into_rebuild.py
 !tools/audit_manaka_vs_makein.py
+!tools/dump_nlpp_model.py
 !tools/nlpp-tools/
 !tools/nlpp-tools/**
 !tools/Trb2xlsx/
