@@ -88,9 +88,9 @@ interested in lately？</Dialog>
           <Dialog>Well, I'm quite into
 aromatherapy lately.</Dialog>
           <Dialog>Aroma？ Like fragrances？</Dialog>
-          <Dialog>Yeah. A grown woman like me is
-under a lot of stress, you
-know？</Dialog>
+          <Dialog>Yeah. Girls my age may not
+show it, but they're under a
+lot of stress, you know？</Dialog>
           <Dialog>Really？ That's why you use
 aromatherapy.</Dialog>
           <Dialog>Yeah. I can use it when I want
@@ -101,10 +101,10 @@ very cheap too.</Dialog>
 and candles. They are
 inexpensive so I can buy them
 without worrying.</Dialog>
-          <Dialog>Such an unexpected realistic
-reason...</Dialog>
-          <Dialog>Girls have to spend money on a
-lot of things, you know？</Dialog>
+          <Dialog>So there's a surprisingly
+practical reason too...</Dialog>
+          <Dialog>Girls spend a lot just to
+look decent, you know.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -191,18 +191,16 @@ lot of things, you know？</Dialog>
           <Dialog>Are you still into
 aromatherapy？</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Yeah, there are a lot of
-related stuff in my room now.</Dialog>
-          <Dialog>There are aroma pots,
-fragrances, perfumes... Ah, I
-just bought massage oils as
-well.</Dialog>
+          <Dialog>Yeah. My room's already full
+of aromatherapy stuff.</Dialog>
+          <Dialog>Aroma pots, incense, even
+perfume... Oh, and lately
+massage oil too.</Dialog>
           <Dialog>You're getting serious with
 it, huh？</Dialog>
-          <Dialog>No, not really. I can't
-possibly buy everything I want
-so I spend time studying about
-the products every day now.</Dialog>
+          <Dialog>Not at all. I can never have
+enough favorites, so I'm
+researching every day.</Dialog>
           <Dialog>If you're that serious about
 it, wouldn't it cause you more
 stress instead？</Dialog>
@@ -210,9 +208,9 @@ stress instead？</Dialog>
 it too.</Dialog>
           <Dialog>No... I think it will be
 stressful for me...</Dialog>
-          <Dialog>Well then, if I find some nice
-fragrance, I'll give it as a
-present for you.</Dialog>
+          <Dialog>Well then, if I find a nice
+fragrance, I'll give it to
+you as a present.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -313,9 +311,10 @@ products？</Dialog>
 were a lot of things at the
 store I went to.</Dialog>
           <Dialog>Ahaha. I see...</Dialog>
-          <Dialog>Hey, do you want to take over
-my aroma goods？</Dialog>
-          <Dialog>Well... If you want me to...</Dialog>
+          <Dialog>Say, would you take my aroma
+stuff off my hands？</Dialog>
+          <Dialog>Well... Maybe some other
+time...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -388,20 +387,19 @@ my aroma goods？</Dialog>
           <Dialog>What happened to your aroma
 goods？</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, sorry. Can you just forget
-about them？</Dialog>
+          <Dialog>Ah, sorry. Can we call off
+that promise？</Dialog>
           <Dialog>Are you getting back to
 aromatherapy again？</Dialog>
-          <Dialog>Yeah. I stop buying new
-fragrance now. That way, I can
-enjoy it longer.</Dialog>
+          <Dialog>Yeah. I realized if I stop
+buying new scents, I can
+enjoy it for a long time.</Dialog>
           <Dialog>Yeah, I think that's good.</Dialog>
-          <Dialog>Right. If you take things more
-than you can hold, you might
-lose them all.</Dialog>
-          <Dialog>Have only one so that you can
-treasure the one you have the
-most.</Dialog>
+          <Dialog>Right. Maybe it's a good
+example of how you fail if you
+try too many things at once.</Dialog>
+          <Dialog>You really should pick just
+one favorite and treasure it.</Dialog>
           <Dialog>(...Are we still talking about
 aromatherapy？)</Dialog>
         </Dialogs>
@@ -496,11 +494,12 @@ some latest ones？</Dialog>
 What types of horror movies do
 you like？</Dialog>
           <Dialog>What types？</Dialog>
-          <Dialog>For examples... The grotesque
-ones with lots of blood...</Dialog>
-          <Dialog>No, I don't think so.</Dialog>
-          <Dialog>Then how about something with
-Japanese ghosts？</Dialog>
+          <Dialog>Say... grotesque ones with
+lots of blood.</Dialog>
+          <Dialog>Hmm, not really my thing.</Dialog>
+          <Dialog>Then how about the Japanese
+ghost story type that creeps
+up on you？</Dialog>
           <Dialog>That's... Hmm, I wonder...</Dialog>
           <Dialog>Could it be that you don't
 know the differences among
@@ -617,17 +616,14 @@ that time.</Dialog>
           <Dialog>But normally, a movie would
 run around 90 to 120 minutes,
 right？</Dialog>
-          <Dialog>...You mean it's not good to
-watch a lot of them one by
-one？</Dialog>
-          <Dialog>If you keep watching them
-continuously, you'd get tired.
-That's why I'm trying to pick
-only a few movies for you.</Dialog>
-          <Dialog>But you have to spend time
-selecting them.</Dialog>
-          <Dialog>I could narrow down the gore
-films to 5 now...</Dialog>
+          <Dialog>...I guess watching dozens of
+them really is impossible.</Dialog>
+          <Dialog>That many in a row would wear
+you out, right？ So I'm trying
+to narrow it down to 2 or 3.</Dialog>
+          <Dialog>But you can't narrow it down.</Dialog>
+          <Dialog>There are 5 classics in
+splatter films alone...</Dialog>
           <Dialog>Sorry, can you give me some
 more time？</Dialog>
           <Dialog>Okay. But I don't care much
@@ -635,8 +631,8 @@ about the movies. I just want
 to watch what
 ▲姉ヶ崎＊▲
 recommends.</Dialog>
-          <Dialog>...Okay. I'll pick some nice
-ones for you. So please wait.</Dialog>
+          <Dialog>...Okay. I'll choose with
+care, so look forward to it.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -732,18 +728,18 @@ happened？</Dialog>
 a girl to like movies that are
 full of blood, right？</Dialog>
           <Dialog>Is that so？</Dialog>
-          <Dialog>I've been worried about it.
-There are non-horror movies
-that I like too, but...</Dialog>
-          <Dialog>In that case, I can watch them
-instead...</Dialog>
-          <Dialog>Yeah... But I don't want to
-show you my weird side...</Dialog>
+          <Dialog>While I was worrying over it,
+I remembered I like movies
+other than horror, too...</Dialog>
+          <Dialog>Then something other than
+horror is fine too, but...？</Dialog>
+          <Dialog>Yeah... But I think that's
+just me not wanting to show
+you my weird side...</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>That's why I'm sorry. Let's
-discuss about this later,
-okay？</Dialog>
-          <Dialog>That's okay for me...</Dialog>
+          <Dialog>So, I'm sorry. Can I lend you
+a movie some other time？</Dialog>
+          <Dialog>I don't mind, but...？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -842,25 +838,24 @@ asked for your recommendation,
 why did you want me to forget
 about them？</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Do you think I'm overdoing it
-when I'm with you？</Dialog>
-          <Dialog>Why？</Dialog>
-          <Dialog>You must think that I'm trying
-to act like an innocent girl
-in front of you, right？</Dialog>
+          <Dialog>Do I look like I'm forcing
+myself in front of you？</Dialog>
+          <Dialog>What do you mean？</Dialog>
+          <Dialog>Maybe I'm putting on a bit of
+a good-girl act... Don't you
+think so？</Dialog>
           <Dialog>Hmm...？ You're just thinking
 too much.</Dialog>
           <Dialog>...You think so？</Dialog>
-          <Dialog>Yeah, and... An innocent
-girl？</Dialog>
+          <Dialog>Yeah. I mean... are you even
+putting on an act？</Dialog>
           <Dialog>Ah... Hey, if you say it like
 that, you really hurt my
 feelings.</Dialog>
           <Dialog>Well...</Dialog>
-          <Dialog>Hehe. I'm probably just
-thinking too much. Thanks. Now
-I feel a little relieved...
-Maybe.</Dialog>
+          <Dialog>Hehe. It does look like I was
+overthinking it. Thanks. I
+feel a little better... maybe.</Dialog>
           <Dialog>Really？ That's good then...</Dialog>
         </Dialogs>
       </SDL2>
@@ -974,9 +969,9 @@ go？</Dialog>
 that？</Dialog>
           <Dialog>A hot spring...？ Are there
 any hot springs around here？</Dialog>
-          <Dialog>I'm not sure. But, if we can
-take a long vacation, I know a
-famous hot spring...</Dialog>
+          <Dialog>I'm not sure. There are famous
+ones if we travel a little
+far, though...</Dialog>
           <Dialog>In that case, we'll have to
 spend a night, right？</Dialog>
           <Dialog>If we really go there, that's
@@ -984,9 +979,9 @@ unavoidable.</Dialog>
           <Dialog>I see. Then it's impossible
 for us to go there now.</Dialog>
           <Dialog>Hehe. Are you disappointed？</Dialog>
-          <Dialog>Well yeah, a little bit. For
-now, we'll have to bear with a
-short trip nearby.</Dialog>
+          <Dialog>Yeah, a little. So for now,
+I'll make do with somewhere
+nearby.</Dialog>
           <Dialog>......</Dialog>
           <Dialog>What's wrong？</Dialog>
           <Dialog>Hehe. You're so cute▼</Dialog>
@@ -1089,23 +1084,23 @@ short trip nearby.</Dialog>
 mixed bath hot spring？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>W-What...？</Dialog>
-          <Dialog>I like to take a long bath, so
-I think I'd prefer separate
-bath rather than the mixed
-bath.</Dialog>
-          <Dialog>O-Okay. I think it's the same
-to me. Yeah, exactly the same.</Dialog>
-          <Dialog>...Hehe. Are you imagining
-something？</Dialog>
-          <Dialog>N-No. I didn't imagine
-anything...</Dialog>
+          <Dialog>I like to relax in the bath,
+so I think separate baths
+would be better than mixed.</Dialog>
+          <Dialog>Y-Yeah. Me too. Yeah, that's
+definitely how I feel.</Dialog>
+          <Dialog>...Hehe. What were you
+imagining, hmm？</Dialog>
+          <Dialog>N-No. Nothing to feel guilty
+about...</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>Really！</Dialog>
+          <Dialog>It's true！</Dialog>
           <Dialog>Really, really？</Dialog>
           <Dialog>...Sorry. Actually, just a
 little bit.</Dialog>
-          <Dialog>Hehe. Since you obediently
-apologized, I'll forgive you.</Dialog>
+          <Dialog>Hehe. You were honest and
+apologized, so I'll forgive
+you.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1207,19 +1202,18 @@ like this, my skin is very
 dry. It becomes flaky in
 winter.</Dialog>
           <Dialog>Eh？ Really...？</Dialog>
-          <Dialog>Ages really matter, huh...？</Dialog>
+          <Dialog>Maybe it's our age gap...？</Dialog>
           <Dialog>That's...</Dialog>
-          <Dialog>Aaah, I'm no match to the
-young ones... This big sister
-is shocked.</Dialog>
+          <Dialog>Aaah, I guess I'm no match
+for the young ones... Your big
+sister is a bit shocked.</Dialog>
           <Dialog>You worry too much,
 ▲姉ヶ崎＊▲.
 Your skin is much more
 beautiful than any of my
 female classmates'.</Dialog>
-          <Dialog>...Is that so？ Yeah. If you
-say that, I think I'm okay...
-Yeah.</Dialog>
+          <Dialog>...Really？ Yeah. If you say
+so, it must be true... Yeah.</Dialog>
           <Dialog>(Phew... At least I didn't
 upset her.)</Dialog>
         </Dialogs>
@@ -1314,24 +1308,21 @@ them that way...</Dialog>
           <Dialog>Then how do you usually look
 at them？</Dialog>
           <Dialog>How...？ Classmates are just
-classmates, right？
-▲姉ヶ崎＊▲
-is totally different.</Dialog>
+classmates, right？ Isn't it
+the same for you, ▲姉ヶ崎＊▲？</Dialog>
           <Dialog>Eh！？ M-Me？ Urgh. This is
 such an unpredicted
 counterattack...</Dialog>
-          <Dialog>But I'm a little bit concerned
-about this, too...</Dialog>
-          <Dialog>...Well, it's the same for me.
-Classmates are just
-classmates. When I asked you,
-I also realized it.</Dialog>
+          <Dialog>I'm honestly a little curious
+about that...</Dialog>
+          <Dialog>...Yeah, classmates are just
+classmates to me too. I only
+realized it when you asked.</Dialog>
           <Dialog>I see... Now I think I'm a bit
 relieved.</Dialog>
-          <Dialog>ZHehe. At least you're the
-only boy I've ever thought
-about going together to a hot
-spring.</Dialog>
+          <Dialog>Hehe. At least, you're the
+only boy I'd want to go to a
+hot spring with.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1421,9 +1412,9 @@ spring.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>There are noodle shops that
-got featured in magazines. Are
-you interested in them？</Dialog>
+          <Dialog>You know how magazines run
+features on good ramen shops？
+Are you interested in those？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Hmm... Well, I'm not really
 interested.</Dialog>
@@ -1533,8 +1524,8 @@ thinking that you might know.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>How was the friend who you
-were trying to cheer up？</Dialog>
+          <Dialog>How did it go with cheering
+up that friend you mentioned？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Ah, right. My friends and I
 took her to eat some cakes and
@@ -1550,8 +1541,8 @@ something to you,
           <Dialog>...I'm dating you, right？ So
 everyone was asking me about
 that.</Dialog>
-          <Dialog>O-Okay. I guess your friends
-are the same as mine.</Dialog>
+          <Dialog>Y-Yeah. Same thing happens
+to me, I guess.</Dialog>
           <Dialog>Hehe. Really？ It's quite
 embarrassing, right？</Dialog>
           <Dialog>Rather than embarrassing, it's
@@ -1648,22 +1639,20 @@ make me feel awkward too...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>How many friends of yours that
-still don't have girlfriends？</Dialog>
+          <Dialog>How many of your guy friends
+don't have girlfriends？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>？ Well... There are some, I
 think.</Dialog>
-          <Dialog>Actually... My friends were
-asking me if you could
-introduce them to your
-friends...</Dialog>
+          <Dialog>Actually... A few of my
+friends keep bugging me to
+introduce someone to them.</Dialog>
           <Dialog>I see. If they're your
 friends, ▲姉ヶ崎＊▲...
 they're a year older, right？</Dialog>
           <Dialog>Yeah. Do you have any friends
 who like older women？</Dialog>
-          <Dialog>I don't think it has anything
-to do with ages.</Dialog>
+          <Dialog>I don't think age matters.</Dialog>
           <Dialog>Then I'll take everyone to
 your class next time. Is that
 okay？</Dialog>
@@ -1780,16 +1769,15 @@ introduce to my friends...？</Dialog>
           <Dialog>Yeah, somehow all of them got
 boyfriends already.</Dialog>
           <Dialog>...Eh？</Dialog>
-          <Dialog>Like a guy in the club or at a
-prep school. My friends took
-the risk and confessed to
-them, and the guys just said
-okay.</Dialog>
+          <Dialog>A junior from their club, a
+guy from prep school... They
+all confessed expecting a no,
+and got a yes.</Dialog>
           <Dialog>Eh？ Did your friends have a
 crush on those guys to begin
 with？</Dialog>
-          <Dialog>It seemed so. How could it
-turn out like this？ Hehe.</Dialog>
+          <Dialog>It seems so. What was all that
+about, then？ Hehe.</Dialog>
           <Dialog>Haha... Well, I'd expect no
 less from your friends,
 ▲姉ヶ崎＊▲.</Dialog>
@@ -2106,11 +2094,11 @@ happy.</Dialog>
           <Dialog>I heard that most guys prefer
 chubby girls. Is it true？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Hmm... Let me think. I think
-girls that are too skinny are
-pitiful...</Dialog>
-          <Dialog>I see... Hmm. Then I'll stop
-being on a diet from today.</Dialog>
+          <Dialog>Hmm... I'm not sure. Girls who
+are too thin can look kind of
+painful to see...</Dialog>
+          <Dialog>I see... Hmm. Then my diet
+ends today.</Dialog>
           <Dialog>So you've been on a diet all
 along...</Dialog>
           <Dialog>Yeah. I didn't want to worry
@@ -2119,9 +2107,9 @@ on a diet in front of you...</Dialog>
           <Dialog>Sorry that I caused you
 trouble about something like
 this.</Dialog>
-          <Dialog>Hehe. It's something I choose
-to do, okay？ And I've decided
-to stop it today.</Dialog>
+          <Dialog>Hehe. I did it by my own
+choice, okay？ And it's over
+as of today, anyway.</Dialog>
           <Dialog>I see... But, why did you
 decide to stop it all of a
 sudden？</Dialog>
@@ -2217,12 +2205,11 @@ right？</Dialog>
 lately.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Eh！？ R-Really？</Dialog>
-          <Dialog>(Eh？ Why is
-▲姉ヶ崎＊▲
-getting fluster like that？)</Dialog>
-          <Dialog>No, did he notice it？ Because
-I was on a diet last time, my
-chest is getting smaller...</Dialog>
+          <Dialog>(Huh？ Is ▲姉ヶ崎＊▲
+flustered？)</Dialog>
+          <Dialog>No, did he notice？ Because of
+the diet, my chest got a
+little...</Dialog>
           <Dialog>...▲姉ヶ崎＊▲？</Dialog>
           <Dialog>N-No, it's nothing. Ah, I'm
 just very hungry. ...Yeah,
@@ -2318,13 +2305,13 @@ true charm of being in love.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, for the girl who was here
-just now, what do you think
-about her outfit？</Dialog>
+          <Dialog>Hey, what did you think of the
+outfit on the woman who was
+just here？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Which girl？</Dialog>
-          <Dialog>Didn't you notice her？ She
-wore red from head to toe.</Dialog>
+          <Dialog>Didn't you see？ She was in
+dull reds from head to toe.</Dialog>
           <Dialog>Hmm... Sorry, I don't
 remember...</Dialog>
           <Dialog>Hmm？ She was conspicuous, you
@@ -2427,9 +2414,9 @@ know？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, when we arrived here,
-there was a woman wearing a
-hat walking past us, right？</Dialog>
+          <Dialog>Hey, quiz time. That woman we
+passed on the way here, was
+she wearing a hat？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Huh？ Was she wearing a
 hat...？</Dialog>
@@ -2441,13 +2428,13 @@ beautiful.</Dialog>
 wanted to know if she left any
 impression on you.</Dialog>
           <Dialog>I see.</Dialog>
-          <Dialog>Hehe. I really like this part
-of yours.</Dialog>
+          <Dialog>Hehe. I really love that side
+of you.</Dialog>
           <Dialog>(Eh？ Why does she look happy
 like that...？)</Dialog>
-          <Dialog>I see... Even for someone that
-beautiful, he still didn't
-care about her. Hehe.</Dialog>
+          <Dialog>I see... She was that pretty,
+and you didn't even notice.
+Hehe...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2540,22 +2527,20 @@ accessories？</Dialog>
           <Dialog>For example... Right, how
 about girls who wear a lot of
 rings？</Dialog>
-          <Dialog>Well... I think rings aren't
-good.</Dialog>
+          <Dialog>Hmm... I'm not so sure about
+rings.</Dialog>
           <Dialog>Why？</Dialog>
           <Dialog>Come on. Those rings will get
 in the way when you hold
 hands, right？</Dialog>
-          <Dialog>Ah... Hehe. Instead of
-appearance, that's what comes
-to your mind first. You're at
-such age to concern about
-that, huh？</Dialog>
+          <Dialog>Ah... Hehe. So you're at the
+age where holding hands
+matters more than fashion？</Dialog>
           <Dialog>No, I just...</Dialog>
           <Dialog>Eh？ Why are you getting
 embarrassed？</Dialog>
-          <Dialog>(She's in the bullying mode
-again...)</Dialog>
+          <Dialog>(Did I just switch on her
+teasing big sister mode...？)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2651,13 +2636,12 @@ accessories.</Dialog>
 when you hug me. That will
 ruin the mood, right？</Dialog>
           <Dialog>Yeah... Sort of...</Dialog>
-          <Dialog>And it won't be good if I wear
-a lot of them, right？ There
-will be clanking noises while
-I'm walking.</Dialog>
-          <Dialog>That would be bad...</Dialog>
-          <Dialog>So... you should keep that in
-mind too, okay？</Dialog>
+          <Dialog>Or would you rather I wore
+lots？ So many that I jingle
+just by walking？</Dialog>
+          <Dialog>That'd be a bit much...</Dialog>
+          <Dialog>So... same goes for you,
+okay？</Dialog>
           <Dialog>O-Okay... I won't wear that
 many accessories.</Dialog>
           <Dialog>But if it's the special kind
@@ -2758,23 +2742,19 @@ story. Hehe.</Dialog>
           <Dialog>Are you wearing perfume
 today？</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>You finally realized it. Hehe.
-I was thinking what I should
-do if you still don't notice
-it in the end.</Dialog>
-          <Dialog>Sorry. I noticed the smell a
-while earlier, but I just
-didn't know...</Dialog>
-          <Dialog>Well, if the smell is too
-strong, it'll feel like cheap
-perfume, right？ I only
-applied a little of it.</Dialog>
+          <Dialog>You finally noticed？ Hehe. I
+was wondering what I'd do if
+you never did.</Dialog>
+          <Dialog>Sorry. I noticed the scent a
+while ago, but...</Dialog>
+          <Dialog>Well, too strong is tacky, so
+I put on just a tiny bit. What
+do you think？</Dialog>
           <Dialog>Hmm, I think this amount is
 about right.</Dialog>
-          <Dialog>That's good. This perfume is
-very expensive. I don't know
-what I'd do if you don't like
-it.</Dialog>
+          <Dialog>That's good. This perfume was
+pretty expensive, so I was
+worried you'd hate the smell.</Dialog>
           <Dialog>Could it be that... you bought
 it because of me？</Dialog>
           <Dialog>Hehe. I wonder what my
@@ -2887,9 +2867,9 @@ you notice that？</Dialog>
           <Dialog>Geez... Come on. It's not
 something visible.</Dialog>
           <Dialog>Ah... The smell？</Dialog>
-          <Dialog>Correct. But I had to tell you
-before you could notice it.
-This is not worth it, huh？</Dialog>
+          <Dialog>Correct. But it's no fun if
+you don't notice until I tell
+you.</Dialog>
           <Dialog>Sorry. But I really love how
 ▲姉ヶ崎＊▲
 smells.</Dialog>
@@ -2898,11 +2878,11 @@ so embarrassing all of a
 sudden？</Dialog>
           <Dialog>Did I say something
 embarrassing？</Dialog>
-          <Dialog>...What did you intend to do
-when you praise your
-girlfriend like that？</Dialog>
-          <Dialog>Well... I just wanted to get
-closer to her, I think.</Dialog>
+          <Dialog>...What are you hoping for,
+sweet-talking your own
+girlfriend？</Dialog>
+          <Dialog>Well... I want us to get
+closer, I guess.</Dialog>
           <Dialog>...Geez.</Dialog>
         </Dialogs>
       </SDL2>
@@ -2999,26 +2979,27 @@ closer to her, I think.</Dialog>
           <Dialog>You aren't wearing perfume
 today.</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>...Only old ladies use
-perfumes, right？</Dialog>
+          <Dialog>...Isn't perfume something
+old ladies use？</Dialog>
           <Dialog>Old ladies？ I don't think
 so...</Dialog>
-          <Dialog>But my mom said that.</Dialog>
+          <Dialog>That's what I was told. By my
+mom.</Dialog>
           <Dialog>I see... So
 ▲姉ヶ崎＊▲,
 your mother doesn't want you
 to use perfume？</Dialog>
-          <Dialog>She said that I'm still young,
-so it's better to be more
-natural... But, as you said,
-she might be against it.</Dialog>
-          <Dialog>Young, huh...？ But you're
-already in high school.</Dialog>
+          <Dialog>She said I'm young, so I
+should win people over just as
+I am... And she has a point.</Dialog>
+          <Dialog>Young...？ That's not what a
+high schooler worries about.</Dialog>
           <Dialog>...From your point of view, an
 older woman like me is an
 auntie already, right？</Dialog>
-          <Dialog>No, that's not it. You're like
-a big sister to me...</Dialog>
+          <Dialog>That's not true. If anything,
+you're more like... well, a
+big sister...</Dialog>
           <Dialog>...Hehe. Sorry to make you
 feel troubled. This big sister
 sometimes gets worried about
@@ -3120,19 +3101,20 @@ something like this.</Dialog>
           <Dialog>I'm wearing perfume today...
 What do you think？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Yeah, I noticed it. I like it.
-I like this smell.</Dialog>
+          <Dialog>Yeah, I noticed. I like it.
+About this much is just right.</Dialog>
           <Dialog>Hehe. You also said you liked
 it when I used it for the
 first time.</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 did your mother allow you to
 use it？</Dialog>
-          <Dialog>Yeah. Come on. I bought it
-with the money I earned from
-my job, right？</Dialog>
-          <Dialog>Ah... Could it be that you
-splurged because of me...？</Dialog>
+          <Dialog>Yeah. You see, I bought it
+with money I earned myself,
+right？</Dialog>
+          <Dialog>Ah... If it's for my sake,
+you don't have to push
+yourself...</Dialog>
           <Dialog>Hehe.</Dialog>
           <Dialog>What？</Dialog>
           <Dialog>You know something？ When
@@ -3227,15 +3209,14 @@ smell, you know？</Dialog>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
-are you interested in brand
-name merchandises？</Dialog>
+are you into brand-name
+goods？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Ah, are you going to buy a
 present for me？</Dialog>
           <Dialog>...Not really. I'm just
 curious.</Dialog>
-          <Dialog>I'm quite interested in them,
-I think.</Dialog>
+          <Dialog>I guess I am... in a way.</Dialog>
           <Dialog>As I thought. Girls are like
 that.</Dialog>
           <Dialog>No, it's not because I want
@@ -3245,7 +3226,7 @@ tell the good ones apart.</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>Hehe. Were you thinking that I
 just like expensive stuff？</Dialog>
-          <Dialog>Yeah.</Dialog>
+          <Dialog>Honestly, yeah.</Dialog>
           <Dialog>Don't worry. If I want
 something, I'll work and buy
 it with my own money.</Dialog>
@@ -3353,7 +3334,7 @@ it with my own money.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Did you notice something？</Dialog>
+          <Dialog>Do you notice anything？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Well...</Dialog>
           <Dialog>Too bad. Time's up. This is a
@@ -3367,18 +3348,16 @@ wanted to polish myself,
 right？</Dialog>
           <Dialog>So you really went there to
 polish yourself...</Dialog>
-          <Dialog>But doesn't it cost a lot to
-go to a beauty salon？ Even if
-you use your money from
-part-time job...</Dialog>
+          <Dialog>But doesn't that cost a lot？
+Even with your part-time
+job...</Dialog>
           <Dialog>It's okay. I went there for a
 free trial, so it didn't cost
 any money.</Dialog>
           <Dialog>Is that so...？ That's a
 relief.</Dialog>
-          <Dialog>But they're trying to sell me
-membership... What should I
-do？</Dialog>
+          <Dialog>But they're pushing me to
+join... What should I do？</Dialog>
           <Dialog>(I have a bad feeling about
 this, but if it's
 ▲姉ヶ崎＊▲,
@@ -3473,16 +3452,17 @@ it... right？)</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>By the way, how about the
-beauty salon membership？</Dialog>
+          <Dialog>By the way, what happened with
+joining that beauty salon？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>About that, I declined it.
 When I checked the details, it
 turned out to be very
 expensive.</Dialog>
-          <Dialog>Is that so？ That's good then.</Dialog>
-          <Dialog>Eh？ Could it be that you're
-against it？</Dialog>
+          <Dialog>Right. I think that's for the
+best.</Dialog>
+          <Dialog>Huh？ Were you against it all
+along？</Dialog>
           <Dialog>I'm happy that you tried to be
 pretty for me, but,
 ▲姉ヶ崎＊▲,
@@ -3495,8 +3475,7 @@ just the way you are,
 that makes me happy. Okay,
 it's this big sister's treat
 today.</Dialog>
-          <Dialog>No, you don't have to treat
-me.</Dialog>
+          <Dialog>I couldn't let you do that.</Dialog>
           <Dialog>It's much cheaper than beauty
 salon's membership fee, all
 right？</Dialog>
@@ -3614,14 +3593,14 @@ mean that I should stop
 polishing myself. Now I'm
 trying to learn about high
 quality items.</Dialog>
-          <Dialog>That's probably too much.
-You'd better stop it.</Dialog>
+          <Dialog>Still, you'd better not
+overdo it.</Dialog>
           <Dialog>I know when I should stop.
 Plus...</Dialog>
-          <Dialog>When a girlfriend is trying to
-look better, it's all for her
-boyfriend's sake. So you
-should let me do this.</Dialog>
+          <Dialog>Enjoying becoming prettier for
+your boyfriend is a girl's
+privilege, so let me have this
+one.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3706,10 +3685,10 @@ should let me do this.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>My friend came to consult with
-me. What do you think if a guy
-hangs out with another girl
-who isn't his girlfriend？</Dialog>
+          <Dialog>My friend asked me for advice.
+What do you think of a guy who
+goes out with girls other than
+his girlfriend？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Are we talking about your
 friend's boyfriend？ Is he
@@ -3717,8 +3696,8 @@ hanging out with another
 girl？</Dialog>
           <Dialog>Yeah. He said that girl was
 only his classmate though...</Dialog>
-          <Dialog>But your friend doubted he
-might be cheating on her？</Dialog>
+          <Dialog>So you mean he might be
+cheating？</Dialog>
           <Dialog>Do you think so, too？</Dialog>
           <Dialog>She might be thinking too
 much. Come on. It's common to
@@ -3949,30 +3928,27 @@ now.)</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>How is it going with the
-friend who usually comes to
-consult with you？</Dialog>
+          <Dialog>How's it going with the
+friend who came to you for
+love advice？</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Everything goes well for her,
-but...</Dialog>
+          <Dialog>Everything seems to be going
+fine, but...</Dialog>
           <Dialog>Did something happen again？</Dialog>
-          <Dialog>She said that her boyfriend
-now kept taking her to either
-the arcade or the karaoke box.</Dialog>
+          <Dialog>She says he only ever takes
+her to arcades or karaoke, so
+it's not exciting enough.</Dialog>
           <Dialog>...Maybe she just wanted to
 brag about it, right？</Dialog>
-          <Dialog>That's what I thought. She
-didn't ask me anything.
-Otherwise, I'd suggest that
-she should choose the
-locations herself.</Dialog>
-          <Dialog>It wouldn't be good for her to
-rely on you for everything...</Dialog>
+          <Dialog>I think so too, but when she
+asks if she should ask him out
+herself, I have to answer.</Dialog>
+          <Dialog>I think your good nature is
+backfiring on you...</Dialog>
           <Dialog>Yeah, you're right. I must
 tell her to think for herself.</Dialog>
-          <Dialog>Even for me, I still don't
-quite understand a guy who's
-younger than me...</Dialog>
+          <Dialog>I mean, even I don't get how
+a younger guy feels...</Dialog>
           <Dialog>What did you just say？</Dialog>
           <Dialog>No, I didn't say anything.</Dialog>
         </Dialogs>
@@ -4069,18 +4045,17 @@ younger than me...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Did you give your friend any
-more advices about love？</Dialog>
+          <Dialog>Have you been getting asked
+for love advice lately？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>No. Lately, she just told me
 how they were doing in
 general.</Dialog>
-          <Dialog>So, she doesn't consult with
-you anymore.</Dialog>
-          <Dialog>But I still have to listen to
-her when she brags about her
-boyfriend.</Dialog>
-          <Dialog>...You've done a good job.</Dialog>
+          <Dialog>So you're finally free.</Dialog>
+          <Dialog>But now I have to listen to
+her gush about him for hours
+on end.</Dialog>
+          <Dialog>...Sounds exhausting.</Dialog>
           <Dialog>Hehe. That's why I also brag
 about my boyfriend when I talk
 with her.</Dialog>
@@ -4089,10 +4064,9 @@ with her.</Dialog>
 boyfriend who really
 understands me well. Hehehe.</Dialog>
           <Dialog>You put me under pressure...</Dialog>
-          <Dialog>I know you'll keep trying
-harder after you hear me say
-that. That's another good
-point of yours.</Dialog>
+          <Dialog>Feeling that pressure and
+trying harder for it is what's
+good about you.</Dialog>
           <Dialog>Hehe. Now, I have one more
 thing to brag about you▼</Dialog>
         </Dialogs>
@@ -4214,16 +4188,16 @@ thing to brag about you▼</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, have you ever watched
-"Loveless Rule" series？</Dialog>
+          <Dialog>Hey, do you know the drama
+"Loveless Rule"？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>I've only heard about it. It's
 the daytime drama, right？</Dialog>
           <Dialog>Yeah, that one. And it's very
 interesting.</Dialog>
-          <Dialog>How could you watch it？</Dialog>
-          <Dialog>I recorded it everyday and
-watched it when I got home.</Dialog>
+          <Dialog>How do you watch it？</Dialog>
+          <Dialog>I record it every day and
+watch it when I get home.</Dialog>
           <Dialog>It's really worth it.</Dialog>
           <Dialog>Huh？ Should I watch it, too？
 Is it okay if I don't watch
@@ -4324,8 +4298,7 @@ topic...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Eh？ Somehow you don't look
-well.</Dialog>
+          <Dialog>Huh？ You seem kind of down.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Um, I just recalled
 something... Women can never
@@ -4335,15 +4308,14 @@ escape their past, right...？</Dialog>
 daytime drama...</Dialog>
           <Dialog>Ah. It's called "Loveless
 Rule," right？</Dialog>
-          <Dialog>Yeah, I knew it'd be sad, but
-I didn't understand why she
-let go of her happiness to
-cling onto her past...</Dialog>
-          <Dialog>It seems like a serious issue,
-huh？</Dialog>
-          <Dialog>Yeah, serious and painful.
-Women are born to love and to
-be loved...</Dialog>
+          <Dialog>Right. She knows it'll make
+her miserable. So why throw
+away her happiness now to
+cling to the past...？</Dialog>
+          <Dialog>Sounds like a heavy story.</Dialog>
+          <Dialog>Yeah, heavy and painful. Women
+live for love, and drown in
+love...</Dialog>
           <Dialog>(I think I'd better not watch
 it...)</Dialog>
         </Dialogs>
@@ -4453,24 +4425,22 @@ Dixie's also talked about
 "Loveless Rule."</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Eh？</Dialog>
-          <Dialog>The previous episode was
-really...</Dialog>
+          <Dialog>Apparently, last time...</Dialog>
           <Dialog>Wait！</Dialog>
           <Dialog>What's wrong？</Dialog>
-          <Dialog>I haven't watched it yet.</Dialog>
+          <Dialog>I haven't watched it lately.</Dialog>
           <Dialog>I see. So I shouldn't spoil
 the plot. But, why？ You were
 really into it earlier.</Dialog>
           <Dialog>I'm still recording it, but...</Dialog>
-          <Dialog>The story became more painful,
-so I didn't want to watch it.
-I wanted to know how the story
-went, but I couldn't watch it.</Dialog>
+          <Dialog>It's so painful, I can't bear
+to watch. I want to know what
+happens, but I can't bring
+myself to press play.</Dialog>
           <Dialog>That's...</Dialog>
-          <Dialog>If it's like this, I won't be
-able to catch up when the last
-episode airs. Ah, what should
-I do？</Dialog>
+          <Dialog>But I have to catch up before
+the last episode. Ahh, what's
+going to happen？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4578,18 +4548,16 @@ watched the final episode.</Dialog>
 How did it end？</Dialog>
           <Dialog>Hehe. It was good. In the end,
 it was a happy ending.</Dialog>
-          <Dialog>Eh？ But it was all painful
-and stuff...</Dialog>
-          <Dialog>Yeah, I thought it'd turn out
-bad, but in the end, everyone
-was happy that I even thought
-it was too forced.</Dialog>
+          <Dialog>Wow, after all that...</Dialog>
+          <Dialog>Yeah, I wondered how it'd turn
+out, but everyone's happy in
+the end. It's a bit too neat,
+though.</Dialog>
           <Dialog>If everyone's happy in the
 end, it's good, isn't it？</Dialog>
-          <Dialog>But love should be harsh and
-painful. It's something that
-makes you cry occasionally,
-right？</Dialog>
+          <Dialog>But love is supposed to be
+hard and painful sometimes,
+and make you cry, right？</Dialog>
           <Dialog>Well...</Dialog>
           <Dialog>Hehe. I was just talking about
 that drama. For us, we'll
@@ -4803,21 +4771,19 @@ abroad.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I brought a brochure about
-traveling abroad. You want to
-look？</Dialog>
+          <Dialog>I got some brochures for
+trips abroad. Want to see？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Is this about what we were
-talking the other day？</Dialog>
+talking about the other day？</Dialog>
           <Dialog>Yeah. The agents from that
 travel agency were handing out
 fliers, so I took one.</Dialog>
-          <Dialog>Let's see... Hawaii, Guam,
-Maldives... They're nothing
-but beautiful South Seas
-resorts.</Dialog>
-          <Dialog>Hehe. Those places are nice,
-aren't they？</Dialog>
+          <Dialog>Let's see... Hawaii, Guam, the
+Maldives... They're all South
+Seas resorts, every one.</Dialog>
+          <Dialog>Hehe. That's what you like,
+isn't it？</Dialog>
           <Dialog>That's... Well, they are not
 bad.</Dialog>
           <Dialog>Then it's decided. Shall we
@@ -4832,8 +4798,8 @@ get married...</Dialog>
           <Dialog>Hehe. I just wanted you to
 seriously think about the trip
 to that extent.</Dialog>
-          <Dialog>To that extent, huh...？ You
-scared me...</Dialog>
+          <Dialog>Oh, that's what you meant...
+You scared me...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4940,28 +4906,25 @@ south？</Dialog>
           <Dialog>Before we get married！？</Dialog>
           <Dialog>Ah, no. I mean an ordinary
 trip.</Dialog>
-          <Dialog>Okay... Oh, could this be
-about the vacation we were
-talking before？</Dialog>
+          <Dialog>Right... Oh, is this about the
+trip abroad we talked about？</Dialog>
           <Dialog>Yeah. But when it comes to the
 budget, it sort of costs a
 surprising amount.</Dialog>
           <Dialog>Is going to a southern island
 really that expensive？</Dialog>
-          <Dialog>Yeah. It's necessary to take
-an airplane because the
-islands are very far apart.
-And then, for shopping and
-traveling...</Dialog>
+          <Dialog>Just one would be fine. But
+the island for day two is far,
+so we'd need a plane, and then
+shopping means moving again...</Dialog>
           <Dialog>...Do you plan to go to more
 than one place？</Dialog>
-          <Dialog>I've never said I'd go to only
-one place！ That's why it's
-better to have another plan.</Dialog>
-          <Dialog>Hah... Why are the resorts so
-far from one another？ If they
-were closer, I could visit all
-of them.</Dialog>
+          <Dialog>I can't pick just one！ So I
+thought another plan might be
+better.</Dialog>
+          <Dialog>Haah... Why are resorts so far
+apart？ It'd be so much easier
+if they were all close.</Dialog>
           <Dialog>(...That's impossible.)</Dialog>
         </Dialogs>
       </SDL2>
@@ -5062,7 +5025,8 @@ someday.</Dialog>
           <Dialog>Then let's decide it together
 about a place for our trip
 before we get married.</Dialog>
-          <Dialog>Y-You scare me again.</Dialog>
+          <Dialog>I-I won't be surprised
+anymore.</Dialog>
           <Dialog>...I really mean it, though.</Dialog>
           <Dialog>Eh？</Dialog>
           <Dialog>Hehe. I didn't say anything▼</Dialog>
@@ -5164,8 +5128,8 @@ before we get married.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Is there something interesting
-lately？</Dialog>
+          <Dialog>Did anything interesting
+happen lately？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Something interesting？ Ah,
 when I went to a department
@@ -5184,9 +5148,9 @@ something like that？</Dialog>
 wear a wedding dress, I think.</Dialog>
           <Dialog>I see... You must look
 beautiful in it.</Dialog>
-          <Dialog>Don't worry. Some day you'll
-see it when I'm standing
-beside you.</Dialog>
+          <Dialog>Don't worry. You'll see it
+someday. From right beside
+me.</Dialog>
           <Dialog>Eh！？</Dialog>
           <Dialog>Hehe. Just kidding.</Dialog>
           <Dialog>...For now▼ Okay？</Dialog>
@@ -5290,15 +5254,13 @@ just took a peek from the
 outside and then went home.</Dialog>
           <Dialog>It was difficult to get
 inside？</Dialog>
-          <Dialog>iWell, yeah... I don't think
-they'll let me take a look at
-wedding dresses if I don't
-plan to get married.</Dialog>
+          <Dialog>Well, yeah... I can't just ask
+to see dresses with no plans
+to marry, right？</Dialog>
           <Dialog>Yeah, it'd probably be just a
 waste of time for them.</Dialog>
-          <Dialog>I've been thinking that I
-should go there with someone
-then...</Dialog>
+          <Dialog>I thought maybe I should go
+with someone, but...</Dialog>
           <Dialog>Umm, do you mean...</Dialog>
           <Dialog>Hehe. I wouldn't ask you to do
 that. It would be bad for you
@@ -5424,20 +5386,19 @@ graduate from high school.</Dialog>
           <Dialog>They think high school
 students are still too young,
 huh？</Dialog>
-          <Dialog>Yeah. People usually say that
-I'm like an adult. So that was
-something new for me.</Dialog>
-          <Dialog>But... I wonder if it'll be
-that far for my wedding.</Dialog>
+          <Dialog>Yeah. I'm always told I look
+mature, so it was kind of
+refreshing.</Dialog>
+          <Dialog>But... is marriage really
+that far off？</Dialog>
           <Dialog>Eh？</Dialog>
-          <Dialog>Ages don't matter when we
-think we're ready to spend our
-lives with someone...</Dialog>
+          <Dialog>Wanting to be with someone you
+love forever has nothing to do
+with age, I think...</Dialog>
           <Dialog>That's true, but...</Dialog>
-          <Dialog>Although I'm still a high
-school student, I'm actually
-at the age that can get
-married.</Dialog>
+          <Dialog>Besides, I'm still in high
+school, but I'm old enough to
+get married, you know？</Dialog>
           <Dialog>！？</Dialog>
           <Dialog>I'm just kidding. Geez...</Dialog>
         </Dialogs>
@@ -5541,7 +5502,7 @@ that...</Dialog>
 should feel sad about, right？
 We're serious about each
 other, right？</Dialog>
-          <Dialog>Of course I did.</Dialog>
+          <Dialog>Yes, of course.</Dialog>
           <Dialog>See？ That's why it's not
 something to feel sad about. I
 can proudly say that we aren't
@@ -5551,7 +5512,7 @@ even more seriously about
 our future together too,
 ▲姉ヶ崎＊▲...</Dialog>
           <Dialog>...Do you really mean it？</Dialog>
-          <Dialog>Yes.</Dialog>
+          <Dialog>Of course.</Dialog>
           <Dialog>Okay... Thanks. We will always
 be together, forever▼</Dialog>
         </Dialogs>

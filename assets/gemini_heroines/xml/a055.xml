@@ -297,12 +297,12 @@ I'm in a hurry.</Dialog>
           <Dialog>I'm in a hurry, so...</Dialog>
           <Dialog>No, I don't！</Dialog>
           <Dialog>Hello, Sis.</Dialog>
-          <Dialog>That's enough.</Dialog>
+          <Dialog>No, thank you.</Dialog>
           <Dialog>Ah, it was you.</Dialog>
           <Dialog>What's wrong？</Dialog>
-          <Dialog>With such a pick up line, I
-thought...</Dialog>
-          <Dialog>Haha, you mistook me？</Dialog>
+          <Dialog>There were some annoying
+touts, so I thought...</Dialog>
+          <Dialog>Haha, you mistook me for one？</Dialog>
           <Dialog>Ah, I have to go.</Dialog>
           <Dialog>Okay, bye.</Dialog>
           <Dialog>(Nah, I'll just go...)</Dialog>
@@ -465,10 +465,9 @@ Did she have a shift today？)</Dialog>
           <Dialog>No. Someone couldn't make it
 so I came in.</Dialog>
           <Dialog>I see. It's troublesome, huh？</Dialog>
-          <Dialog>Hehe. Then it would help if
-you support me.</Dialog>
-          <Dialog>Okay. If you are all right
-with me.</Dialog>
+          <Dialog>Hehe. Then it'd help if you
+backed me up.</Dialog>
+          <Dialog>Okay, if you're fine with me.</Dialog>
           <Dialog>(It's not what I need to worry
 about.)</Dialog>
         </Dialogs>
@@ -785,10 +784,9 @@ What's up？</Dialog>
           <Dialog>Ouch...</Dialog>
           <Dialog>What？</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
-          <Dialog>Ah, don't you need to go
-soon？</Dialog>
-          <Dialog>Ah, you're right.</Dialog>
-          <Dialog>I guess I'll go.</Dialog>
+          <Dialog>Ah, don't you have to go？</Dialog>
+          <Dialog>Yeah, I guess I'll head off.</Dialog>
+          <Dialog>Okay, see you.</Dialog>
           <Dialog>(Nah, I'll just go...)</Dialog>
         </Dialogs>
       </SDL2>
@@ -1112,7 +1110,7 @@ you with？</Dialog>
           <Dialog>Hey！</Dialog>
           <Dialog>What's up？ Shopping？</Dialog>
           <Dialog>▲主人公＊▲.
-Yeah, that's right.</Dialog>
+Yeah, something like that.</Dialog>
           <Dialog>We talked for quite a bit. I
 guess I'll get going.</Dialog>
           <Dialog>Yeah？ Then I guess I'll get
@@ -1252,11 +1250,11 @@ going too.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
           <Dialog>...？</Dialog>
-          <Dialog>Oh.</Dialog>
+          <Dialog>Hey.</Dialog>
           <Dialog>Hey,
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Take this chop attack！</Dialog>
-          <Dialog>Oh.</Dialog>
+          <Dialog>Hey.</Dialog>
           <Dialog>Hehe.</Dialog>
           <Dialog>Hey,
 ▲姉ヶ崎＊▲.</Dialog>
@@ -1435,11 +1433,11 @@ now.)</Dialog>
 fresh air outside.)</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
-          <Dialog>Oh.</Dialog>
+          <Dialog>Hey.</Dialog>
           <Dialog>Hey,
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Take this chop attack！</Dialog>
-          <Dialog>Oh.</Dialog>
+          <Dialog>Hey.</Dialog>
           <Dialog>Hehe.</Dialog>
           <Dialog>Hey,
 ▲姉ヶ崎＊▲.</Dialog>
@@ -1448,9 +1446,8 @@ fresh air outside.)</Dialog>
           <Dialog>Ouch！ Hey, I'm angry now！</Dialog>
           <Dialog>So you were here.</Dialog>
           <Dialog>Hmm？ You want anything？</Dialog>
-          <Dialog>No, I just think that we both
-are taking breaks at the same
-time.</Dialog>
+          <Dialog>I don't, but I noticed our
+breaks line up.</Dialog>
           <Dialog>Hehe, I see.</Dialog>
           <Dialog>It's about time for me to go
 back.</Dialog>
@@ -1595,12 +1592,12 @@ soon...)</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
           <Dialog>...？</Dialog>
-          <Dialog>Oh.</Dialog>
+          <Dialog>Hey.</Dialog>
           <Dialog>Hey,
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Take this chop attack！</Dialog>
           <Dialog>Don't call her</Dialog>
-          <Dialog>Oh.</Dialog>
+          <Dialog>Hey.</Dialog>
           <Dialog>Hehe.</Dialog>
           <Dialog>Hey,
 ▲姉ヶ崎＊▲.</Dialog>
@@ -1610,8 +1607,8 @@ soon...)</Dialog>
           <Dialog>Aren't you looking a bit
 tired？</Dialog>
           <Dialog>Yeah. Today is really busy.</Dialog>
-          <Dialog>The customers will settle down
-soon, so do your best. Okay？</Dialog>
+          <Dialog>It should quiet down soon, so
+hang in there. Okay？</Dialog>
           <Dialog>(All right！ I'll work hard
 for a bit more.)</Dialog>
           <Dialog>(Well, whatever...)</Dialog>
@@ -1795,8 +1792,8 @@ teacher.</Dialog>
           <Dialog>A cough drop. It might not
 help your hunger much though.</Dialog>
           <Dialog>Thanks.</Dialog>
-          <Dialog>(Yeah, I think it helped a
-bit.)</Dialog>
+          <Dialog>(Yeah, maybe it'll help my
+hunger a little...)</Dialog>
           <Dialog>(Whatever... I'm hungry.)</Dialog>
         </Dialogs>
       </SDL2>
@@ -1940,12 +1937,12 @@ bit.)</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>...？</Dialog>
-          <Dialog>Oh.</Dialog>
+          <Dialog>Hey.</Dialog>
           <Dialog>Hey,
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Take this chop attack！</Dialog>
           <Dialog>Don't call her</Dialog>
-          <Dialog>Oh.</Dialog>
+          <Dialog>Hey.</Dialog>
           <Dialog>Hehe.</Dialog>
           <Dialog>Hey,
 ▲姉ヶ崎＊▲.</Dialog>
@@ -1953,7 +1950,8 @@ bit.)</Dialog>
           <Dialog>Hiya！</Dialog>
           <Dialog>Ouch！ Hey, I'm angry now！</Dialog>
           <Dialog>What's wrong？</Dialog>
-          <Dialog>Nothing... Can't I be here？</Dialog>
+          <Dialog>Nothing really... Is that not
+okay？</Dialog>
           <Dialog>That's not the case.</Dialog>
           <Dialog>Hehe, just kidding. I was
 teasing you.</Dialog>
@@ -2043,15 +2041,13 @@ what a coincidence.</Dialog>
           <Dialog>No. I saw you from afar, so I
 followed you.</Dialog>
           <Dialog>I see.</Dialog>
-          <Dialog>Ah, I'm sorry. I stopped you
-and kept you occupy. I guess
-I'll be going now.</Dialog>
-          <Dialog>I had a good time chatting
-with you.</Dialog>
-          <Dialog>Seems like we can see each
-other everywhere. When I see
-you around, I... No, never
-mind. See you later.</Dialog>
+          <Dialog>Ah, sorry. I stopped you and
+kept you standing here. I'll
+get going.</Dialog>
+          <Dialog>It's fine, don't worry.</Dialog>
+          <Dialog>We can meet anywhere, and yet
+when I see you... No, never
+mind. See you.</Dialog>
           <Dialog>？ Okay, see you.</Dialog>
         </Dialogs>
       </SDL2>
@@ -2198,11 +2194,11 @@ Bye-bye.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Waah！</Dialog>
           <Dialog>...？</Dialog>
-          <Dialog>▲姉ヶ崎＊▲
-What...？</Dialog>
-          <Dialog>Ahaha. Did I scare you？ So
+          <Dialog>What, it's just you,
+▲姉ヶ崎＊▲...</Dialog>
+          <Dialog>Ahaha, you're startled. So
 cute▼</Dialog>
-          <Dialog>Hey, don't make fun of me.</Dialog>
+          <Dialog>Geez, give me a break.</Dialog>
           <Dialog>But teasing you is fun. I've
 got something to do, so I have
 to get going. Bye-bye.</Dialog>
@@ -2292,19 +2288,18 @@ seemed to enjoy teasing me...)</Dialog>
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
-          <Dialog>Eh？ Are you working？ You're
-taking a break？</Dialog>
-          <Dialog>Yeah. It's so crowded today.</Dialog>
+          <Dialog>Eh, working？ You're on break,
+right？</Dialog>
+          <Dialog>Yeah, things are a bit busy.</Dialog>
           <Dialog>▲姉ヶ崎＊▲, they've got you
 doing a lot, huh. All right,
 I'll help you out.</Dialog>
           <Dialog>But it's your break time.</Dialog>
           <Dialog>It's okay.</Dialog>
-          <Dialog>See？ When we did this
-together, we could get it done
-faster.</Dialog>
-          <Dialog>Thank you. Sorry for making
-you work during your break.</Dialog>
+          <Dialog>See？ With two of us, it'll be
+done in no time.</Dialog>
+          <Dialog>Thank you. Sorry, you'll miss
+your whole break.</Dialog>
           <Dialog>Oh, don't worry about that.</Dialog>
         </Dialogs>
       </SDL2>
@@ -2391,9 +2386,9 @@ Nice timing.)</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲主人公＊▲.
 What's up？</Dialog>
-          <Dialog>I think I need your help.</Dialog>
-          <Dialog>Okay but you have to ask me
-nicely.</Dialog>
+          <Dialog>Can you give me a hand？</Dialog>
+          <Dialog>Hmm, sure. But what do you
+say？</Dialog>
           <Dialog>Eh...？</Dialog>
           <Dialog>......</Dialog>
           <Dialog>Please, Anegasaki-san.</Dialog>
@@ -2488,10 +2483,10 @@ what's wrong？</Dialog>
 You should rest.</Dialog>
           <Dialog>But it's so crowded like
 this...</Dialog>
-          <Dialog>I'll take charge now.</Dialog>
+          <Dialog>I'll cover for you.</Dialog>
           <Dialog>That's...</Dialog>
-          <Dialog>Just be obedient. Break time
-is break time. Go.</Dialog>
+          <Dialog>Don't talk back. When it's
+break time, you rest. Go on.</Dialog>
           <Dialog>Okay. I got it. Thank you.</Dialog>
           <Dialog>(Even now,
 ▲姉ヶ崎＊▲
@@ -2570,15 +2565,15 @@ is still taking care of me...)</Dialog>
 ▲姉ヶ崎＊▲？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
-          <Dialog>Is there anything you want？
-Why didn't you just come in？</Dialog>
-          <Dialog>Well, it might not be good if
-a student of higher grade get
-in the classroom.</Dialog>
+          <Dialog>Did you want me？ You could've
+just come in.</Dialog>
+          <Dialog>Yeah. But I thought it might
+bother you if an upperclassman
+came to your classroom.</Dialog>
           <Dialog>That's not the case.</Dialog>
-          <Dialog>Ah, class is about to start.</Dialog>
-          <Dialog>Sorry. I've been here until
-the bell rang. I've got to go.</Dialog>
+          <Dialog>Ah, I have to get to my seat.</Dialog>
+          <Dialog>Sorry. I kept you talking
+until the bell. I'll go now.</Dialog>
           <Dialog>Don't worry about that. It's
 okay.</Dialog>
         </Dialogs>
@@ -2642,8 +2637,8 @@ staring at me...)</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 what's wrong？</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I'm here. You're great to
-notice that I'm here.</Dialog>
+          <Dialog>I came to see you. You noticed
+me. Good boy.</Dialog>
           <Dialog>I have to go. I'll drop by
 again, I guess.</Dialog>
           <Dialog>Okay. Got it.</Dialog>

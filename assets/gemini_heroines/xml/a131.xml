@@ -1514,7 +1514,7 @@ See you later.</Dialog>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
           <Dialog>I'm really looking forward
-to our date. See you, ▼</Dialog>
+to our date. See you▼</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>See you, ▲姉ヶ崎＊▲.</Dialog>
         </Dialogs>
@@ -2411,8 +2411,7 @@ a little.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>I'm so glad I reached you.
 Hey, can we meet right now？
-It's a request from me,
-▼</Dialog>
+It's a request from me▼</Dialog>
           <Dialog>Hmm, right now, huh...</Dialog>
           <Dialog>If you're asking,
 I can't say no.</Dialog>
@@ -3504,7 +3503,7 @@ Then just hold out
 until the day of, okay？</Dialog>
           <Dialog>Understood. But in exchange, 
 I'm not holding back at all 
-on that day, ▼.</Dialog>
+on that day▼</Dialog>
           <Dialog>Haha, I'll brace myself.</Dialog>
         </Dialogs>
       </SDL2>

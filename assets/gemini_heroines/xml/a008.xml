@@ -318,7 +318,7 @@ stairs.</Dialog>
           <Dialog>Yeah, this shrine, too... Are
 they like stairways to
 heaven？</Dialog>
-          <Dialog>It's a shrine, after all.</Dialog>
+          <Dialog>Even though it's a shrine？</Dialog>
           <Dialog>When you're walking by my
 side, every place turns into
 heaven for me.</Dialog>
@@ -386,7 +386,7 @@ don't really know much, but I
 think it enshrines the God of
 Marriage.</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>So... Hey...</Dialog>
+          <Dialog>Because... you know？</Dialog>
           <Dialog>...Don't tell me you've
 already made your wish here.</Dialog>
           <Dialog>Hehe. That's my secret~</Dialog>
@@ -444,10 +444,9 @@ I look from here.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>The overview of our city,
 huh？</Dialog>
-          <Dialog>Our city hasn't changed much.
-But it seems to have changed
-when I look at the city from
-here.</Dialog>
+          <Dialog>It's hardly changed since the
+old days. The view from here,
+too.</Dialog>
           <Dialog>Hmm... It's such a nice,
 peaceful city.</Dialog>
           <Dialog>Isn't it？ Ah, look over
@@ -513,10 +512,9 @@ it'd be this good.</Dialog>
           <Dialog>Hehe. If you expected too
 much, you'd be shocked if it
 turned out to be bad, right？</Dialog>
-          <Dialog>Yeah, but this one is going to
-be a big hit, I think.</Dialog>
-          <Dialog>Yeah, a big hit. A real big
-one.</Dialog>
+          <Dialog>Yeah. But I guess this one was
+a winner.</Dialog>
+          <Dialog>Yeah. A winner. A big winner.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -879,10 +877,10 @@ you could make a curve like
 that？</Dialog>
           <Dialog>But it went down the gutter.
 It's a gutter ball. Boo boo.</Dialog>
-          <Dialog>...But it could be the hidden
-talent that you've never found
-out, right？</Dialog>
-          <Dialog>The second round starts now.</Dialog>
+          <Dialog>...Aren't you wasting an
+incredible talent in an
+incredible way？</Dialog>
+          <Dialog>Second throw, here I go！</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -940,10 +938,10 @@ out, right？</Dialog>
 this content.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah. It was really great.</Dialog>
-          <Dialog>Did it hit you？ It's much
-better to feel it throughout
-your body, instead of just
-watching and listening.</Dialog>
+          <Dialog>Like it hits you head-on？
+It's nice to feel it with your
+whole body, not just your eyes
+and ears.</Dialog>
           <Dialog>Shall we come back again？</Dialog>
           <Dialog>Hehe. If you ask me out,
 okay？</Dialog>
@@ -1004,11 +1002,12 @@ okay？</Dialog>
           <Dialog>Hah... I was so pumped up that
 I'm getting tired now.</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Haha, I haven't had this kind
-of thrill in quite a while.
-Did it make you shudder？</Dialog>
+          <Dialog>Haha, I haven't been this
+excited in a while either. It
+gave me chills, you know？</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
-you enjoyed it, right？</Dialog>
+you like this kind of thing,
+huh？</Dialog>
           <Dialog>Sort of... But, my heart was
 throbbing because you were
 near me...</Dialog>
@@ -1068,8 +1067,8 @@ said！ Ah... Geez...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Um... Hey, did you... like
-it？</Dialog>
+          <Dialog>Um... Hey, do you... like this
+kind of thing？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Well... Did you hate it？</Dialog>
           <Dialog>I didn't hate it, but... Well,
@@ -1138,7 +1137,8 @@ superhero series. ...You wanna
 sing it？</Dialog>
           <Dialog>Of course. Ah... Don't tell me
 you don't know this song.</Dialog>
-          <Dialog>No way. Let's sing together.</Dialog>
+          <Dialog>Of course I do. Let's sing it
+together.</Dialog>
           <Dialog>Okay. Since we're already at
 the karaoke, let's sing it out
 loud.</Dialog>
@@ -1498,9 +1498,8 @@ cute...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey... I wish this haunted
-house would be better than
-this.</Dialog>
+          <Dialog>Hmm... This haunted house is
+pretty well made, I guess？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>It's not scary for you？</Dialog>
           <Dialog>Hehe, if I get scared by stuff
@@ -1580,8 +1579,8 @@ that was a surprise.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Kyaa！ It's scary.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>You're not actually scared at
-all, aren't you？</Dialog>
+          <Dialog>You're not scared at all, are
+you？</Dialog>
           <Dialog>No, I'm a little scared.
 That's why I want you to hold
 me like this.</Dialog>
@@ -1590,8 +1589,9 @@ me like this.</Dialog>
 this.</Dialog>
           <Dialog>Somehow, I understand this
 feeling.</Dialog>
-          <Dialog>If so, as my boyfriend, you
-should do what I want, okay？</Dialog>
+          <Dialog>That's why I planned to do it
+once I had a boyfriend. And
+from now on too... okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1707,8 +1707,8 @@ hand？</Dialog>
 up like this makes me feel
 nervous.</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Yeah, do you regret choosing
-this one？</Dialog>
+          <Dialog>Yeah. Don't you kind of start
+to regret it？</Dialog>
           <Dialog>Actually, a little.</Dialog>
           <Dialog>Ahaha... Me, too.</Dialog>
           <Dialog>Kyaaaa！</Dialog>
@@ -1913,7 +1913,8 @@ car, then.</Dialog>
           <Dialog>Will you hang light bulbs
 around it, too？</Dialog>
           <Dialog>Yeah, I'll make it sparkling.</Dialog>
-          <Dialog>Like a commercial car？</Dialog>
+          <Dialog>Are you going to be a truck
+driver？</Dialog>
           <Dialog>Eh...？ Ah, I've seen a truck
 with some light bulbs like
 that.</Dialog>
@@ -2204,7 +2205,7 @@ we're on the mountain...</Dialog>
           <Dialog>We'll go to see it someday. I
 want to see the real starry
 sky.</Dialog>
-          <Dialog>Yeah... I'll go with you.</Dialog>
+          <Dialog>Yeah... Take me there.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2336,7 +2337,7 @@ your hand.</Dialog>
           <Dialog>Hey...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What...？</Dialog>
-          <Dialog>So, you're here.</Dialog>
+          <Dialog>Are you there？</Dialog>
           <Dialog>Yeah, I am.</Dialog>
           <Dialog>I see...</Dialog>
           <Dialog>I'm always at your side...</Dialog>
@@ -2747,7 +2748,7 @@ shameful.</Dialog>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
-what's wrong？</Dialog>
+how was it？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Well... People really have
 different tastes, right？</Dialog>
@@ -2977,14 +2978,14 @@ by the bridge.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Ah, it's too windy.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>If the wind is this strong,
-maybe you can fly.</Dialog>
-          <Dialog>Hey, I'm not a little kid, so
-I wouldn't fly.</Dialog>
+          <Dialog>With wind this strong, could
+you get blown away？</Dialog>
+          <Dialog>Hey, I'm not a little kid. I
+won't get blown away.</Dialog>
           <Dialog>Ahaha, that's true.</Dialog>
-          <Dialog>I only used an umbrella as a
-parachute during a hurricane
-when I was a kid.</Dialog>
+          <Dialog>I only opened my umbrella and
+yelled "Parachute！" in
+typhoons when I was little.</Dialog>
           <Dialog>(Again, I didn't expect
 that...)</Dialog>
         </Dialogs>
@@ -3116,7 +3117,8 @@ That's embarrassing.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What's wrong？ Why are you
 sighing all of a sudden？</Dialog>
-          <Dialog>No, I just got scared.</Dialog>
+          <Dialog>No, I'm just scared of what
+comes later.</Dialog>
           <Dialog>Scared of what？</Dialog>
           <Dialog>But, to be able to come to the
 sea with you like this, I'm
@@ -3180,8 +3182,8 @@ very happy, okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Would it be good if I wore
-sunglasses when I come here？</Dialog>
+          <Dialog>Maybe I should've brought
+sunglasses.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>The sun is very strong, huh？
 But, for a high school
@@ -3194,8 +3196,8 @@ with sunglasses.</Dialog>
           <Dialog>Eh？ Really？ Wouldn't I look
 like a bad girl？</Dialog>
           <Dialog>No, you're pretty, so I think
-you'd look more like a private
-idol.</Dialog>
+you'd look like an idol on her
+day off.</Dialog>
           <Dialog>Ah... Geez. Even if you praise
 me, I don't have anything for
 you.</Dialog>
@@ -3260,8 +3262,8 @@ Let's stay like this for a
 while, okay？</Dialog>
           <Dialog>...But we're gonna catch a
 cold.</Dialog>
-          <Dialog>Geez. I thought I could get
-you in the mood！</Dialog>
+          <Dialog>Geez. And here I was trying to
+set the mood！</Dialog>
           <Dialog>...But, it's very cold here.
 We'd better go home.</Dialog>
         </Dialogs>
@@ -3388,9 +3390,9 @@ that cold. I even feel like
 swimming.</Dialog>
           <Dialog>But you didn't bring a
 swimsuit...</Dialog>
-          <Dialog>Isn't it okay？ We didn't wear
-anything when we were born.
-It's just the two of us here.</Dialog>
+          <Dialog>Why not？ We could go in just
+as we were born. It's only the
+two of us.</Dialog>
           <Dialog>...A-Are we gonna be naked？</Dialog>
           <Dialog>Hehe. I'm just kidding.
 ...Your face is red. That's so
@@ -3465,7 +3467,7 @@ cute. Geez.</Dialog>
           <Dialog>This sunfish is huge...</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Because it lives in the
-ocean... doesn't it？</Dialog>
+ocean... maybe？</Dialog>
           <Dialog>Does that matter？</Dialog>
           <Dialog>Hmm, I don't really know,
 but... Let's see. Goldfish
@@ -3562,8 +3564,8 @@ sleep, counting sunfish might
 be better.</Dialog>
           <Dialog>...Eh？</Dialog>
           <Dialog>One sunfish... Two sunfish...
-Eh？ How many sunfish have I
-counted？</Dialog>
+Huh？ Is that how you count
+sunfish？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3635,14 +3637,14 @@ do you like cute animals？</Dialog>
           <Dialog>Have you seen girls who hate
 cute things？</Dialog>
           <Dialog>I think you're right...</Dialog>
-          <Dialog>But, for you, the only girl
-you can like is me... What do
-you say about it？</Dialog>
+          <Dialog>But what if I'm the only girl
+who likes you... How would you
+feel about that？</Dialog>
           <Dialog>For me, having you is more
 than enough.</Dialog>
-          <Dialog>Hehe. Then I'll love you much
-more for the sake of other
-girls too.</Dialog>
+          <Dialog>Hehe. Then I'll love you lots
+to make up for all the other
+girls.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3888,8 +3890,8 @@ never known.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>This tunnel should be much
-much longer than this, huh？</Dialog>
+          <Dialog>I wish this tunnel went on
+much, much longer.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Do you like it？</Dialog>
           <Dialog>Yeah, I even want to live in
@@ -4042,12 +4044,10 @@ right？</Dialog>
 dolphins？</Dialog>
           <Dialog>As smart as a dachshund？</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>I think a dachshund would be a
-nice match for a dolphin.
-Hehe. Shall we try to
-investigate this together？</Dialog>
-          <Dialog>(A nice match？ ...In what
-way？)</Dialog>
+          <Dialog>I just feel like they look a
+bit alike. Hehe. Want to look
+it up together later？</Dialog>
+          <Dialog>(Alike...？ In what way？)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4105,9 +4105,8 @@ way？)</Dialog>
           <Dialog>Wow, nice view. Ah, we can see
 the Bay Bridge from here.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Hmm？ A boat is coming at the
-right moment. ...It looks a
-like a scene in a painting.</Dialog>
+          <Dialog>Hmm, a ship just came in...
+It's like a painting.</Dialog>
           <Dialog>I used to dream of traveling
 alone on a big boat and
 spending a few months on it.</Dialog>
@@ -4315,9 +4314,9 @@ case...</Dialog>
           <Dialog>Wow. Such a beautiful view
 here.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>This is nearly 50 meters high.
-It's like an observatory, but
-a little lower.</Dialog>
+          <Dialog>It's nearly 50 meters high.
+The observation deck is a bit
+lower, though.</Dialog>
           <Dialog>Um, I think it's high enough.
 This is very high up.</Dialog>
           <Dialog>Ah, we can see the park on the
@@ -4390,9 +4389,9 @@ souvenirs here？</Dialog>
           <Dialog>Huh？ What？</Dialog>
           <Dialog>Like a miniature tower that
 has a thermometer stuck on it.</Dialog>
-          <Dialog>Ah, I've seen them. There are
-different towers from all over
-the world.</Dialog>
+          <Dialog>Ah, I know those. Towers
+everywhere have something like
+that, right？</Dialog>
           <Dialog>I wonder if I can also find
 them here.</Dialog>
           <Dialog>Hehe. It's our hometown's
@@ -4463,8 +4462,8 @@ down.</Dialog>
           <Dialog>Well, it feels like I'm going
 to be sucked down to the
 bottom of the earth...</Dialog>
-          <Dialog>If you were there, you could
-meet with underworld people.</Dialog>
+          <Dialog>And when you arrive, there are
+underground people？</Dialog>
           <Dialog>Ah... Right. If I think about
 it that way, then I'm not
 scared.</Dialog>
@@ -4551,10 +4550,10 @@ too. This is nice.</Dialog>
 huh？</Dialog>
           <Dialog>Eh？ What？</Dialog>
           <Dialog>No, I was talking to myself.</Dialog>
-          <Dialog>Sorry, I'm kind of worried
-about you-- Ah！ This thing
-was hidden here. It'll match
-that one perfectly.</Dialog>
+          <Dialog>Sorry, I just can't help
+looking... Ah！ Look what was
+hidden here. It'd be cute with
+this one.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4697,14 +4696,14 @@ them.</Dialog>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
-I think you don't wear makeup.</Dialog>
+I thought you didn't wear
+makeup.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Usually, I don't. I just apply
 some facial moisturizer after
 bath.</Dialog>
-          <Dialog>How about your body？</Dialog>
-          <Dialog>Well, yeah. I apply some cream
-there too.</Dialog>
+          <Dialog>For your skin？</Dialog>
+          <Dialog>Well, yeah. Various things.</Dialog>
           <Dialog>I see. It's quite troublesome
 to be a girl.</Dialog>
           <Dialog>Hehe. We have to go through so
@@ -4759,8 +4758,9 @@ never imagine.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>When I go to a party, maybe I
-need to apply some makeup.</Dialog>
+          <Dialog>Once I'm out in the working
+world, I guess I'll have to
+wear some makeup.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Speaking of which,
 ▲姉ヶ崎＊▲,
@@ -4853,8 +4853,8 @@ buy one too.</Dialog>
           <Dialog>How about matching rings？ Do
 you like them？</Dialog>
           <Dialog>I do, I do. Yeah, I like them.</Dialog>
-          <Dialog>Hehe, I really do agree if you
-want to buy them.</Dialog>
+          <Dialog>Hehe, I'm nodding as hard as I
+can.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4913,18 +4913,17 @@ want to buy them.</Dialog>
 I think this will
 suit you nicely.</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Which one？ Ah, so cute... Um,
-but it's useless. They are
-pierces.</Dialog>
+          <Dialog>Which one？ Ah, so cute... Oh,
+but I can't. They're for
+pierced ears.</Dialog>
           <Dialog>Ah, you don't have your ears
 pierced.</Dialog>
           <Dialog>Right. Isn't it scary to have
 a hole in your ear？</Dialog>
           <Dialog>But you're okay with horror
 movies.</Dialog>
-          <Dialog>That's different. But these
-are very cute. Hmm, now I'm
-regretting it.</Dialog>
+          <Dialog>That's different. But they're
+so cute. Hmm, I'm torn.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4976,9 +4975,9 @@ regretting it.</Dialog>
           <Dialog>It's so quiet that it's
 somehow scary.</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Yeah, but it's moving... It's
-the kind of stillness where
-it's actually moving gently.</Dialog>
+          <Dialog>Yeah, but it's full of life...
+It's quiet, but a gentle kind
+of quiet, maybe.</Dialog>
           <Dialog>Are we possibly disturbing
 it？</Dialog>
           <Dialog>Ah... That's true. We must be
@@ -5042,11 +5041,11 @@ quiet. Shhh~</Dialog>
 see that？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah, the jumping fish.</Dialog>
-          <Dialog>What was it...？ A salmon？</Dialog>
+          <Dialog>What was it...？ A sweetfish？</Dialog>
           <Dialog>I can't really tell.</Dialog>
-          <Dialog>The store we just walked past
-sold grilled salmon. It must
-be a salmon.</Dialog>
+          <Dialog>That stand sold grilled
+sweetfish on skewers, so it
+must be one.</Dialog>
           <Dialog>(Don't jump to conclusions
 like that...)</Dialog>
         </Dialogs>
@@ -5113,8 +5112,8 @@ ride a bicycle？</Dialog>
 There's a bicycle rental shop.</Dialog>
           <Dialog>Ah... Hehe. I wonder if they
 also have tandems.</Dialog>
-          <Dialog>I doubt that. Let's take a
-look.</Dialog>
+          <Dialog>I think they might. Want to
+go see？</Dialog>
           <Dialog>Okay.</Dialog>
         </Dialogs>
       </SDL2>
@@ -5859,11 +5858,9 @@ I was in grade school.</Dialog>
 guy, right？</Dialog>
           <Dialog>Hehe, are you jealous？</Dialog>
           <Dialog>I...</Dialog>
-          <Dialog>He's now a 40-something uncle
-and already married. ...Shall
-we go for another round？
-Let's ski along side each
-other, okay？</Dialog>
+          <Dialog>He's over 40 now, and he's
+married. ...Go again？ Let's
+ski together this time, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -5927,9 +5924,8 @@ I don't even know what it is.</Dialog>
 it can be anything you think
 it is.</Dialog>
           <Dialog>So, that's how to view it.</Dialog>
-          <Dialog>Hehe, take you time to look.
-I'll ask you later what you
-think about it.</Dialog>
+          <Dialog>Hehe. Tell me all about it
+later. How it made you feel.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -5981,7 +5977,7 @@ you...</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>It feels like those eyes are
 following us.</Dialog>
-          <Dialog>Yeah, that's right.</Dialog>
+          <Dialog>Yeah. It's watching us.</Dialog>
           <Dialog>So, while we're looking at the
 portrait, the portrait is also
 looking at us.</Dialog>
@@ -6040,9 +6036,9 @@ something...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 do you paint？</Dialog>
-          <Dialog>No, I used to like painting
-when I was a kid, but I don't
-paint anymore.</Dialog>
+          <Dialog>No, I've just liked it since I
+was little. I'm not actually
+good at it.</Dialog>
           <Dialog>I want to see your paintings.</Dialog>
           <Dialog>I said I don't paint anymore.
 Geez...</Dialog>
@@ -6204,9 +6200,8 @@ in children's eyes are
 different from adults' eyes. I
 wonder what kind of world
 giraffes see.</Dialog>
-          <Dialog>It's probably another thing in
-this world that we both have
-never experienced.</Dialog>
+          <Dialog>It must be a world... that
+we'll never get to know.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -6268,10 +6263,11 @@ never experienced.</Dialog>
 right...？</Dialog>
           <Dialog>It's good for the king to
 sleep well too, right？</Dialog>
-          <Dialog>It has no choice, huh？ It's
-just simply the king.</Dialog>
-          <Dialog>Hehe. You've said something
-clever just now.</Dialog>
+          <Dialog>Can't be helped. He's the
+emperor with no clothes.</Dialog>
+          <Dialog>Hehe. You think you said
+something clever just now,
+don't you？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -6349,12 +6345,12 @@ animal family as cats.</Dialog>
 to be for it to be as cute as
 a cat？ About the size of a
 cat？</Dialog>
-          <Dialog>Hmm, on the contrary, how big
-does a cat have to be for it
-to look like a lion？</Dialog>
-          <Dialog>The size of cats around my
-hometown is about 60 cm. Do
-you think this size is cute？</Dialog>
+          <Dialog>Hmm, or how big could a cat
+get before you stopped
+thinking it was cute？</Dialog>
+          <Dialog>The cat at my family's country
+home is about 60 cm, and it's
+still cute.</Dialog>
           <Dialog>60 cm！？ That's probably too
 big to be counted as cute...</Dialog>
           <Dialog>But, they are cute...</Dialog>
@@ -6427,8 +6423,8 @@ cute~</Dialog>
           <Dialog>So, you love cute animals,
 huh？</Dialog>
           <Dialog>Yeah, I love them. I love them
-too much that I even want to
-be one of them... Hah...</Dialog>
+so much I could go crazy...
+Hah...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -6498,8 +6494,8 @@ prohibited here.</Dialog>
           <Dialog>Really？ I'm sorry,
 everyone...</Dialog>
           <Dialog>Even if it weren't prohibited,
-I don't think you should feed
-them cough drops either...</Dialog>
+I don't think they'd eat cough
+drops...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>

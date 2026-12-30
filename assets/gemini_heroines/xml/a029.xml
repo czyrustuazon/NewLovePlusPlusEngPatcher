@@ -115,29 +115,27 @@
           <Dialog>Hey.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>▲姉ヶ崎＊▲,
-do you like to watch TV？</Dialog>
-          <Dialog>Hmm？ Not that much.</Dialog>
-          <Dialog>Which means you usually don't
-watch TV, huh？</Dialog>
+          <Dialog>▲姉ヶ崎＊▲, do
+you watch TV much？</Dialog>
+          <Dialog>Hm？ I watch it a little.</Dialog>
+          <Dialog>So you don't watch it much,
+then.</Dialog>
           <Dialog>But I often watch movies.</Dialog>
           <Dialog>Like, DVDs？</Dialog>
           <Dialog>Yeah, and sometimes I like to
 read books.</Dialog>
-          <Dialog>I see. I guess that's what I
-picture you'd do.</Dialog>
+          <Dialog>I see. That does sound like
+you.</Dialog>
           <Dialog>Ah, but there's a TV program
 that I like.</Dialog>
           <Dialog>Eh？ Which program？</Dialog>
-          <Dialog>The late night Western movies
-program. Sometimes they show
-very old movies. They're very
-good.</Dialog>
+          <Dialog>A late-night foreign movie
+show. It's fun, because they
+sometimes air old films.</Dialog>
           <Dialog>That's...</Dialog>
-          <Dialog>Ah, you'd call it a movie,
-huh？ Yeah, but for me, I
-prefer watching movies rather
-than watching TV.</Dialog>
+          <Dialog>Ah, that's a movie, too. Yeah,
+I guess I prefer movies to
+TV.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -257,13 +255,13 @@ general.</Dialog>
           <Dialog>So, it has to be cough drops？</Dialog>
           <Dialog>Yeah. It has become a habit of
 mine.</Dialog>
-          <Dialog>Is your throat weak？</Dialog>
+          <Dialog>Do you have a weak throat？</Dialog>
           <Dialog>No, that's not the case. I
 started to like cough drops
 some time ago, and it's just
 continued.</Dialog>
-          <Dialog>You haven't gotten bored of it
-yet, huh？</Dialog>
+          <Dialog>True, you never get tired of
+them.</Dialog>
           <Dialog>Hehe. That's right. Sorry, my
 answer is just so plain.</Dialog>
           <Dialog>(Actually, it's somewhat
@@ -383,14 +381,14 @@ you have any sports you like？</Dialog>
 any？</Dialog>
           <Dialog>No. I'm an indoor type by
 nature.</Dialog>
-          <Dialog>Do you go to swim in summer,
-at least？</Dialog>
+          <Dialog>What about swimming in the
+summer？</Dialog>
           <Dialog>Eh！？ Ah, hmm... Not much, I
 think.</Dialog>
           <Dialog>You don't go to the sea or the
 swimming pool？</Dialog>
-          <Dialog>Not that I don't want to go,
-but... Don't laugh, okay？</Dialog>
+          <Dialog>I do go, but... Don't laugh,
+okay？</Dialog>
           <Dialog>Eh？ I won't laugh.</Dialog>
           <Dialog>I... can't swim. Ah, this is
 embarrassing.</Dialog>
@@ -506,21 +504,20 @@ do you often listen to music？</Dialog>
 I listen to movie soundtracks,
 I think.</Dialog>
           <Dialog>Eh？ Soundtracks, huh？</Dialog>
-          <Dialog>I bought many CDs of my
-favorite movies' soundtracks.
-They are very good.</Dialog>
+          <Dialog>I often buy soundtracks of
+movies I like. They're
+surprisingly good, you know？</Dialog>
           <Dialog>Could it be that you also buy
 soundtracks for the movies you
 haven't watched？</Dialog>
-          <Dialog>For some indie movies, that's
-pretty much the case. They
-aren't showed in the theaters
-here.</Dialog>
+          <Dialog>With minor films, it can't be
+helped. They don't show them
+here, after all.</Dialog>
           <Dialog>Eh？ Even indie movies have
 soundtracks, too.</Dialog>
-          <Dialog>Hehe, the movie world is much
-more profound than you might
-think. For example...</Dialog>
+          <Dialog>Hehe. The world of film runs
+deep, you know？ For
+example...</Dialog>
           <Dialog>(I feel like I've just turned
 on a switch...)</Dialog>
         </Dialogs>
@@ -679,9 +676,9 @@ on a switch...)</Dialog>
 do you have other hobbies
 besides watching horror
 movies？</Dialog>
-          <Dialog>Horror movies for me... You
-can say that it's my hobby,
-but it actually isn't. Hmm.</Dialog>
+          <Dialog>Horror... is a hobby, I guess,
+but that's not what you mean,
+right？ Hmm.</Dialog>
           <Dialog>What's wrong？</Dialog>
           <Dialog>Don't tell anyone, okay？</Dialog>
           <Dialog>？ Okay, I won't tell.</Dialog>
@@ -689,14 +686,12 @@ but it actually isn't. Hmm.</Dialog>
           <Dialog>Bags？</Dialog>
           <Dialog>I collect cough drop bags.</Dialog>
           <Dialog>？</Dialog>
-          <Dialog>I didn't intend to, but many
-times, I forgot to throw them
-away after I finish eating.
-Now I have them in 4 file
-folders.</Dialog>
-          <Dialog>You put them in file
-folders...？</Dialog>
-          <Dialog>Sorry. Is that weird？</Dialog>
+          <Dialog>I don't really get it myself,
+but I kept forgetting to throw
+them away. I'm on my fourth
+binder now.</Dialog>
+          <Dialog>In binders...</Dialog>
+          <Dialog>Sorry. Did I weird you out？</Dialog>
           <Dialog>No, I was just surprised.</Dialog>
           <Dialog>It's not like I'm very serious
 about that. But somehow I just
@@ -819,18 +814,19 @@ do you like animals？</Dialog>
 not very good with cows and
 horses.</Dialog>
           <Dialog>Cows and horses？</Dialog>
-          <Dialog>They're usually drooling. And
-that's... Well...</Dialog>
+          <Dialog>Their drooling is a little...
+you know.</Dialog>
           <Dialog>Then how about your favorite
 animal？</Dialog>
           <Dialog>Hmm... Raccoon dogs, I think.</Dialog>
           <Dialog>Raccoon dogs？</Dialog>
-          <Dialog>Yeah, they look cute with
-round shape and I feel like I
-have an affinity with them.</Dialog>
-          <Dialog>Affinity？</Dialog>
-          <Dialog>Somehow I can picture myself
-as a raccoon dog.</Dialog>
+          <Dialog>Yeah. I like that round look,
+and they're charming. And I
+feel a kinship with them.</Dialog>
+          <Dialog>A kinship？</Dialog>
+          <Dialog>I'm a little scatterbrained,
+so maybe I'm like a raccoon
+dog.</Dialog>
           <Dialog>(▲姉ヶ崎＊▲...
 as a raccoon dog！？)</Dialog>
         </Dialogs>
@@ -980,12 +976,12 @@ as a bride.</Dialog>
 isn't a wedding dress, but an
 apron.</Dialog>
           <Dialog>An apron？</Dialog>
-          <Dialog>Cooking in the kitchen,
-raising a baby, welcoming a
-husband from his work...
-Something like that.</Dialog>
-          <Dialog>...I can picture that those
-things suit you.</Dialog>
+          <Dialog>Standing in the kitchen,
+soothing a baby, greeting my
+husband when he comes home...
+That sort of thing.</Dialog>
+          <Dialog>...That would suit you even
+better.</Dialog>
           <Dialog>Hehe. If you wait long enough,
 you might be able to see it
 with your own eyes.</Dialog>
@@ -1126,34 +1122,31 @@ with your own eyes.</Dialog>
 do you have a dream for your
 future？</Dialog>
           <Dialog>Hmm, well...</Dialog>
-          <Dialog>Do you want to be a horror
-novel writer？</Dialog>
+          <Dialog>Like becoming a horror
+writer？</Dialog>
           <Dialog>That's impossible. Being a
 writer is impossible for me.</Dialog>
           <Dialog>Really？ But you read a lot of
 books.</Dialog>
-          <Dialog>No. The more I read, the more
-I realize it.</Dialog>
+          <Dialog>No. I read a lot, so I know
+better.</Dialog>
           <Dialog>I don't have the creative urge
 for writing.</Dialog>
-          <Dialog>▲姉ヶ崎＊▲,
-really？ But you also watch a
-lot of horror movies.</Dialog>
-          <Dialog>It's not like I don't want to
-write, but...</Dialog>
-          <Dialog>Or do you want to make
-movies？</Dialog>
+          <Dialog>Don't you ever,
+▲姉ヶ崎＊▲？ Like, "I want
+to see this kind of horror"？</Dialog>
+          <Dialog>It's not that I don't, but...</Dialog>
+          <Dialog>But not to make it yourself？</Dialog>
           <Dialog>No... I've never thought about
 that.</Dialog>
           <Dialog>I see, that's too bad. I'd be
 curious to see a horror movie
 you made, ▲姉ヶ崎＊▲.</Dialog>
-          <Dialog>Hehe. If you like to see
-horror movies this much, how
-about watching some that are
-already made？</Dialog>
-          <Dialog>(Is she going to force me to
-watch them？)</Dialog>
+          <Dialog>Hehe. If you're that
+interested, why not watch one
+that isn't mine？</Dialog>
+          <Dialog>(Ugh, I walked right into
+that one.)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1300,10 +1293,10 @@ yourself, huh？</Dialog>
           <Dialog>No, that's not the case.
 But...</Dialog>
           <Dialog>But？</Dialog>
-          <Dialog>Come on. If you set anyone
-else as your role model,
-you'll try to become someone
-that's not you, right？</Dialog>
+          <Dialog>You know, when you look up to
+someone, you're seeing
+something in them you don't
+have, right？</Dialog>
           <Dialog>I think you're right.</Dialog>
           <Dialog>Yeah. For me, if there's
 something in other people that
@@ -1493,10 +1486,8 @@ wonder if there's any woman
 you want to be like.</Dialog>
           <Dialog>Hmm... I don't think there's
 any.</Dialog>
-          <Dialog>Rather, I don't want to be
-anyone else but myself.
-...Does that sound a little
-smug？</Dialog>
+          <Dialog>Rather, I can only be me... Is
+that a little pretentious？</Dialog>
           <Dialog>？</Dialog>
           <Dialog>Come on. There are people who
 like to say they want to find
@@ -1510,10 +1501,10 @@ that.</Dialog>
           <Dialog>But isn't that very
 irresponsible to their current
 selves？</Dialog>
-          <Dialog>I want to do my best as what I
-am right now. That might sound
-complicated, but my role model
-is myself, I think.</Dialog>
+          <Dialog>I want to do my best as I am.
+It sounds easy but it's hard.
+So that me is who I look up
+to, maybe？</Dialog>
           <Dialog>Huh...？</Dialog>
           <Dialog>...What？</Dialog>
           <Dialog>You sounded kind of cool
@@ -1626,16 +1617,15 @@ novel writer or something.</Dialog>
 I admire. However, I don't
 really have a role model.</Dialog>
           <Dialog>I see...</Dialog>
-          <Dialog>But, why do you ask？ I read
-from somewhere that people ask
-this question to find out
-about others' thought
-processes, right？</Dialog>
-          <Dialog>Really？ I didn't have that
-kind of intention.</Dialog>
-          <Dialog>Okay, don't worry then. Since
-it's you, I don't mind being
-asked this kind of question.</Dialog>
+          <Dialog>But why did you wonder？ I
+read that this question probes
+someone's insecurities. Was
+that your plan？</Dialog>
+          <Dialog>Really？ I didn't mean it that
+way at all.</Dialog>
+          <Dialog>It's fine, I don't mind. And
+if it's you, I'd forgive you
+even if you did.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1754,16 +1744,13 @@ movies, right？</Dialog>
           <Dialog>Of course！ But, recent horror
 movies aren't that good.</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>They're using more CGs, but
-the picture quality is getting
-worse...</Dialog>
-          <Dialog>With computer graphics, the
-picture quality is getting
-worse？</Dialog>
-          <Dialog>Yeah. Compared to old
-movies... I think it's the
-atmosphere that feels
-different. Don't you agree？</Dialog>
+          <Dialog>With more CG, the visuals feel
+too light. It's slowly getting
+better, though...</Dialog>
+          <Dialog>CG makes the visuals light？</Dialog>
+          <Dialog>Yeah. Compared to old films...
+it's the sense of atmosphere,
+I guess？ That's different.</Dialog>
           <Dialog>Well then, you like movies
 without CGs better？</Dialog>
           <Dialog>Yeah, CGs are necessary for
@@ -1890,22 +1877,21 @@ concerned about that！</Dialog>
           <Dialog>Hey.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>▲姉ヶ崎＊▲.
-You can read books very fast,
-right？ How fast are you？</Dialog>
+          <Dialog>You read fast, don't you,
+▲姉ヶ崎＊▲？ How much do you
+read？</Dialog>
           <Dialog>My reading pace？ I can read
 about 10 books in a month... I
 think.</Dialog>
           <Dialog>So you can finish a book in 3
 days？ That's amazing.</Dialog>
-          <Dialog>I think it's not fast at all.
-Some people can read 3 books
-in a day.</Dialog>
-          <Dialog>You should try. Maybe you can
-reach that level, too.</Dialog>
-          <Dialog>That's impossible for me, I
-think. I also have movies to
-watch.</Dialog>
+          <Dialog>I'm on the low end, you know？
+Some people read 3 books a
+day.</Dialog>
+          <Dialog>That's uncharted territory to
+me.</Dialog>
+          <Dialog>I couldn't go that far. I want
+to watch movies, too.</Dialog>
           <Dialog>Yeah.</Dialog>
           <Dialog>Yeah... And lately, I've been
 spending time with something

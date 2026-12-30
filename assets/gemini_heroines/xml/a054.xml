@@ -189,19 +189,19 @@ I have something to ask you.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What is it？</Dialog>
           <Dialog>▲新主人公▲.
-Can I call you like this？</Dialog>
+Would it be okay if I called
+you that？</Dialog>
           <Dialog>Let me see...</Dialog>
           <Dialog>Okay, sounds good</Dialog>
           <Dialog>How about something else？</Dialog>
           <Dialog>The usual name is better</Dialog>
           <Dialog>Yes, that's okay.</Dialog>
-          <Dialog>I'm glad. It's a little
-embarrassing but I just wanted
-to try it▼</Dialog>
+          <Dialog>I'm glad. It's embarrassing,
+but I'm glad I was brave▼</Dialog>
           <Dialog>(▲主人公＊▲...？
 That sounds nice.)</Dialog>
-          <Dialog>Hmm... How about trying
-something else...？</Dialog>
+          <Dialog>Hmm, I'd like a different
+name...</Dialog>
           <Dialog>▲生成選択肢１▲</Dialog>
           <Dialog>▲生成選択肢２▲</Dialog>
           <Dialog>▲生成選択肢３▲</Dialog>
@@ -212,13 +212,12 @@ How about this one？</Dialog>
           <Dialog>▲主人公＊▲.
 This sounds wonderful, right？</Dialog>
           <Dialog>(Yes, not bad！)</Dialog>
-          <Dialog>I think you'd better stop
-that.</Dialog>
+          <Dialog>I'd rather not use that one.</Dialog>
           <Dialog>Really...？ Sorry.</Dialog>
-          <Dialog>(That's no good？)</Dialog>
-          <Dialog>Isn't it already good the way
-it is？</Dialog>
-          <Dialog>That's right. I'm sorry.</Dialog>
+          <Dialog>(So that's a no...)</Dialog>
+          <Dialog>The current name is fine,
+isn't it？</Dialog>
+          <Dialog>You're right. I'm sorry.</Dialog>
           <Dialog>(The usual name is the best！)</Dialog>
         </Dialogs>
       </SDL2>
@@ -400,21 +399,20 @@ it is？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲新主人公▲.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>What was that？</Dialog>
-          <Dialog>If I call you like this from
-now on, what would you say？</Dialog>
+          <Dialog>What did you say？</Dialog>
+          <Dialog>I'm going to call you this
+from now on, okay？</Dialog>
           <Dialog>Let me see...</Dialog>
           <Dialog>Okay, sounds good</Dialog>
           <Dialog>How about something else？</Dialog>
           <Dialog>The usual name is better</Dialog>
           <Dialog>Yes, that's okay.</Dialog>
-          <Dialog>Hehe. I like it when you
-listen to what I say like
-this.</Dialog>
+          <Dialog>Hehe. I like how you go along
+with what I say, you know？</Dialog>
           <Dialog>(▲主人公＊▲...？
 That sounds nice.)</Dialog>
-          <Dialog>Hmm... How about trying
-something else...？</Dialog>
+          <Dialog>Hmm, I'd like a different
+name...</Dialog>
           <Dialog>▲生成選択肢１▲</Dialog>
           <Dialog>▲生成選択肢２▲</Dialog>
           <Dialog>▲生成選択肢３▲</Dialog>
@@ -425,13 +423,13 @@ How about this one？</Dialog>
           <Dialog>▲主人公＊▲.
 Yeah, not bad, right？</Dialog>
           <Dialog>(Yes, not bad！)</Dialog>
-          <Dialog>That's impossible, I guess.</Dialog>
+          <Dialog>I don't think I can do that.</Dialog>
           <Dialog>Eh？ Really...？ Sorry.</Dialog>
-          <Dialog>(That's no good？)</Dialog>
-          <Dialog>Isn't it already good the way
-it is？</Dialog>
-          <Dialog>Geez. I was being daring and
-all.</Dialog>
+          <Dialog>(So that's a no...)</Dialog>
+          <Dialog>The current name is fine,
+isn't it？</Dialog>
+          <Dialog>Geez, and I worked up the
+nerve to ask.</Dialog>
           <Dialog>(The usual name is the best！)</Dialog>
         </Dialogs>
       </SDL2>
@@ -610,8 +608,8 @@ all.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What？</Dialog>
           <Dialog>▲新主人公▲.
-Are you happy when I call you
-like this？</Dialog>
+Would you be happy if I called
+you that？</Dialog>
           <Dialog>Let me see...</Dialog>
           <Dialog>Okay, sounds good</Dialog>
           <Dialog>How about something else？</Dialog>
@@ -621,8 +619,8 @@ like this？</Dialog>
 this way.</Dialog>
           <Dialog>(▲主人公＊▲...？
 That sounds nice.)</Dialog>
-          <Dialog>Hmm... How about trying
-something else...？</Dialog>
+          <Dialog>Hmm, I'd like a different
+name...</Dialog>
           <Dialog>▲生成選択肢１▲</Dialog>
           <Dialog>▲生成選択肢２▲</Dialog>
           <Dialog>▲生成選択肢３▲</Dialog>
@@ -633,9 +631,9 @@ How about this one？</Dialog>
 way from now on.</Dialog>
           <Dialog>(Yes, not bad！)</Dialog>
           <Dialog>No, that's no good.</Dialog>
-          <Dialog>(That's no good？)</Dialog>
-          <Dialog>Isn't it already good the way
-it is？</Dialog>
+          <Dialog>(So that's a no...)</Dialog>
+          <Dialog>The current name is fine,
+isn't it？</Dialog>
           <Dialog>Ah, is that so？</Dialog>
           <Dialog>(The usual name is the best！)</Dialog>
         </Dialogs>
@@ -834,17 +832,16 @@ it is？</Dialog>
           <Dialog>▲新主人公▲.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Eh！？</Dialog>
-          <Dialog>How about I called you like
-this？ You like it？</Dialog>
+          <Dialog>I guess this is... too much？</Dialog>
           <Dialog>(This is...)</Dialog>
           <Dialog>Good！ Really good！</Dialog>
           <Dialog>How about something else？</Dialog>
           <Dialog>Stop it.</Dialog>
-          <Dialog>It's so embarrassing but I
-think you might like it.</Dialog>
+          <Dialog>It's so embarrassing, but I
+thought you'd like it.</Dialog>
           <Dialog>(▲主人公＊▲...？)</Dialog>
-          <Dialog>(Well, since she asked, I'd
-better choose what I like...)</Dialog>
+          <Dialog>(Since we're at it, maybe I
+should go for broke...)</Dialog>
           <Dialog>▲生成選択肢１▲</Dialog>
           <Dialog>▲生成選択肢２▲</Dialog>
           <Dialog>▲生成選択肢３▲</Dialog>
@@ -854,18 +851,19 @@ better choose what I like...)</Dialog>
 ▲新主人公▲.
 How's that？</Dialog>
           <Dialog>Well...</Dialog>
-          <Dialog>(So, this name is impossible,
-huh？)</Dialog>
+          <Dialog>(Was that going too far？)</Dialog>
           <Dialog>▲主人公＊▲.
 If you like this name, I'm
 fine with it.</Dialog>
-          <Dialog>(She has tried saying it...)</Dialog>
+          <Dialog>(It never hurts to ask...)</Dialog>
           <Dialog>Eh...？</Dialog>
-          <Dialog>That's no good, right？</Dialog>
-          <Dialog>Yeah, no good. You scared me.</Dialog>
+          <Dialog>This one's no good, right！？
+Of course not！</Dialog>
+          <Dialog>Yeah, it isn't. You surprised
+me.</Dialog>
           <Dialog>(Tsk. So this is no good,
 huh...？)</Dialog>
-          <Dialog>Can you stop it？</Dialog>
+          <Dialog>Let's not do that.</Dialog>
           <Dialog>Ah... Really？ Fine. Just
 forget it.</Dialog>
           <Dialog>(Yeah, the usual is the best.)</Dialog>
@@ -1061,15 +1059,17 @@ forget it.</Dialog>
           <Dialog>▲新主人公▲.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Eh！？</Dialog>
-          <Dialog>Hey, how do you like it？</Dialog>
+          <Dialog>Come on, how is it？ Like
+this？</Dialog>
           <Dialog>(This is...)</Dialog>
           <Dialog>Good！ Really good！</Dialog>
           <Dialog>How about something else？</Dialog>
           <Dialog>Stop it</Dialog>
-          <Dialog>Right. I knew you'd like this.</Dialog>
+          <Dialog>I knew it. So you like this
+kind of thing.</Dialog>
           <Dialog>(▲主人公＊▲...？)</Dialog>
-          <Dialog>(Well, since she asked, I'd
-better choose what I like...)</Dialog>
+          <Dialog>(Since we're at it, maybe I
+should go for broke...)</Dialog>
           <Dialog>▲生成選択肢１▲</Dialog>
           <Dialog>▲生成選択肢２▲</Dialog>
           <Dialog>▲生成選択肢３▲</Dialog>
@@ -1081,14 +1081,14 @@ How's that？</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
           <Dialog>Ah, that sounds nice！</Dialog>
           <Dialog>Hey, it's special, okay？</Dialog>
-          <Dialog>(She has tried saying it...)</Dialog>
+          <Dialog>(It never hurts to ask...)</Dialog>
           <Dialog>What was that？</Dialog>
-          <Dialog>No good！？</Dialog>
-          <Dialog>No good！！</Dialog>
+          <Dialog>Isn't it great！？</Dialog>
+          <Dialog>It is not！</Dialog>
           <Dialog>(Tsk. So this is no good,
 huh...？)</Dialog>
-          <Dialog>Can you stop it？</Dialog>
-          <Dialog>What？ You don't like it？</Dialog>
+          <Dialog>Let's not do that.</Dialog>
+          <Dialog>Aww, so you don't like it.</Dialog>
           <Dialog>(Yeah, the usual is the best.)</Dialog>
         </Dialogs>
       </SDL2>
@@ -1286,7 +1286,8 @@ huh...？)</Dialog>
           <Dialog>▲新主人公▲.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Eh！？</Dialog>
-          <Dialog>How's that？ You like it？</Dialog>
+          <Dialog>Well？ Falling for me all over
+again？</Dialog>
           <Dialog>(This is...)</Dialog>
           <Dialog>Good！ Really good！</Dialog>
           <Dialog>How about something else？</Dialog>
@@ -1294,8 +1295,8 @@ huh...？)</Dialog>
           <Dialog>Hey, you're that happy. So
 cute▼</Dialog>
           <Dialog>(▲主人公＊▲...？)</Dialog>
-          <Dialog>(Well, since she asked, I'd
-better choose what I like...)</Dialog>
+          <Dialog>(Since we're at it, maybe I
+should go for broke...)</Dialog>
           <Dialog>▲生成選択肢１▲</Dialog>
           <Dialog>▲生成選択肢２▲</Dialog>
           <Dialog>▲生成選択肢３▲</Dialog>
@@ -1305,17 +1306,17 @@ better choose what I like...)</Dialog>
 ▲新主人公▲.
 How's that？</Dialog>
           <Dialog>Well, I have no choice, huh？</Dialog>
-          <Dialog>It's good, right？</Dialog>
+          <Dialog>Is it okay？ It is, right？</Dialog>
           <Dialog>▲主人公＊▲.
 Hey, is this okay？</Dialog>
-          <Dialog>(She has tried saying it...)</Dialog>
-          <Dialog>I see. So you like it like
-that...</Dialog>
-          <Dialog>Okay？ It's good, right！？</Dialog>
-          <Dialog>It's totally impossible.</Dialog>
+          <Dialog>(It never hurts to ask...)</Dialog>
+          <Dialog>I see, so that's how you want
+to play it...</Dialog>
+          <Dialog>See？ It's good, right！？</Dialog>
+          <Dialog>That's really not possible.</Dialog>
           <Dialog>(Tsk. So this is no good,
 huh...？)</Dialog>
-          <Dialog>Can you stop it？</Dialog>
+          <Dialog>Let's not do that.</Dialog>
           <Dialog>Eh？ No？</Dialog>
           <Dialog>(Yeah, the usual is the best.)</Dialog>
         </Dialogs>
@@ -1469,18 +1470,18 @@ it...？)</Dialog>
           <Dialog>▲生成選択肢５▲.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>......</Dialog>
-          <Dialog>How is it？</Dialog>
+          <Dialog>How about that？</Dialog>
           <Dialog>Okay. If you want to call me
 like that, it's fine.</Dialog>
           <Dialog>Really？ Then
 ▲姉ヶ崎＊▲！</Dialog>
-          <Dialog>That sounds nice.</Dialog>
+          <Dialog>It feels fresh.</Dialog>
           <Dialog>It's a little embarrassing...</Dialog>
           <Dialog>(So it's no good...？)</Dialog>
           <Dialog>Um, that's not quite good...</Dialog>
           <Dialog>You don't have to be shy！</Dialog>
-          <Dialog>That's not the case. ...Just
-don't call me like that.</Dialog>
+          <Dialog>That's not it. I really...
+can't.</Dialog>
           <Dialog>Nah, never mind.</Dialog>
           <Dialog>...？</Dialog>
         </Dialogs>
@@ -1634,19 +1635,18 @@ it...？)</Dialog>
           <Dialog>▲生成選択肢５▲.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>......</Dialog>
-          <Dialog>How is it？</Dialog>
+          <Dialog>How about that？</Dialog>
           <Dialog>Okay, you got my permission.</Dialog>
           <Dialog>Really？ Then
 ▲姉ヶ崎＊▲！</Dialog>
-          <Dialog>Hey, you don't have to be that
-happy.</Dialog>
-          <Dialog>I don't think that's a good
-idea.</Dialog>
+          <Dialog>Geez, look how excited you
+are.</Dialog>
+          <Dialog>That's not really okay.</Dialog>
           <Dialog>(So it's no good...？)</Dialog>
           <Dialog>Hahaha.</Dialog>
-          <Dialog>Haha, you like it？ It's good,
-right？</Dialog>
-          <Dialog>Of course not.</Dialog>
+          <Dialog>Haha, did that get you？ It's
+good, right？</Dialog>
+          <Dialog>Absolutely not.</Dialog>
           <Dialog>Nah, never mind.</Dialog>
           <Dialog>...？</Dialog>
         </Dialogs>
@@ -1800,20 +1800,20 @@ it...？)</Dialog>
           <Dialog>▲生成選択肢５▲.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>......</Dialog>
-          <Dialog>How is it？</Dialog>
+          <Dialog>How about that？</Dialog>
           <Dialog>That's okay. Can you call me
 again？</Dialog>
           <Dialog>Really？ Then
 ▲姉ヶ崎＊▲！</Dialog>
           <Dialog>Hehe. You look so happy.
 You're cute▼</Dialog>
-          <Dialog>You shouldn't call me like
-that, okay？</Dialog>
+          <Dialog>I'd like another name. So,
+please？</Dialog>
           <Dialog>(So it's no good...？)</Dialog>
-          <Dialog>Well, if you really want to...</Dialog>
-          <Dialog>Yes, yes. I really want to.</Dialog>
-          <Dialog>But, no. I really don't like
-this name.</Dialog>
+          <Dialog>Hmm, since it's you asking...</Dialog>
+          <Dialog>Right, right. Do it for me？</Dialog>
+          <Dialog>But no. I really don't want
+that one.</Dialog>
           <Dialog>Nah, never mind.</Dialog>
           <Dialog>...？</Dialog>
         </Dialogs>
