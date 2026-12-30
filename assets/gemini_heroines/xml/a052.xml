@@ -81,8 +81,8 @@ see you.</Dialog>
           <Dialog>Then let's meet at the
 ▲デート場所▲.</Dialog>
           <Dialog>Okay. I'll be there.</Dialog>
-          <Dialog>I'm sorry. I can't meet you
-now. So unfortunate.</Dialog>
+          <Dialog>I'm sorry. I can't right now.
+It's a shame.</Dialog>
           <Dialog>Is that so？ I see. Then talk
 to you later.</Dialog>
           <Dialog>Okay. Sorry...</Dialog>
@@ -180,14 +180,14 @@ to you later.</Dialog>
           <Dialog>Hello. It's me. I was
 wondering if you wanted to
 meet me somewhere.</Dialog>
-          <Dialog>What should I say...？</Dialog>
+          <Dialog>Hmm, should I？</Dialog>
           <Dialog>Eh？ You can't？</Dialog>
-          <Dialog>Just kidding. Hehe. You fell
-for it again.</Dialog>
+          <Dialog>Just kidding. Hehe, you fell
+for it.</Dialog>
           <Dialog>Haha. Then let's meet at the
 ▲デート場所▲.</Dialog>
-          <Dialog>Roger that. You must hurry
-there, okay？</Dialog>
+          <Dialog>Got it. Come right away,
+okay？</Dialog>
           <Dialog>Hmm. Bad timing. I can't go
 now.</Dialog>
           <Dialog>Is that so？ I see. Then talk
@@ -275,8 +275,7 @@ it okay？</Dialog>
           <Dialog>Of course, it's okay.</Dialog>
           <Dialog>Then let's meet at the
 ▲デート場所▲.</Dialog>
-          <Dialog>Yes~！ You must hurry there,
-okay？</Dialog>
+          <Dialog>Okay, I'll be right there.</Dialog>
           <Dialog>I think I can't go now.</Dialog>
           <Dialog>Is that so？ I see. Then talk
 to you later.</Dialog>
@@ -360,8 +359,8 @@ later, okay？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>It's me. Do you want to meet
 somewhere right now？</Dialog>
-          <Dialog>Of course. I also wanted to
-see you.</Dialog>
+          <Dialog>Wait a moment... Yeah, it's
+okay.</Dialog>
           <Dialog>Then let's meet at
 ▲デート場所▲.</Dialog>
           <Dialog>Okay, see you then.</Dialog>
@@ -453,9 +452,8 @@ meet somewhere right now？</Dialog>
 ▲デート場所▲.</Dialog>
           <Dialog>Okay. Don't be late, all
 right？</Dialog>
-          <Dialog>t's too sudden. I'm in the
-middle of some work and I
-can't go.</Dialog>
+          <Dialog>That's kind of sudden. I've
+got my hands full right now.</Dialog>
           <Dialog>I see. Then it can't be
 helped.</Dialog>
           <Dialog>Okay, see you.</Dialog>
@@ -538,8 +536,8 @@ helped.</Dialog>
           <Dialog>Well, I was thinking about
 meeting you somewhere now. Is
 it okay？</Dialog>
-          <Dialog>Well... Okay. This is great,
-isn't it？ Hehe▼</Dialog>
+          <Dialog>Um... I'm free. Lucky you,
+huh？ Hehe▼</Dialog>
           <Dialog>Then let's meet at
 ▲デート場所▲.</Dialog>
           <Dialog>Okay. Hurry there, all right？</Dialog>
@@ -608,8 +606,8 @@ helped.</Dialog>
 somewhere right now？</Dialog>
           <Dialog>I don't want to.</Dialog>
           <Dialog>Really！？</Dialog>
-          <Dialog>Yes. Do you know why？ Think
-about it.</Dialog>
+          <Dialog>Yeah. Figure out why
+yourself.</Dialog>
           <Dialog>(She seemed to be in a very
 bad mood...)</Dialog>
         </Dialogs>
@@ -671,8 +669,8 @@ bad mood...)</Dialog>
           <Dialog>Hello. It's me. Do you want to
 meet somewhere right now？</Dialog>
           <Dialog>Hmm？ Do you want to meet me？</Dialog>
-          <Dialog>Yes, and how about
-▲姉ヶ崎＊▲...</Dialog>
+          <Dialog>Yeah. Do you,
+▲姉ヶ崎＊▲...？</Dialog>
           <Dialog>I don't want to meet you. I'll
 hang up now.</Dialog>
           <Dialog>(She seemed to be in a very
@@ -736,8 +734,8 @@ bad mood...)</Dialog>
           <Dialog>Well, I was thinking about
 meeting you somewhere now. Is
 it okay？</Dialog>
-          <Dialog>I guess you're thinking that I
-want to meet you, huh？</Dialog>
+          <Dialog>I do feel like I should see
+you, but...</Dialog>
           <Dialog>？</Dialog>
           <Dialog>But, I really don't want to.
 Bye.</Dialog>
@@ -859,9 +857,8 @@ bad mood...)</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Hello.</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hello. Um, Nene speaking. Do
-you want to meet somewhere
-right now？</Dialog>
+          <Dialog>Hello. Um, it's Nene. Can we
+meet now？</Dialog>
           <Dialog>Now, huh...？</Dialog>
           <Dialog>Okay, sounds good</Dialog>
           <Dialog>Let's schedule a time</Dialog>
@@ -1131,23 +1128,24 @@ then, huh？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Hello.</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>This is Nene speaking. Can we
-meet now？</Dialog>
+          <Dialog>It's me, Nene. Want to meet
+now？</Dialog>
           <Dialog>Now, huh...？</Dialog>
           <Dialog>Okay, sounds good</Dialog>
           <Dialog>Let's schedule a time</Dialog>
           <Dialog>I'm sorry...</Dialog>
           <Dialog>All right. I'll see you at the
 ▲デート場所▲.</Dialog>
-          <Dialog>Hehe. Nice kid, nice kid. See
-you then.</Dialog>
+          <Dialog>Hehe, good boy, good boy. See
+you later.</Dialog>
           <Dialog>Okay, see you.</Dialog>
           <Dialog>Yeah, that's okay for me.</Dialog>
           <Dialog>Then at ▲時刻▲,
 we'll meet at the
 ▲デート場所▲.</Dialog>
           <Dialog>Sorry, I can't go now...</Dialog>
-          <Dialog>I see. It was sudden, huh？</Dialog>
+          <Dialog>I see. It is sudden, after
+all.</Dialog>
           <Dialog>Well, maybe next time.</Dialog>
         </Dialogs>
       </SDL2>

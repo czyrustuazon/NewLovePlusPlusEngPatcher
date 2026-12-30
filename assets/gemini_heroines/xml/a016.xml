@@ -59,11 +59,10 @@
           <Dialog>Anegasaki</Dialog>
           <Dialog>Hey, what's the matter？
 You've been so quiet...</Dialog>
-          <Dialog>I'm asking you.</Dialog>
+          <Dialog>Hey, come on.</Dialog>
           <Dialog>Geez, at least say something
 to me.</Dialog>
-          <Dialog>I'm getting angry. Are you
-okay with that？</Dialog>
+          <Dialog>Geez, come on. Say something.</Dialog>
           <Dialog>Okay... I'm going home...</Dialog>
         </Dialogs>
       </SDL2>
@@ -126,12 +125,13 @@ okay with that？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Hehe, what's wrong？ You've
 become so quiet.</Dialog>
-          <Dialog>Geez, how long are you going
-to be like this？</Dialog>
+          <Dialog>Geez, how long will you keep
+this up？ I'm bored, so maybe
+I'll go home？</Dialog>
           <Dialog>Hmph, I see... You're ignoring
 me then.</Dialog>
-          <Dialog>This is too much for a joke,
-you know？</Dialog>
+          <Dialog>You're taking the joke too
+far, you know？</Dialog>
           <Dialog>I'm going home... Bye.</Dialog>
         </Dialogs>
       </SDL2>
@@ -204,9 +204,8 @@ I'll listen.</Dialog>
           <Dialog>Geez, say something. If you
 don't tell me, how can I
 know？</Dialog>
-          <Dialog>Okay, so you want to be like
-this all day, huh？ I
-understand now.</Dialog>
+          <Dialog>Okay. So that's your mood
+today. Yeah, I get it.</Dialog>
           <Dialog>...I'm going home.</Dialog>
         </Dialogs>
       </SDL2>
@@ -269,14 +268,14 @@ understand now.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Hehe, you've been quiet for a
 while. What's wrong？</Dialog>
-          <Dialog>...Now, I feel like I'm
-getting sleepy. Hey, are you
-still awake？</Dialog>
+          <Dialog>...Somehow I'm getting sleepy,
+too... Hey, you're really
+awake, right？</Dialog>
           <Dialog>Hehe, maybe I'll let you sleep
 on my lap. Shall I？</Dialog>
-          <Dialog>One sheep... Two sheep... One
-raccoon dog... Two raccoon
-dogs...</Dialog>
+          <Dialog>One sheep, two sheep... And a
+raccoon dog... How many
+raccoon dogs was it...？</Dialog>
           <Dialog>Hah, I'm so sleepy. I'm going
 home.</Dialog>
         </Dialogs>
@@ -341,13 +340,13 @@ home.</Dialog>
           <Dialog>Hey, what's wrong？ You've
 been quiet for quite a while.</Dialog>
           <Dialog>Hey, hello！？ Are you awake？</Dialog>
-          <Dialog>Ah, you're feigning sleep,
-huh？</Dialog>
-          <Dialog>A kid who feigns sleep must be
-punished.</Dialog>
-          <Dialog>Enough. You can keep being
-like this your whole life.
-Mommy is going home now.</Dialog>
+          <Dialog>Oh. So you're just pretending
+to sleep, huh？</Dialog>
+          <Dialog>Boys who pretend to sleep get
+made into raccoon dog soup~</Dialog>
+          <Dialog>Then stay there for the rest
+of your life. Mommy's going
+home, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -417,19 +416,18 @@ Mommy is going home now.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>What's wrong？ You've been
 quiet for a while...</Dialog>
-          <Dialog>Hey, Anegasaki Nene's
-boyfriend. Can you answer me？
-Your girlfriend is going to
-cry.</Dialog>
-          <Dialog>Hey, I'm really going to cry,
-but I'll forgive you if you
-apologize.</Dialog>
-          <Dialog>What？ You look as baffled as
-a raccoon dog... Or should it
-be a fox...？</Dialog>
-          <Dialog>Raccoon dog, raccoon dog,
-raccoon dog... ...Hah, I'm
-going home.</Dialog>
+          <Dialog>Helloo, boyfriend of Nene
+Anegasaki. Please answer.
+Your girlfriend is crying~</Dialog>
+          <Dialog>Hey, I'm really going to cry.
+Say sorry nicely and I'll
+forgive you.</Dialog>
+          <Dialog>I feel like I've been tricked
+by a raccoon dog... Or was it
+a fox？</Dialog>
+          <Dialog>Pom-poko, pom-poko,
+pom-poko... *sigh*, I'm going
+home.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -503,14 +501,13 @@ going home.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Hey, you've been so quiet. Did
 I do something bad？</Dialog>
-          <Dialog>I'm sorry if I did something
-that hurt your feelings. I've
-apologized, so...</Dialog>
+          <Dialog>I'm sorry. If I upset you,
+I apologize. So... okay？</Dialog>
           <Dialog>I'm so sorry. I'll fix
 whatever I've done wrong.</Dialog>
-          <Dialog>Okay, this means everything is
-all my fault, then. Otherwise,
-you would have said something.</Dialog>
+          <Dialog>Yeah... It's all my fault,
+isn't it？ That's why you
+won't say anything...</Dialog>
           <Dialog>I'm sorry. I think I'd better
 go home for today. Yeah, I
 should. I'm sorry about today.</Dialog>
@@ -584,13 +581,12 @@ should. I'm sorry about today.</Dialog>
           <Dialog>...What's wrong？ You've been
 so quiet. ...Did I do
 something bad？</Dialog>
-          <Dialog>If I did, just tell me.</Dialog>
+          <Dialog>If so, you have to tell me.</Dialog>
           <Dialog>If you don't tell me, I don't
 know what I did. Just tell me.</Dialog>
-          <Dialog>Okay, so you want to be like
-this all day, huh？ I
-understand now. Sorry about
-everything.</Dialog>
+          <Dialog>...I see. Today's one of those
+moods. Okay, I get it. Sorry
+about everything.</Dialog>
           <Dialog>I'm going home. Bye... See
 you, okay？</Dialog>
         </Dialogs>
@@ -660,15 +656,15 @@ you, okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, did I do something bad？
-Um, I'm sorry to say this all
-of a sudden.</Dialog>
+          <Dialog>Hey... Did I do something？
+Ah, yeah. Sorry for suddenly
+asking something weird.</Dialog>
           <Dialog>...Are you in a bad mood？</Dialog>
-          <Dialog>There are days like this,
-huh？ If something happened,
-tell me and I'll comfort you.</Dialog>
-          <Dialog>...So, you don't even need me
-to comfort you, huh？</Dialog>
+          <Dialog>We all have days like that. If
+something happened, you can
+lean on me, okay？</Dialog>
+          <Dialog>...I see. You won't even lean
+on me today.</Dialog>
           <Dialog>I'm going home. Well... See
 you later, okay？</Dialog>
         </Dialogs>
@@ -731,8 +727,7 @@ sudden？</Dialog>
           <Dialog>Well, it's not that I hate
 you, but for a date, the mood
 is very important, right？</Dialog>
-          <Dialog>...Sorry. I'm probably too
-insensitive.</Dialog>
+          <Dialog>...Sorry. Was I insensitive？</Dialog>
           <Dialog>...Bye. See you.</Dialog>
         </Dialogs>
       </SDL2>
@@ -792,12 +787,10 @@ for today？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Why did you say that all of a
 sudden？</Dialog>
-          <Dialog>It's the long awaited date,
-but... Don't you think you
-should be more concerned about
-your girlfriend？</Dialog>
-          <Dialog>...Sorry. I'm probably too
-insensitive.</Dialog>
+          <Dialog>This is our precious date...
+Don't you think you could
+consider me a bit more？</Dialog>
+          <Dialog>...Sorry. Was I insensitive？</Dialog>
           <Dialog>You should reflect on this,
 okay？ Bye.</Dialog>
         </Dialogs>
@@ -853,16 +846,15 @@ okay？ Bye.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Geez... This is the long
-awaited date, but...</Dialog>
+          <Dialog>Geez... And this was our
+precious date.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Why did you say that all of a
 sudden？</Dialog>
           <Dialog>The mood is very important,
 you know？ I'm a girl, after
 all.</Dialog>
-          <Dialog>...Sorry. I'm probably too
-insensitive.</Dialog>
+          <Dialog>...Sorry. Was I insensitive？</Dialog>
           <Dialog>Yeah, a little too
 insensitive. So, let's call it
 a day for today. Reflect on
@@ -925,16 +917,14 @@ okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Geez... This is the long
-awaited date, but it turns out
-to be such a waste of time.</Dialog>
+          <Dialog>Geez... This was our precious
+date, and now it's ruined.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Why did you say that all of a
 sudden？</Dialog>
-          <Dialog>Maybe it's my fault. I am
-older than you, so I should
-take the lead... I just... I
-just...</Dialog>
+          <Dialog>Maybe it was me. I'm older, so
+I should take the lead. Right,
+it's me, it's me...</Dialog>
           <Dialog>You shouldn't worry too much,
 ▲姉ヶ崎＊▲...</Dialog>
           <Dialog>...I'm going home. I'm going
@@ -1004,16 +994,14 @@ blooming？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Why did you say that all of a
 sudden？</Dialog>
-          <Dialog>Or if you went to the beach
-and were forbidden from
-swimming, or went skiing but
-there was no snow. How would
-you feel？</Dialog>
-          <Dialog>Why...？</Dialog>
-          <Dialog>The answer is this is exactly
-how I feel right now. I don't
-know if I still have any hope.
-I'm going home now.</Dialog>
+          <Dialog>And a beach with no swimming,
+chestnuts all picked already,
+a ski trip with no snow. How
+do you feel？</Dialog>
+          <Dialog>How...？</Dialog>
+          <Dialog>Your answer is how I feel now.
+Maybe next time will be
+better？ Well, I'm going home.</Dialog>
           <Dialog>Wait...</Dialog>
         </Dialogs>
       </SDL2>
@@ -1072,9 +1060,9 @@ I'm going home now.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hmm, at a time like this, what
-shall I do？ This is such a
-difficult situation.</Dialog>
+          <Dialog>Hmm, what should I do at times
+like this... Be strict after
+all？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Why did you say that all of a
 sudden？</Dialog>
@@ -1085,10 +1073,10 @@ like that are very important,
 you know？</Dialog>
           <Dialog>Sorry, I must be very
 insensitive.</Dialog>
-          <Dialog>Yes, that's why I'm calling it
-a day. Next time, you must
-make this old woman feel
-satisfied, okay？</Dialog>
+          <Dialog>Yeah. So today's date ends
+here. Next time, make sure
+your big sister has a good
+time, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1142,20 +1130,16 @@ satisfied, okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, is it because I'm older
-than you that you still can't
-get used to this？</Dialog>
+          <Dialog>Hey... Is it because I'm older
+that you don't feel that way？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Why did you say that all of a
 sudden？</Dialog>
-          <Dialog>...Sorry, let's call it a
-day... I guess it's okay,
-right？</Dialog>
-          <Dialog>Could it be that I'm being
-insensitive？</Dialog>
-          <Dialog>No, don't worry... Since I'm
-older than you, things like
-this can't be helped.</Dialog>
+          <Dialog>...Sorry. Can we end today's
+date here？</Dialog>
+          <Dialog>Was I being insensitive？</Dialog>
+          <Dialog>No, it's fine... It's because
+I'm older, isn't it.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1213,12 +1197,12 @@ this can't be helped.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Why did you say that all of a
 sudden？</Dialog>
-          <Dialog>I'm not in the mood for a
-date... Don't you feel bored
-too？</Dialog>
-          <Dialog>That's...</Dialog>
-          <Dialog>It's okay. I'm really not in
-the mood... Bye.</Dialog>
+          <Dialog>This doesn't feel like a
+date... You're bored, too,
+aren't you？</Dialog>
+          <Dialog>That's not...</Dialog>
+          <Dialog>It's okay. Either way, I'm
+just not feeling it... Bye.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1272,17 +1256,17 @@ the mood... Bye.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, do you feel bored？</Dialog>
+          <Dialog>Hey... is this boring？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Eh？ Why did you ask this all
 of a sudden？</Dialog>
-          <Dialog>Maybe I'm not good enough to
-make a younger guy feel
-satisfied, huh...？</Dialog>
-          <Dialog>That's not what I meant...</Dialog>
-          <Dialog>It's okay. Sorry to say
-something like that. I'm going
-home for today. Bye.</Dialog>
+          <Dialog>Maybe I don't lead well
+enough. I can't even keep a
+younger guy happy...</Dialog>
+          <Dialog>I didn't mean...</Dialog>
+          <Dialog>It's okay. Sorry for spoiling
+the mood. I'm going home now,
+bye.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
