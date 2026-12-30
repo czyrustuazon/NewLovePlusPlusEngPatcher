@@ -120,9 +120,9 @@ def test_upgrade_title_mgr_release_guards():
     assert sp._upgrade_title_mgr_release(data) is False
 
 
-def test_apply_finishes_a_skip_without_open_warn():
+def test_apply_restores_one_old_scene_site():
     data = _patched()
-    data[sp.ADDR_OPEN_WARN : sp.ADDR_OPEN_WARN + 4] = sp.VANILLA_OPEN_WARN
+    data[sp.ADDR_TYPE2_1E5 : sp.ADDR_TYPE2_1E5 + 4] = sp.OLD_TYPE2_1E5
     assert sp.apply_patch(data) is True
     assert sp.is_patched(data)
 

@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+
+import pytest
+
 from conftest import SRC, load_module
 
 sp = load_module("patch_spotpass_skip", SRC / "patch_spotpass_skip.py")
@@ -20,9 +24,6 @@ def _blob(moveq: bytes, jt: bytes | None = None, nops: bool | None = None) -> by
     for site in sp.DIALOG_SITES:
         data[site : site + 4] = sp.NOP if nops else sp._bl_to_dialog(site)
     popup = nops
-    data[sp.ADDR_NODATA_BL : sp.ADDR_NODATA_BL + 4] = (
-        sp.NOP if popup else sp._bl_to_syspopup()
-    )
     data[sp.ADDR_NODATA2_BEQ : sp.ADDR_NODATA2_BEQ + 4] = (
         sp.PATCHED_NODATA2_BEQ if popup else sp.VANILLA_NODATA2_BEQ
     )
@@ -30,28 +31,8 @@ def _blob(moveq: bytes, jt: bytes | None = None, nops: bool | None = None) -> by
         data[site : site + 4] = sp.NOP if nops else sp._bl_to_bind(site)
     for site in sp.SHOW_SITES:
         data[site : site + 4] = sp.NOP if nops else sp._bl_to_show(site)
-    data[sp.ADDR_UI_JT0 : sp.ADDR_UI_JT0 + 4] = sp.VANILLA_UI_JT0
-    data[sp.ADDR_STATE0 : sp.ADDR_STATE0 + sp.STATE0_LEN] = (
-        sp.PATCHED_STATE0 if nops else sp.VANILLA_STATE0
-    )
-    data[sp.ADDR_OPEN_WARN : sp.ADDR_OPEN_WARN + 4] = (
-        sp.PATCHED_OPEN_WARN if nops else sp.VANILLA_OPEN_WARN
-    )
-    data[sp.ADDR_STATE4_SHOW : sp.ADDR_STATE4_SHOW + 4] = (
-        sp.PATCHED_STATE4_SHOW if nops else sp.VANILLA_STATE4_SHOW
-    )
-    data[sp.ADDR_EBE_START : sp.ADDR_EBE_START + 4] = (
-        sp.NOP if nops else sp.VANILLA_EBE_START
-    )
-    data[sp.ADDR_EBE_ST1 : sp.ADDR_EBE_ST1 + 4] = (
-        sp.PATCHED_EBE_STATE if nops else sp.VANILLA_EBE_ST1
-    )
-    data[sp.ADDR_EBE_ST4 : sp.ADDR_EBE_ST4 + 4] = (
-        sp.PATCHED_EBE_STATE if nops else sp.VANILLA_EBE_ST4
-    )
-    data[sp.ADDR_EBE_ST3 : sp.ADDR_EBE_ST3 + 4] = (
-        sp.PATCHED_EBE_STATE if nops else sp.VANILLA_EBE_ST3
-    )
+    for at, vanilla, _old in sp.restored_sites():
+        data[at : at + len(vanilla)] = vanilla
     data[sp.ADDR_TITLE_FAIL_BEQ : sp.ADDR_TITLE_FAIL_BEQ + 4] = (
         sp.PATCHED_TITLE_FAIL_BEQ if nops else sp.VANILLA_TITLE_FAIL_BEQ
     )
@@ -61,16 +42,6 @@ def _blob(moveq: bytes, jt: bytes | None = None, nops: bool | None = None) -> by
     data[sp.ADDR_TITLE_D201 : sp.ADDR_TITLE_D201 + 4] = (
         sp.PATCHED_TITLE_D201 if nops else sp.VANILLA_TITLE_D201
     )
-    data[sp.ADDR_EE9_JT6 : sp.ADDR_EE9_JT6 + 4] = (
-        sp.PATCHED_EE9_JT6 if nops else sp.VANILLA_EE9_JT6
-    )
-    data[sp.ADDR_EE9_ST6 : sp.ADDR_EE9_ST6 + 4] = (
-        sp.PATCHED_EE9_ST6 if nops else sp.VANILLA_EE9_ST6
-    )
-    for site in sp.WAIT_SITES:
-        data[site : site + sp.WAIT_LEN] = (
-            sp._wait_patched_bytes(site) if nops else sp._wait_vanilla_bytes(site)
-        )
     for site in sp.SHOW_APPLY_SITES:
         data[site : site + 4] = (
             sp.NOP if nops else sp._bl_to_apply_show(site)
@@ -159,18 +130,11 @@ def _blob(moveq: bytes, jt: bytes | None = None, nops: bool | None = None) -> by
     )
     data[sp.ADDR_TITLE_CMP_MAX : sp.ADDR_TITLE_CMP_MAX + 4] = sp.VANILLA_TITLE_CMP_MAX
     data[sp.ADDR_TITLE_OOR : sp.ADDR_TITLE_OOR + 4] = sp.VANILLA_TITLE_OOR
-    data[sp.ADDR_TYPE2_1E5 : sp.ADDR_TYPE2_1E5 + 4] = (
-        sp.PATCHED_TYPE2_1E5 if nops else sp.VANILLA_TYPE2_1E5
-    )
     data[sp.ADDR_TITLE_MSGID : sp.ADDR_TITLE_MSGID + 4] = sp.VANILLA_TITLE_MSGID
     for slot in sp.TITLE_JT_SLOTS:
         off = sp._title_jt_off(slot)
         data[off : off + 4] = (
             sp.PATCHED_TITLE_JT_VA if nops else sp.VANILLA_TITLE_JT[slot]
-        )
-    for site in sp.SHOW_APPLY_TAILS:
-        data[site : site + 4] = (
-            sp.PATCHED_BX_LR if nops else sp._b_to_apply_show(site)
         )
     data[sp.FUN_APPLY_SHOW : sp.FUN_APPLY_SHOW + 4] = sp.VANILLA_SHOW_FN
     data[sp.FUN_APPLY_WAIT_OV : sp.FUN_APPLY_WAIT_OV + 8] = sp.VANILLA_WAIT_OV_FN
@@ -189,26 +153,14 @@ def test_spotpass_skip_rewrites_error_imm():
     assert data[sp.ADDR_JT0 : sp.ADDR_JT0 + 4] == sp.PATCHED_JT0
     assert data[sp.DIALOG_SITES[0] : sp.DIALOG_SITES[0] + 4] == sp.NOP
     assert data[sp.DIALOG_SITES[-1] : sp.DIALOG_SITES[-1] + 4] == sp.NOP
-    assert data[sp.ADDR_NODATA_BL : sp.ADDR_NODATA_BL + 4] == sp.NOP
     assert data[sp.ADDR_NODATA2_BEQ : sp.ADDR_NODATA2_BEQ + 4] == sp.PATCHED_NODATA2_BEQ
     assert data[sp.BIND_SITES[0] : sp.BIND_SITES[0] + 4] == sp.NOP
     assert data[sp.SHOW_SITES[0] : sp.SHOW_SITES[0] + 4] == sp.NOP
-    assert data[sp.ADDR_UI_JT0 : sp.ADDR_UI_JT0 + 4] == sp.VANILLA_UI_JT0
-    assert data[sp.ADDR_STATE0 : sp.ADDR_STATE0 + sp.STATE0_LEN] == sp.PATCHED_STATE0
-    assert data[sp.ADDR_OPEN_WARN : sp.ADDR_OPEN_WARN + 4] == sp.PATCHED_OPEN_WARN
-    assert data[sp.ADDR_STATE4_SHOW : sp.ADDR_STATE4_SHOW + 4] == sp.PATCHED_STATE4_SHOW
-    assert data[sp.ADDR_EBE_START : sp.ADDR_EBE_START + 4] == sp.NOP
-    assert data[sp.ADDR_EBE_ST1 : sp.ADDR_EBE_ST1 + 4] == sp.PATCHED_EBE_STATE
-    assert data[sp.ADDR_EBE_ST4 : sp.ADDR_EBE_ST4 + 4] == sp.PATCHED_EBE_STATE
-    assert data[sp.ADDR_EBE_ST3 : sp.ADDR_EBE_ST3 + 4] == sp.PATCHED_EBE_STATE
+    for at, vanilla, _old in sp.restored_sites():
+        assert data[at : at + len(vanilla)] == vanilla
     assert data[sp.ADDR_TITLE_FAIL_BEQ : sp.ADDR_TITLE_FAIL_BEQ + 4] == sp.PATCHED_TITLE_FAIL_BEQ
     assert data[sp.ADDR_TITLE_FAIL_STORES : sp.ADDR_TITLE_FAIL_STORES + 4] == sp.PATCHED_TITLE_FAIL_STORES
     assert data[sp.ADDR_TITLE_D201 : sp.ADDR_TITLE_D201 + 4] == sp.PATCHED_TITLE_D201
-    assert data[sp.ADDR_EE9_JT6 : sp.ADDR_EE9_JT6 + 4] == sp.PATCHED_EE9_JT6
-    assert data[sp.ADDR_EE9_ST6 : sp.ADDR_EE9_ST6 + 4] == sp.PATCHED_EE9_ST6
-    assert data[sp.WAIT_SITES[0] : sp.WAIT_SITES[0] + sp.WAIT_LEN] == sp._wait_patched_bytes(
-        sp.WAIT_SITES[0]
-    )
     assert data[sp.SHOW_APPLY_SITES[0] : sp.SHOW_APPLY_SITES[0] + 4] == sp.NOP
     assert data[sp.ADDR_14ED_TO_APPLY[0] : sp.ADDR_14ED_TO_APPLY[0] + 4] == (
         sp.PATCHED_14ED_NAMECARD
@@ -239,7 +191,6 @@ def test_spotpass_skip_rewrites_error_imm():
     assert data[sp.ADDR_TITLE_ST1_SHOW : sp.ADDR_TITLE_ST1_SHOW + 4] == sp.VANILLA_TITLE_ST1_SHOW
     assert data[sp.FUN_APPLY_SHOW : sp.FUN_APPLY_SHOW + 4] == sp.VANILLA_SHOW_FN
     assert data[sp.ADDR_TITLE_STUB : sp.ADDR_TITLE_STUB + sp.TITLE_STUB_LEN] == sp.PATCHED_TITLE_STUB
-    assert data[sp.SHOW_APPLY_TAILS[0] : sp.SHOW_APPLY_TAILS[0] + 4] == sp.PATCHED_BX_LR
     assert data[sp.ADDR_14ED_ST1_DATA : sp.ADDR_14ED_ST1_DATA + 4] == sp.VANILLA_14ED_ST1_DATA
     assert sp.is_patched(data)
     assert sp.apply_patch(data) is False
@@ -341,18 +292,15 @@ def test_spotpass_skip_restores_edit_message_notice():
 
 def test_spotpass_skip_upgrades_old_manager_only_patch():
     data = _blob(sp.PATCHED_MOVEQ)
-    data[sp.ADDR_NODATA_BL : sp.ADDR_NODATA_BL + 4] = sp._bl_to_syspopup()
     data[sp.ADDR_NODATA2_BEQ : sp.ADDR_NODATA2_BEQ + 4] = sp.VANILLA_NODATA2_BEQ
     for site in sp.BIND_SITES:
         data[site : site + 4] = sp._bl_to_bind(site)
     for site in sp.SHOW_SITES:
         data[site : site + 4] = sp._bl_to_show(site)
     data[sp.ADDR_UI_JT0 : sp.ADDR_UI_JT0 + 4] = sp.OLD_DISMISS_UI_JT0
-    data[sp.ADDR_STATE0 : sp.ADDR_STATE0 + sp.STATE0_LEN] = sp.VANILLA_STATE0
     assert not sp.is_vanilla(data)
     assert not sp.is_patched(data)
     assert sp.apply_patch(data) is True
-    assert data[sp.ADDR_NODATA_BL : sp.ADDR_NODATA_BL + 4] == sp.NOP
     assert data[sp.BIND_SITES[0] : sp.BIND_SITES[0] + 4] == sp.NOP
     assert data[sp.SHOW_SITES[0] : sp.SHOW_SITES[0] + 4] == sp.NOP
     assert sp.is_patched(data)
@@ -376,23 +324,65 @@ def test_spotpass_skip_upgrades_binds_without_show():
     for site in sp.SHOW_SITES:
         data[site : site + 4] = sp._bl_to_show(site)
     data[sp.ADDR_UI_JT0 : sp.ADDR_UI_JT0 + 4] = sp.OLD_DISMISS_UI_JT0
-    data[sp.ADDR_STATE0 : sp.ADDR_STATE0 + sp.STATE0_LEN] = sp.VANILLA_STATE0
     assert not sp.is_patched(data)
     assert sp.apply_patch(data) is True
     assert data[sp.SHOW_SITES[0] : sp.SHOW_SITES[0] + 4] == sp.NOP
-    assert data[sp.ADDR_STATE0 : sp.ADDR_STATE0 + sp.STATE0_LEN] == sp.PATCHED_STATE0
-    assert sp.is_patched(data)
-
-
-def test_spotpass_skip_upgrades_show_without_ui_jt():
-    data = _blob(sp.PATCHED_MOVEQ)
-    data[sp.ADDR_STATE0 : sp.ADDR_STATE0 + sp.STATE0_LEN] = sp.VANILLA_STATE0
-    data[sp.ADDR_UI_JT0 : sp.ADDR_UI_JT0 + 4] = sp.OLD_DISMISS_UI_JT0
-    assert not sp.is_patched(data)
-    assert sp.apply_patch(data) is True
-    assert data[sp.ADDR_STATE0 : sp.ADDR_STATE0 + sp.STATE0_LEN] == sp.PATCHED_STATE0
     assert data[sp.ADDR_UI_JT0 : sp.ADDR_UI_JT0 + 4] == sp.VANILLA_UI_JT0
     assert sp.is_patched(data)
+
+
+def _old_scenes(data: bytearray, monkeypatch) -> None:
+    """Write what older versions put in Introduction and read-together."""
+    for at, vanilla, old in sp.restored_sites():
+        if at != sp.ADDR_UI_JT0:  # the last shipped version left the table alone
+            assert len(old) == len(vanilla)
+            data[at : at + len(old)] = old
+    lo, hi = sp.OPEN_WARN_BODY
+    monkeypatch.setattr(
+        sp, "OPEN_WARN_BODY_SHA256", hashlib.sha256(bytes(data[lo:hi])).hexdigest()
+    )
+
+
+def test_introduction_and_read_together_stay_vanilla():
+    """Both were taken for SpotPass UI; the rewrite froze them for good."""
+    sites = {at for at, _van, _old in sp.restored_sites()}
+    assert sp.ADDR_TYPE2_1E5 in sites
+    assert set(sp.WAIT_SITES) | set(sp.INTRO_APPLY_TAILS) <= sites
+    # No patched site list reaches into the Introduction class.
+    for site in (*sp.BIND_SITES, *sp.SHOW_SITES, *sp.SHOW_APPLY_SITES):
+        assert not 0xE9000 <= site < 0xEFB08
+    before = _blob(sp.VANILLA_MOVEQ)
+    data = bytearray(before)
+    assert sp.apply_patch(data) is True
+    assert data[0xE9000:0xEFB08] == before[0xE9000:0xEFB08]
+    assert data[0x4B0000:0x4B4000] == before[0x4B0000:0x4B4000]
+
+
+def test_spotpass_skip_restores_scenes_an_older_build_rewrote(monkeypatch):
+    data = _blob(sp.PATCHED_MOVEQ)
+    want = bytes(data)
+    _old_scenes(data, monkeypatch)
+    assert not sp.is_patched(data)
+    assert sp.apply_patch(data) is True
+    assert data == want
+    assert sp.apply_patch(data) is False
+
+
+def test_spotpass_skip_wants_a_rebuild_when_the_old_caves_are_there(monkeypatch):
+    data = _blob(sp.PATCHED_MOVEQ)
+    _old_scenes(data, monkeypatch)
+    data[sp.OPEN_WARN_BODY[0]] ^= 0xFF
+    before = bytes(data)
+    with pytest.raises(ValueError, match="rebuild code.bin from vanilla"):
+        sp.apply_patch(data)
+    assert data == before
+
+
+def test_spotpass_skip_rejects_unknown_scene_bytes():
+    data = _blob(sp.VANILLA_MOVEQ)
+    data[sp.ADDR_TYPE2_1E5] ^= 0xFF
+    with pytest.raises(ValueError, match="unexpected bytes @0x4b2634"):
+        sp.apply_patch(data)
 
 
 def test_spotpass_skip_revert_restores_vanilla():
@@ -403,7 +393,6 @@ def test_spotpass_skip_revert_restores_vanilla():
     assert data[sp.DIALOG_SITES[0] : sp.DIALOG_SITES[0] + 4] == sp._bl_to_dialog(
         sp.DIALOG_SITES[0]
     )
-    assert data[sp.ADDR_NODATA_BL : sp.ADDR_NODATA_BL + 4] == sp._bl_to_syspopup()
     assert data[sp.ADDR_NODATA2_BEQ : sp.ADDR_NODATA2_BEQ + 4] == sp.VANILLA_NODATA2_BEQ
     assert data[sp.BIND_SITES[0] : sp.BIND_SITES[0] + 4] == sp._bl_to_bind(
         sp.BIND_SITES[0]
@@ -411,34 +400,16 @@ def test_spotpass_skip_revert_restores_vanilla():
     assert data[sp.SHOW_SITES[0] : sp.SHOW_SITES[0] + 4] == sp._bl_to_show(
         sp.SHOW_SITES[0]
     )
-    assert data[sp.ADDR_UI_JT0 : sp.ADDR_UI_JT0 + 4] == sp.VANILLA_UI_JT0
-    assert data[sp.ADDR_STATE0 : sp.ADDR_STATE0 + sp.STATE0_LEN] == sp.VANILLA_STATE0
-    assert data[sp.ADDR_OPEN_WARN : sp.ADDR_OPEN_WARN + 4] == sp.VANILLA_OPEN_WARN
-    assert data[sp.ADDR_STATE4_SHOW : sp.ADDR_STATE4_SHOW + 4] == sp.VANILLA_STATE4_SHOW
-    assert data[sp.ADDR_EBE_START : sp.ADDR_EBE_START + 4] == sp.VANILLA_EBE_START
     assert data[sp.ADDR_TITLE_D201 : sp.ADDR_TITLE_D201 + 4] == sp.VANILLA_TITLE_D201
-    assert data[sp.ADDR_EE9_JT6 : sp.ADDR_EE9_JT6 + 4] == sp.VANILLA_EE9_JT6
-    assert data[sp.WAIT_SITES[0] : sp.WAIT_SITES[0] + sp.WAIT_LEN] == sp._wait_vanilla_bytes(
-        sp.WAIT_SITES[0]
-    )
     assert data[sp.ADDR_TITLE_STUB : sp.ADDR_TITLE_STUB + sp.TITLE_STUB_LEN] == sp.VANILLA_TITLE_STUB
     assert sp.revert_patch(data) is False
 
 
 def test_spotpass_skip_upgrades_hide_without_ui2():
     data = _blob(sp.PATCHED_MOVEQ)
-    data[sp.ADDR_STATE4_SHOW : sp.ADDR_STATE4_SHOW + 4] = sp.VANILLA_STATE4_SHOW
-    data[sp.ADDR_EBE_START : sp.ADDR_EBE_START + 4] = sp.VANILLA_EBE_START
-    data[sp.ADDR_EBE_ST1 : sp.ADDR_EBE_ST1 + 4] = sp.VANILLA_EBE_ST1
-    data[sp.ADDR_EBE_ST4 : sp.ADDR_EBE_ST4 + 4] = sp.VANILLA_EBE_ST4
-    data[sp.ADDR_EBE_ST3 : sp.ADDR_EBE_ST3 + 4] = sp.VANILLA_EBE_ST3
     data[sp.ADDR_TITLE_FAIL_BEQ : sp.ADDR_TITLE_FAIL_BEQ + 4] = sp.VANILLA_TITLE_FAIL_BEQ
     data[sp.ADDR_TITLE_FAIL_STORES : sp.ADDR_TITLE_FAIL_STORES + 4] = sp.VANILLA_TITLE_FAIL_STORES
     data[sp.ADDR_TITLE_D201 : sp.ADDR_TITLE_D201 + 4] = sp.VANILLA_TITLE_D201
-    data[sp.ADDR_EE9_JT6 : sp.ADDR_EE9_JT6 + 4] = sp.VANILLA_EE9_JT6
-    data[sp.ADDR_EE9_ST6 : sp.ADDR_EE9_ST6 + 4] = sp.VANILLA_EE9_ST6
-    for site in sp.WAIT_SITES:
-        data[site : site + sp.WAIT_LEN] = sp._wait_vanilla_bytes(site)
     for site in sp.SHOW_APPLY_SITES:
         data[site : site + 4] = sp._bl_to_apply_show(site)
     for site in sp.ADDR_14ED_TO_APPLY:
@@ -482,13 +453,10 @@ def test_spotpass_skip_upgrades_hide_without_ui2():
     )
     data[sp.ADDR_TITLE_CMP_MAX : sp.ADDR_TITLE_CMP_MAX + 4] = sp.VANILLA_TITLE_CMP_MAX
     data[sp.ADDR_TITLE_OOR : sp.ADDR_TITLE_OOR + 4] = sp.VANILLA_TITLE_OOR
-    data[sp.ADDR_TYPE2_1E5 : sp.ADDR_TYPE2_1E5 + 4] = sp.VANILLA_TYPE2_1E5
     data[sp.ADDR_TITLE_MSGID : sp.ADDR_TITLE_MSGID + 4] = sp.VANILLA_TITLE_MSGID
     for slot in sp.TITLE_JT_SLOTS:
         off = sp._title_jt_off(slot)
         data[off : off + 4] = sp.VANILLA_TITLE_JT[slot]
-    for site in sp.SHOW_APPLY_TAILS:
-        data[site : site + 4] = sp._b_to_apply_show(site)
     data[sp.FUN_APPLY_SHOW : sp.FUN_APPLY_SHOW + 4] = sp.VANILLA_SHOW_FN
     data[sp.FUN_APPLY_WAIT_OV : sp.FUN_APPLY_WAIT_OV + 8] = sp.VANILLA_WAIT_OV_FN
     data[sp.FUN_APPLY_WAIT : sp.FUN_APPLY_WAIT + sp.WAIT_APPLY_HEAD_LEN] = (
@@ -496,16 +464,7 @@ def test_spotpass_skip_upgrades_hide_without_ui2():
     )
     assert not sp.is_patched(data)
     assert sp.apply_patch(data) is True
-    assert data[sp.ADDR_STATE4_SHOW : sp.ADDR_STATE4_SHOW + 4] == sp.PATCHED_STATE4_SHOW
-    assert data[sp.ADDR_EBE_START : sp.ADDR_EBE_START + 4] == sp.NOP
-    assert data[sp.ADDR_EBE_ST1 : sp.ADDR_EBE_ST1 + 4] == sp.PATCHED_EBE_STATE
-    assert data[sp.ADDR_EBE_ST4 : sp.ADDR_EBE_ST4 + 4] == sp.PATCHED_EBE_STATE
     assert data[sp.ADDR_TITLE_D201 : sp.ADDR_TITLE_D201 + 4] == sp.PATCHED_TITLE_D201
-    assert data[sp.ADDR_EE9_JT6 : sp.ADDR_EE9_JT6 + 4] == sp.PATCHED_EE9_JT6
-    assert data[sp.ADDR_EE9_ST6 : sp.ADDR_EE9_ST6 + 4] == sp.PATCHED_EE9_ST6
-    assert data[sp.WAIT_SITES[0] : sp.WAIT_SITES[0] + sp.WAIT_LEN] == sp._wait_patched_bytes(
-        sp.WAIT_SITES[0]
-    )
     assert data[sp.SHOW_APPLY_SITES[-1] : sp.SHOW_APPLY_SITES[-1] + 4] == sp.NOP
     assert data[sp.ADDR_14ED_TO_APPLY[0] : sp.ADDR_14ED_TO_APPLY[0] + 4] == (
         sp.PATCHED_14ED_NAMECARD
@@ -548,7 +507,6 @@ def test_spotpass_skip_upgrades_hide_without_ui2():
         sp.PATCHED_TITLE_ST8_LOCK
     )
     assert data[sp.ADDR_TITLE_ST8_SLEEP : sp.ADDR_TITLE_ST8_SLEEP + 4] == sp.NOP
-    assert data[sp.SHOW_APPLY_TAILS[0] : sp.SHOW_APPLY_TAILS[0] + 4] == sp.PATCHED_BX_LR
     assert sp.is_patched(data)
 
 

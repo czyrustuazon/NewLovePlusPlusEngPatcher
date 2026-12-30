@@ -45,8 +45,8 @@ Stale state: the hub-enter path of the same tick (``str r8, [r4, #0x58]`` @
 ``0x002C5FB0``, r8 = 0) also clears the cell, so a box torn down without
 closing (soft reset back to the title) cannot leave the Main Menu locked.
 
-Room: the tap, press tracking and enter hook sit in the rest of
-``FUN_000EA964``'s dead body (``patch_spotpass_skip`` stubs its entry;
+Room: the tap, press tracking and enter hook sit in the next part of
+``FUN_00608CAC``'s dead body (``patch_spotpass_embed`` stubs its caller;
 ``patch_camera_defaults_reset`` has the first part). Opening and polling the
 boxes and the touch-down guard sit in the dead body of ``CecCheckEula`` (``0x00632534``),
 which ``patch_eula_agreed`` stubs to ``mov r0, #0; bx lr``.
@@ -72,10 +72,10 @@ from patch_eula_agreed import SITES as EULA_SITES
 
 NOP = bytes.fromhex("00f020e3")
 
-# Rest of FUN_000EA964's dead body, after the camera cave.
-CAVE_A_START = CAMERA_CAVE_END  # 0x000EAA60
-CAVE_A_END = 0x000EAB80
-CAVE_A_VANILLA_SHA256 = "b09c0e77b16c0dbe905966dae25d450f1a7a9f9b9da9c2b698f439785c6a1017"
+# FUN_00608CAC's dead body, after the camera cave.
+CAVE_A_START = CAMERA_CAVE_END  # 0x00608DA4
+CAVE_A_END = 0x00608EC4
+CAVE_A_VANILLA_SHA256 = "9f06d509cbc8b3b39e6cf88166bcc8a4f01ae18e5f8c58e0bbebb612136d65d5"
 # CecCheckEula after its two-word stub, up to the end of its literal pool.
 CEC_STUB = 0x00632534
 CEC_STUB_PATCHED = next(p for s, _v, p, _l in EULA_SITES if s == CEC_STUB)
@@ -451,14 +451,12 @@ def apply_patch(data: bytearray) -> bool:
     if is_patched(data):
         print(f"[engpatch-info] already applied @{CAVE_A_START:#x} / {CAVE_B_START:#x}")
         return False
-    if data[ADDR_STUB : ADDR_STUB + 4] != STUB_PATCHED:
-        raise ValueError(f"{ADDR_STUB:#x} is not bx lr; apply patch_spotpass_skip first")
+    if data[ADDR_STUB : ADDR_STUB + len(STUB_PATCHED)] != STUB_PATCHED:
+        raise ValueError(f"{ADDR_STUB:#x} is not stubbed; apply patch_spotpass_embed first")
     if data[CEC_STUB : CEC_STUB + len(CEC_STUB_PATCHED)] != CEC_STUB_PATCHED:
         raise ValueError(f"{CEC_STUB:#x} is not the CecCheckEula stub; apply patch_eula_agreed first")
-    body_a = bytes(data[CAVE_A_START:CAVE_A_END])
-    # The camera cave used to NOP-pad the whole dead body, this range included.
-    if hashlib.sha256(body_a).hexdigest() != CAVE_A_VANILLA_SHA256 and body_a != NOP * (len(body_a) // 4):
-        raise ValueError(f"dead body @{CAVE_A_START:#x} is neither vanilla nor NOP padding")
+    if hashlib.sha256(bytes(data[CAVE_A_START:CAVE_A_END])).hexdigest() != CAVE_A_VANILLA_SHA256:
+        raise ValueError(f"dead body @{CAVE_A_START:#x} is not vanilla")
     if hashlib.sha256(bytes(data[CAVE_B_START:CAVE_B_END])).hexdigest() != CAVE_B_VANILLA_SHA256:
         raise ValueError(f"CecCheckEula body @{CAVE_B_START:#x} is not vanilla")
     for addr, vanilla in (
