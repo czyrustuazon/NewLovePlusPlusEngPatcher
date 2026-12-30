@@ -291,23 +291,20 @@
           <Dialog>Hey, for example... If I want
 to change my image, what would
 suit me？</Dialog>
-          <Dialog>Do you mean by changing your
-clothing styles？ Well...</Dialog>
+          <Dialog>Clothes？ Hmm, let me see...</Dialog>
           <Dialog>Simple clothes</Dialog>
           <Dialog>The cute style</Dialog>
-          <Dialog>▲姉ヶ崎＊▲,
-neat！</Dialog>
+          <Dialog>Neat, that's so you！</Dialog>
           <Dialog>Try something different...</Dialog>
-          <Dialog>Current clothes are good.</Dialog>
-          <Dialog>Occasionally, I think trying
-some casual clothes would be
-nice.</Dialog>
+          <Dialog>Stay just as you are</Dialog>
+          <Dialog>Maybe a simpler, lighter look
+would be nice once in a while.</Dialog>
           <Dialog>Really？ Isn't that too much
 of a change？</Dialog>
           <Dialog>No, I don't think it's too
 much. Why don't you try it？</Dialog>
-          <Dialog>Hmm, well... Hehe. Maybe I
-should take the challenge.</Dialog>
+          <Dialog>Hmm, well... Hehe. Maybe I'll
+be a little adventurous？</Dialog>
           <Dialog>(Yeah. I'm looking forward to
 it.)</Dialog>
           <Dialog>The cute style would suit you,
@@ -316,24 +313,20 @@ I think.</Dialog>
 or laces？</Dialog>
           <Dialog>Yeah, I think something like
 that will really suit you.</Dialog>
-          <Dialog>But, I'm older than you. Will
-it be okay if I wear something
-cute？</Dialog>
-          <Dialog>Hmm？ It'll be okay.</Dialog>
-          <Dialog>I see. Okay.</Dialog>
+          <Dialog>But people tend to think I'm
+older than I am... so that
+kind of thing is...</Dialog>
+          <Dialog>Really？ I think it'd work.</Dialog>
+          <Dialog>I see... Hmm.</Dialog>
           <Dialog>I think something neat will
 suit you best.</Dialog>
-          <Dialog>Do you think it will suit my
-image？</Dialog>
-          <Dialog>Yeah, that's what I think.
-Don't you think it'll suit
-you？</Dialog>
-          <Dialog>Hmm, I don't really think
-it'll suit me...</Dialog>
-          <Dialog>▲姉ヶ崎＊▲,
-I think you're a beautiful
-woman, so the neat style suits
-you.</Dialog>
+          <Dialog>Is that how I come across？</Dialog>
+          <Dialog>Yeah, to me it is. You don't
+think so yourself？</Dialog>
+          <Dialog>Hmm, I'm not so sure
+myself...</Dialog>
+          <Dialog>▲姉ヶ崎＊▲, you strike me as
+a neat and elegant beauty.</Dialog>
           <Dialog>Geez... What are you saying？</Dialog>
           <Dialog>Occasionally, you should try
 something different... That
@@ -354,21 +347,20 @@ them？</Dialog>
 them. And you're so pretty,
 ▲姉ヶ崎＊▲,
 so you'll look good with them.</Dialog>
-          <Dialog>Geez... You're getting ahead
-of yourself again. If that's
-what you want, I'll probably
-wear them.</Dialog>
+          <Dialog>Geez... You and your flattery.
+Keep saying things like that
+and I might just do it.</Dialog>
           <Dialog>(That's what I wished for！)</Dialog>
           <Dialog>Hmm, sorry.
 I can't think of anything
 else. I think the current
 ▲姉ヶ崎＊▲
 already looks good.</Dialog>
-          <Dialog>Geez... You can just tell me
-what you like. Why did you say
-that？</Dialog>
-          <Dialog>Anyway... Okay... Hehe, I'll
-keep wearing this style.</Dialog>
+          <Dialog>Geez... You're supposed to say
+something here, even if it's
+just your own taste.</Dialog>
+          <Dialog>But... okay. Hehe. So I'm fine
+just as I am.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -654,19 +646,17 @@ keep wearing this style.</Dialog>
           <Dialog>Just for example, if I want to
 change my image, what would
 suit me？</Dialog>
-          <Dialog>Do you mean by changing your
-clothing styles？ Well...</Dialog>
+          <Dialog>Clothes？ Hmm, let me see...</Dialog>
           <Dialog>Simple clothes</Dialog>
           <Dialog>The cute style</Dialog>
-          <Dialog>▲姉ヶ崎＊▲,
-neat！</Dialog>
+          <Dialog>Neat, that's so you！</Dialog>
           <Dialog>Try something different...</Dialog>
-          <Dialog>Current clothes are good.</Dialog>
+          <Dialog>Stay just as you are</Dialog>
           <Dialog>Simple clothes would be nice.
 Like something a little
 tomboyish.</Dialog>
-          <Dialog>Hmm？ It sounds like you're
-making fun of me.</Dialog>
+          <Dialog>Hmm？ So you'd like to be
+teased by a girl like that？</Dialog>
           <Dialog>No, it just came up to my
 mind...</Dialog>
           <Dialog>Hehe. Sorry. I know. But, I
@@ -677,12 +667,13 @@ it'll surely suit you.</Dialog>
           <Dialog>Really...？ Then I'll think
 about it.</Dialog>
           <Dialog>How about the cute style？</Dialog>
-          <Dialog>Hmm...？ If I wear that style,
-aren't you gonna laugh at me？</Dialog>
-          <Dialog>I'm not going to laugh. I'm
-sure it'll suit you.</Dialog>
-          <Dialog>Ah... Is it because you hate
-it that I usually look older
+          <Dialog>How about it...？ If I wore
+that, wouldn't people laugh
+at me？</Dialog>
+          <Dialog>That's not true. I'm sure
+it'd suit you.</Dialog>
+          <Dialog>Ah... Is it that you maybe
+don't like me looking older
 than you...？</Dialog>
           <Dialog>No, no. That's not the reason.
 I just simply think that it'd
@@ -694,8 +685,8 @@ Something that makes you look
 like a lady.</Dialog>
           <Dialog>Neat style, huh...？</Dialog>
           <Dialog>What's wrong？</Dialog>
-          <Dialog>So, I usually don't look neat
-too you？</Dialog>
+          <Dialog>Hmm, so I don't normally come
+across as neat to you.</Dialog>
           <Dialog>No way. You already look neat
 and graceful, but the neat
 style clothes will emphasize
@@ -711,16 +702,16 @@ image... How about something
 more adult-like？</Dialog>
           <Dialog>Huh？ Something more
 adult-like？</Dialog>
-          <Dialog>Yeah... We have to concern
-more about the environment and
-the resources that were used
-to make clothes...</Dialog>
+          <Dialog>Hmm... not quite. An adult
+thinks of the environment,
+so less fabric, to save
+resources, you see...</Dialog>
           <Dialog>Ah, like, a shirt that shows
 some cleavage, or a skirt
 that's very short？</Dialog>
-          <Dialog>Yeah, to think about it
-academically, those are good
-choices.</Dialog>
+          <Dialog>As expected of you. Look at it
+academically, and that's where
+you end up.</Dialog>
           <Dialog>Hey, don't get ahead of
 yourself！ ...But, I'll think
 about it, academically, okay？</Dialog>
@@ -1028,22 +1019,20 @@ it's fine.</Dialog>
           <Dialog>Hey, if I want to change my
 image, which style would suit
 me？</Dialog>
-          <Dialog>Do you mean by changing your
-clothing styles？ Well...</Dialog>
+          <Dialog>Clothes？ Hmm, let me see...</Dialog>
           <Dialog>Simple clothes</Dialog>
           <Dialog>The cute style</Dialog>
-          <Dialog>▲姉ヶ崎＊▲,
-neat！</Dialog>
+          <Dialog>Neat, that's so you！</Dialog>
           <Dialog>Try something different...</Dialog>
-          <Dialog>Current clothes are good.</Dialog>
+          <Dialog>Stay just as you are</Dialog>
           <Dialog>How about something simple？
 Maybe the style that looks a
 little tomboyish.</Dialog>
-          <Dialog>Hehe. So it'll make you feel
-like you want to spoil me？</Dialog>
+          <Dialog>Hehe. Is that the kind of girl
+you'd like to be babied by？</Dialog>
           <Dialog>That's not exactly it...</Dialog>
-          <Dialog>No, never mind. To think about
-it, that might be good.</Dialog>
+          <Dialog>No, it's fine. Come to think
+of it, that could work too.</Dialog>
           <Dialog>Yeah, I'm sure it'll suit
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Hehe. Then I might give it a
@@ -1063,14 +1052,14 @@ bad. I'll consider it.</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 I think the neat style suits
 you best.</Dialog>
-          <Dialog>You mean... Something that
-looks elegant？</Dialog>
+          <Dialog>You mean a look that's all
+clean and fresh？</Dialog>
           <Dialog>Hmm, it'll make you look like
 a refined lady, I think.</Dialog>
           <Dialog>Hehe, I'm a lady？</Dialog>
-          <Dialog>Yeah, yeah. You're a lady. I
-can picture you in the formal
-tea ceremony already.</Dialog>
+          <Dialog>Yeah, yeah. The sort who gets
+told, "Milady, your tea is
+ready."</Dialog>
           <Dialog>Hehe, what is that？ But, I'll
 consider your advice. You'll
 have to escort me when I wear
@@ -1103,9 +1092,9 @@ true...)</Dialog>
           <Dialog>▲姉ヶ崎＊▲, I think you're
 best as the ▲姉ヶ崎＊▲ you
 are right now.</Dialog>
-          <Dialog>I just wanted to ask for your
-opinion... Okay, if you like
-it like this, it's fine.</Dialog>
+          <Dialog>I'd like to know your tastes,
+but... if you're happy with
+this, then it's fine.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1354,9 +1343,8 @@ hair？</Dialog>
 sleek, silky long hair.</Dialog>
           <Dialog>But my hair isn't that
 beautiful...</Dialog>
-          <Dialog>Hmm？ But your hair is silky
-and feels really nice when I
-touch.</Dialog>
+          <Dialog>Really？ It's so silky, it
+looks nice to touch.</Dialog>
           <Dialog>...Okay, thanks. Well... I'll
 try to grow it longer.</Dialog>
           <Dialog>Not too long and not too
@@ -1374,8 +1362,8 @@ like this...</Dialog>
           <Dialog>Ah, but if you have any
 preferences, let me know,
 okay？</Dialog>
-          <Dialog>I want to do the style that
-you like...</Dialog>
+          <Dialog>I'd like to suit your tastes,
+you see...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1622,14 +1610,14 @@ think...</Dialog>
           <Dialog>Hehe. I thought boys would
 like girls with long hair.
 But, you're different, huh？</Dialog>
-          <Dialog>I think you'll look innocent
-with short hair...</Dialog>
+          <Dialog>I just honestly think it'd
+suit you...</Dialog>
           <Dialog>Okay, thanks. I'll think about
 it.</Dialog>
           <Dialog>I think long hair will suit
 you.</Dialog>
-          <Dialog>But long hair will be a bit
-troublesome.</Dialog>
+          <Dialog>But if it's long, isn't it
+a bother to look at？</Dialog>
           <Dialog>Really？ If you have long
 hair, you can try different
 hairstyles. It's not bad, I
@@ -1640,9 +1628,8 @@ hair, you know？</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>Hehe. But that sounds nice.
 I'll keep it in mind.</Dialog>
-          <Dialog>Not long, nor short. Semi-long
-is the best. I think it'll
-suit you.</Dialog>
+          <Dialog>Not long, not short... I think
+semi-long would suit you best.</Dialog>
           <Dialog>Not long, nor short？</Dialog>
           <Dialog>About shoulder length would be
 nice, I think.</Dialog>
@@ -1654,8 +1641,8 @@ Hehe. Thanks. I'll think about
 it.</Dialog>
           <Dialog>Hmm, I think the current style
 looks good already.</Dialog>
-          <Dialog>Hehe, that means you like me
-the way I look right now？</Dialog>
+          <Dialog>Hehe. Does that mean I'm just
+your type as I am now？</Dialog>
           <Dialog>Yeah... I think so.</Dialog>
           <Dialog>Then I'll keep it like this.
 Hehe. Sorry for asking a weird
@@ -1887,20 +1874,20 @@ which style would you like？</Dialog>
           <Dialog>It has to be long</Dialog>
           <Dialog>Semi-long, I think</Dialog>
           <Dialog>Current length is good</Dialog>
-          <Dialog>Short hair will suit you, I
-think.</Dialog>
+          <Dialog>Short hair might suit you
+better than you'd think.</Dialog>
           <Dialog>Short？ Me？</Dialog>
           <Dialog>▲姉ヶ崎＊▲, you have a mature
 look, so a calm style like
 that should really suit you.</Dialog>
-          <Dialog>I see... But short hair will
-also make me look boyish,
-right？</Dialog>
+          <Dialog>I see... Short hair doesn't
+have to just look boyish, does
+it.</Dialog>
           <Dialog>If you're curious, why don't
 you try it？</Dialog>
-          <Dialog>Hehe, if you say so, I feel
-like I should really try it.
-...I think about it.</Dialog>
+          <Dialog>Hehe. When you put it that
+way, it sounds like I have
+to... I'll think about it.</Dialog>
           <Dialog>If you ask me... I'd pick long
 hair.</Dialog>
           <Dialog>Hehe. So you prefer long hair,
@@ -1909,25 +1896,21 @@ huh？</Dialog>
 suits you. Though isn't it
 a lot of trouble when it's
 that long？</Dialog>
-          <Dialog>I think it's the matter of
-experience.</Dialog>
-          <Dialog>Hmm？ So it needs experience,
-huh？</Dialog>
-          <Dialog>Yeah, but I think I don't have
-any problem. I can grow my
-hair long.</Dialog>
+          <Dialog>I think it's a matter of
+getting used to it.</Dialog>
+          <Dialog>Huh, so you get used to it.</Dialog>
+          <Dialog>Yeah, so I don't really mind
+letting it keep growing.</Dialog>
           <Dialog>How about semi-long？</Dialog>
           <Dialog>Something not too long and not
 too short？</Dialog>
           <Dialog>Yeah. I think it'll suit you.
 What do you think？</Dialog>
-          <Dialog>Hehe. If you like it like
-that, maybe it'd suit me.</Dialog>
-          <Dialog>Can I make a decision for
-you？</Dialog>
-          <Dialog>What should I say？ Well, I'll
-think about it. Hmm.
-Semi-long, huh...？</Dialog>
+          <Dialog>Hehe. If that's what you want,
+maybe I could go for it.</Dialog>
+          <Dialog>Do I get to decide？</Dialog>
+          <Dialog>Who knows？ But I'll think
+about it. Semi-long, huh...</Dialog>
           <Dialog>Hmm, I really can't think of
 anything else. I like your
 current hairstyle.</Dialog>
@@ -2245,8 +2228,8 @@ buying them, too.</Dialog>
           <Dialog>Are you... getting addicted to
 them？</Dialog>
           <Dialog>Yeah, maybe.</Dialog>
-          <Dialog>Geez... It's impossible for me
-if you like cough drops.</Dialog>
+          <Dialog>Geez... There's no way I can
+make cough drops.</Dialog>
           <Dialog>...？</Dialog>
           <Dialog>No, never mind. I was just
 talking to myself.</Dialog>
@@ -2259,50 +2242,44 @@ hate them at all.</Dialog>
           <Dialog>You don't hate them...？ Then
 is there any Japanese food
 that you like in particular？</Dialog>
-          <Dialog>Hmm, I just like something
-that's full of Japanese
-seasoning... It's difficult to
-choose.</Dialog>
-          <Dialog>I see... There are also
-Western style dishes that have
-Japanese seasoning, right？</Dialog>
-          <Dialog>Anyway, why do you ask me this
-question？</Dialog>
+          <Dialog>Hmm, I just like Japanese
+flavoring, so... It's hard
+to say.</Dialog>
+          <Dialog>I see... So maybe Western
+food would work too, if I
+season it Japanese style？</Dialog>
+          <Dialog>But why do you ask？</Dialog>
           <Dialog>No, I just thought that people
 have different tastes, so I
 was curious. Yeah, that's all.</Dialog>
-          <Dialog>Western food, I think. Like,
-hamburger, or omelet rice, or
-tonkatsu.</Dialog>
+          <Dialog>Western food, I guess. Like
+hamburg steak or omelet rice.</Dialog>
           <Dialog>Eh...？ Somehow, I didn't
 expect that.</Dialog>
           <Dialog>Really？ Do I look like
 someone who'd prefer Japanese
 food？</Dialog>
-          <Dialog>Yeah. But the dishes you
-mentioned are actually Western
-style Japanese food.</Dialog>
-          <Dialog>Yeah, I think I just prefer
-homemade food.</Dialog>
-          <Dialog>I see... Hamburger, omelet
-rice, and tonkatsu？ Um, these
-are okay.</Dialog>
-          <Dialog>What are okay？</Dialog>
-          <Dialog>No, I was just talking to
-myself.</Dialog>
-          <Dialog>Chinese food. I'm a bit
-surprised myself, but I often
-eat Chinese food.</Dialog>
+          <Dialog>Yeah. But even with Western
+food, you like the Japanese
+kind, huh.</Dialog>
+          <Dialog>Hmm, in that sense, it's
+home cooking, I guess.</Dialog>
+          <Dialog>I see... Hamburg steak and
+omelet rice. Yeah, that's
+totally fine.</Dialog>
+          <Dialog>Fine？ What is？</Dialog>
+          <Dialog>No, just talking to myself.</Dialog>
+          <Dialog>Chinese food. Funny, but it
+gets kind of addictive.</Dialog>
           <Dialog>Hmm？ Something like spring
 rolls or dumplings？</Dialog>
-          <Dialog>And noodles too.</Dialog>
-          <Dialog>Noodles are impossible.
-Rejected.</Dialog>
+          <Dialog>And ramen too.</Dialog>
+          <Dialog>Ramen is out. Rejected.</Dialog>
           <Dialog>Why？</Dialog>
-          <Dialog>Anyway, noodles are just
-impossible.</Dialog>
-          <Dialog>(She doesn't mean that she
-hates noodles, right？)</Dialog>
+          <Dialog>Anyway, ramen is the one
+thing that's not okay.</Dialog>
+          <Dialog>(She doesn't hate ramen or
+anything... does she？)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2511,13 +2488,14 @@ date...？</Dialog>
           <Dialog>Anywhere I can play</Dialog>
           <Dialog>Calm and quiet places where I
 can relax.</Dialog>
-          <Dialog>Um, that sounds nice. It must
-be great for our dates.</Dialog>
-          <Dialog>▲姉ヶ崎＊▲
-thinks so？</Dialog>
-          <Dialog>We can spend some private time
-together, right？</Dialog>
-          <Dialog>Um, yeah... That's right.</Dialog>
+          <Dialog>Yeah, places like that are
+nice. They feel like a date.</Dialog>
+          <Dialog>You think so too,
+▲姉ヶ崎＊▲？</Dialog>
+          <Dialog>It has to be somewhere we can
+be alone... right？</Dialog>
+          <Dialog>Um, well... It's a date,
+after all.</Dialog>
           <Dialog>Anywhere I can exercise... But
 I didn't mean that we have to
 play intense sports or
@@ -2526,19 +2504,19 @@ anything.</Dialog>
 place？</Dialog>
           <Dialog>For example... Places where we
 can do some light exercises...</Dialog>
-          <Dialog>Hehe. So, it's opposite to
-what we are doing now.</Dialog>
-          <Dialog>Yeah. Exercising is nice, you
-know？</Dialog>
+          <Dialog>Hehe. So you don't have
+anything specific in mind.</Dialog>
+          <Dialog>No. But I just thought some
+exercise now and then is nice.</Dialog>
           <Dialog>Fashionable places, I think.
 Like places that get featured
 on the web or in a magazine.</Dialog>
           <Dialog>Ah, is that so...？ It's a
 little unexpected. I see...</Dialog>
-          <Dialog>Unexpected？ I enjoy visiting
-fashionable places, you know？</Dialog>
-          <Dialog>Really？ Hmm... Then you have
-to take me there, too. Hehe.</Dialog>
+          <Dialog>Unexpected？ I do get curious
+about places like that.</Dialog>
+          <Dialog>I see. So you really do think
+about these things. Hehe.</Dialog>
           <Dialog>If I have to choose, places
 where I can play around would
 be nice.</Dialog>
@@ -2765,10 +2743,9 @@ atmosphere would be nice.</Dialog>
           <Dialog>Hey, you got a moment？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah, what is it？</Dialog>
-          <Dialog>Hey, do you have any specific
-places you want to go during
-our dates？ If so, can you
-tell me？</Dialog>
+          <Dialog>Hey, anywhere you want to go
+on a date？ Tell me, and I
+might just consider it.</Dialog>
           <Dialog>Hmm... Places I want to go
 during our dates...？</Dialog>
           <Dialog>Calm and quiet places</Dialog>
@@ -2777,12 +2754,12 @@ during our dates...？</Dialog>
           <Dialog>Anywhere I can play</Dialog>
           <Dialog>Calm and quiet places where I
 can relax.</Dialog>
-          <Dialog>Hehe. Are you trying to act
-like an adult？</Dialog>
+          <Dialog>Hehe. Are you trying to seem
+a little grown-up？</Dialog>
           <Dialog>That's not exactly it...</Dialog>
-          <Dialog>Hey, don't take it seriously.
-I also like calm and quite
-places.</Dialog>
+          <Dialog>Geez, don't take it seriously.
+I like it too. Somewhere calm
+and relaxing.</Dialog>
           <Dialog>Really？ Well, I'll keep that
 in mind.</Dialog>
           <Dialog>Places where I can exercise
@@ -2791,22 +2768,21 @@ will be nice.</Dialog>
 dates？</Dialog>
           <Dialog>You don't like to？</Dialog>
           <Dialog>I don't mind watching... But
-in that case, maybe I can see
-how cool you are when you
-play.</Dialog>
+if you'll show me your cool
+side, maybe that'd work too.</Dialog>
           <Dialog>Well, just some light
 exercises will be adequate.</Dialog>
           <Dialog>Fashionable places, I think.
 Like places that get featured
 on the web or in a magazine.</Dialog>
-          <Dialog>Eh？ You like fashionable
-places, huh？</Dialog>
-          <Dialog>It's not like I'm obsessed or
-anything. I just kind of like
-them...</Dialog>
-          <Dialog>Hehe. I was just kidding. I
-don't hate to go to such
-places for our dates.</Dialog>
+          <Dialog>Eh？ So you're the type who
+follows every trend. Hmm.</Dialog>
+          <Dialog>It's not like I do whatever
+they say. I just get a little
+curious...</Dialog>
+          <Dialog>Hehe. Just kidding. I don't
+dislike dates like that
+either.</Dialog>
           <Dialog>Really？ Then that's good.</Dialog>
           <Dialog>If I have to choose, places
 where I can play around would
@@ -2817,8 +2793,7 @@ Hmm...</Dialog>
           <Dialog>Hehe. If you keep playing
 around, you won't grow up to
 be a good adult.</Dialog>
-          <Dialog>Well, I'll play moderately
-then.</Dialog>
+          <Dialog>No, I keep it in moderation.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3045,7 +3020,8 @@ to my room？</Dialog>
           <Dialog>Eh！？</Dialog>
           <Dialog>But it's a date, so we'd
 better go outside, huh？</Dialog>
-          <Dialog>That's a little regrettable...</Dialog>
+          <Dialog>You could say that, but I do
+feel I'm missing out...</Dialog>
           <Dialog>Anywhere I can exercise... But
 I didn't mean that we have to
 play intense sports or
@@ -3054,12 +3030,12 @@ anything.</Dialog>
 for you.</Dialog>
           <Dialog>▲姉ヶ崎＊▲, aren't you going
 to join in with me？</Dialog>
-          <Dialog>Hehe. I'm more like a sports
-club's manager. I might want
-to try playing sometimes.</Dialog>
-          <Dialog>Ah, I see. But if it's
-possible, we should enjoy
-playing together.</Dialog>
+          <Dialog>Hehe. I've always wanted to
+try being like a sports team
+manager.</Dialog>
+          <Dialog>Ah, I see. But if possible,
+I'd like us to enjoy it
+together.</Dialog>
           <Dialog>Fashionable places, I think.
 Like places that get featured
 on the web or in a magazine.</Dialog>
@@ -3299,25 +3275,23 @@ That's why I like to go there.</Dialog>
 understand that feeling. They
 are places where you can nap,
 right？</Dialog>
-          <Dialog>Yeah, yeah. That kind of
-places.</Dialog>
+          <Dialog>Yeah, yeah. Just like that.</Dialog>
           <Dialog>Anywhere I can exercise, I
 think.</Dialog>
           <Dialog>Hmm, like, places where you
 can play sports？</Dialog>
-          <Dialog>Not necessary. Places where I
-can move my body would be
-fine.</Dialog>
+          <Dialog>Not quite that far. Just
+something for light exercise.</Dialog>
           <Dialog>But I think tennis would suit
 you well.</Dialog>
-          <Dialog>I'm a tennis club's member,
+          <Dialog>Well, I'm in the tennis club,
 after all.</Dialog>
           <Dialog>Famous and fashionable places
 would do for me.</Dialog>
           <Dialog>You like to go to famous
 places by yourself？</Dialog>
-          <Dialog>Well. It's fun for me to go
-around those places...</Dialog>
+          <Dialog>Yeah. Just to stroll around
+and have a look, though...</Dialog>
           <Dialog>I see. But if you ever feel
 lonely, you know what to do,
 okay？</Dialog>
@@ -3529,10 +3503,10 @@ see...</Dialog>
           <Dialog>Anywhere I can exercise</Dialog>
           <Dialog>Fashionable places</Dialog>
           <Dialog>Anywhere I can play</Dialog>
-          <Dialog>Calm and quiet places. I
+          <Dialog>Calm and quiet places, I
 think.</Dialog>
-          <Dialog>For such places, will you be
-there and space out all day？</Dialog>
+          <Dialog>You say that, but don't you
+just want to space out？</Dialog>
           <Dialog>Yeah, I think so.</Dialog>
           <Dialog>Hehe. But I understand that.
 Sometimes, I like to be alone
@@ -3540,35 +3514,36 @@ and relax, too.</Dialog>
           <Dialog>If ▲姉ヶ崎＊▲
 goes with me, that would be
 best.</Dialog>
-          <Dialog>Anywhere I can exercise. I
+          <Dialog>Anywhere I can exercise, I
 think.</Dialog>
-          <Dialog>To train your body？ Or
-perhaps are you on diet？</Dialog>
+          <Dialog>To train？ Wait, don't tell me
+you're on a diet？</Dialog>
           <Dialog>No. I just like to do some
 light exercises.</Dialog>
-          <Dialog>Hehe. I was just joking. You
-don't need to diet, okay？</Dialog>
+          <Dialog>Hehe, just kidding. You don't
+need anything like that.</Dialog>
           <Dialog>Well, for now, yeah...</Dialog>
           <Dialog>Famous and fashionable places
 would do for me.</Dialog>
-          <Dialog>Fashionable places... Right,
-there will be some girls you
-can flirt with. After all, you
-like young girls, don't you？</Dialog>
+          <Dialog>Fashionable places... I see,
+so that's where you pick up
+girls. You do like them
+younger, don't you？</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 I already have you. I won't do
 that.</Dialog>
           <Dialog>...Geez. If you say that, I
 can't continue teasing you.
 ...You're so crafty.</Dialog>
-          <Dialog>Then don't tease me.</Dialog>
+          <Dialog>Tease me？ That's so mean.</Dialog>
           <Dialog>Anywhere I can play, I think.</Dialog>
-          <Dialog>Hmm？ I don't know that you
-like to play around. Hmm...</Dialog>
-          <Dialog>I usually go out to play
-around by myself.</Dialog>
-          <Dialog>Hehe. What shall I say about
-that？</Dialog>
+          <Dialog>Huh, so you like to play
+around. I see. You play
+around, do you. Hmm...</Dialog>
+          <Dialog>But I really do just play by
+myself.</Dialog>
+          <Dialog>Hehe. Now why are you making
+excuses, I wonder？</Dialog>
           <Dialog>...Please don't tease me,
 ▲姉ヶ崎＊▲.</Dialog>
         </Dialogs>
@@ -3781,27 +3756,26 @@ see...</Dialog>
           <Dialog>Anywhere I can exercise</Dialog>
           <Dialog>Fashionable places</Dialog>
           <Dialog>Anywhere I can play</Dialog>
-          <Dialog>Calm and quiet places. I
+          <Dialog>Calm and quiet places, I
 think.</Dialog>
           <Dialog>That's not different from
 relaxing at home, right？</Dialog>
-          <Dialog>Yeah, but sometimes I just
-feel like going out somewhere.</Dialog>
+          <Dialog>Yeah, but don't you ever just
+feel like going outside？</Dialog>
           <Dialog>Ah, okay. Sometimes that
 happens to me too. And
 sometimes I want to go to see
 you.</Dialog>
           <Dialog>R-Really？ Thanks.</Dialog>
-          <Dialog>Anywhere I can exercise. I
+          <Dialog>Anywhere I can exercise, I
 think.</Dialog>
           <Dialog>Ah, you're unexpectedly
 active, huh？</Dialog>
           <Dialog>I feel like exercising
 occasionally.</Dialog>
-          <Dialog>I see... Then I can be your
-manager, right？ I can take
-care of you.</Dialog>
-          <Dialog>(Will that be okay then？)</Dialog>
+          <Dialog>I see... Then I'll be your
+manager. Yours alone.</Dialog>
+          <Dialog>(That might be nice, too.)</Dialog>
           <Dialog>Famous and fashionable places
 would do for me.</Dialog>
           <Dialog>Don't you feel lonely to be
@@ -3810,7 +3784,7 @@ there alone？</Dialog>
           <Dialog>Hehe. You know what to do when
 you feel lonely, okay？</Dialog>
           <Dialog>Yeah, I know.</Dialog>
-          <Dialog>Anywhere I can play. I think.</Dialog>
+          <Dialog>Anywhere I can play, I think.</Dialog>
           <Dialog>Eh？ And you go to such places
 alone？</Dialog>
           <Dialog>When I go alone, I can play as
@@ -3818,8 +3792,8 @@ much as I want.</Dialog>
           <Dialog>Ah, I see... Hehe. So, when
 you really want to go all out,
 you just go alone, huh？</Dialog>
-          <Dialog>Yeah. Although sometimes it's
-not that fun.</Dialog>
+          <Dialog>Right, right. It's not like
+it's training or anything.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4021,9 +3995,8 @@ you like？</Dialog>
 Hmm... If I have to say,
 then...</Dialog>
           <Dialog>Intellectual and strong</Dialog>
-          <Dialog>Kind and positive</Dialog>
-          <Dialog>Just like
-▲姉ヶ崎＊▲</Dialog>
+          <Dialog>Kind and assertive</Dialog>
+          <Dialog>It's you, ▲姉ヶ崎＊▲</Dialog>
           <Dialog>I think I like the
 intellectual and strong type.</Dialog>
           <Dialog>Like a smart girl who likes to
@@ -4035,10 +4008,10 @@ you？</Dialog>
           <Dialog>Hmm？ I see. So some teasing
 would be fine, huh？</Dialog>
           <Dialog>(E-Eh...？)</Dialog>
-          <Dialog>The kind and positive type, I
-think.</Dialog>
-          <Dialog>...Hey, so you think I should
-be more positive, right？</Dialog>
+          <Dialog>The kind and assertive type,
+I think.</Dialog>
+          <Dialog>...Hey. Would you like me to
+be more assertive？</Dialog>
           <Dialog>...？</Dialog>
           <Dialog>Then what if I do this...</Dialog>
           <Dialog>...Ah.</Dialog>
@@ -4239,17 +4212,16 @@ like？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Honestly...？ Hmm, the type
 that I like is...</Dialog>
-          <Dialog>Kind and obedient</Dialog>
-          <Dialog>Kind and positive</Dialog>
+          <Dialog>Kind and quiet</Dialog>
+          <Dialog>Kind and assertive</Dialog>
           <Dialog>It's
 ▲姉ヶ崎＊▲.</Dialog>
-          <Dialog>The kind and obedient type, I
-think. I don't like a
-boisterous girl.</Dialog>
-          <Dialog>I see... I think I'm not the
-boisterous type, but I'm not
-sure if I've been kind to
-you...</Dialog>
+          <Dialog>The kind and quiet type, I
+guess. Noisy girls aren't
+really for me.</Dialog>
+          <Dialog>I see... I don't think I'm
+noisy, but I'm not sure if
+I'm kind...</Dialog>
           <Dialog>Really？ I think you've been
 very kind to me,
 ▲姉ヶ崎＊▲.</Dialog>
@@ -4258,9 +4230,9 @@ but...</Dialog>
           <Dialog>Should I add that I like girls
 who are not so timid？</Dialog>
           <Dialog>...Geez.</Dialog>
-          <Dialog>Kind and positive, I think.</Dialog>
-          <Dialog>Hehe. Is it because you feel
-like she's your mom？</Dialog>
+          <Dialog>Kind and assertive, I think.</Dialog>
+          <Dialog>Hehe. Wouldn't that make her
+more like a mom？</Dialog>
           <Dialog>...That might be so.</Dialog>
           <Dialog>So... You like girls who let
 you act as a spoiled child？</Dialog>
@@ -4487,11 +4459,11 @@ know what I should say...</Dialog>
 do you like？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>My type？ Hmm, let me see...</Dialog>
-          <Dialog>Kind and obedient</Dialog>
+          <Dialog>Kind and quiet</Dialog>
           <Dialog>Intellectual and strong</Dialog>
           <Dialog>It's
 ▲姉ヶ崎＊▲.</Dialog>
-          <Dialog>The kind and obedient type, I
+          <Dialog>The kind and quiet type, I
 think.</Dialog>
           <Dialog>Hmm...</Dialog>
           <Dialog>Why are you smiling？</Dialog>
@@ -4499,33 +4471,31 @@ think.</Dialog>
 you as the type that likes to
 take the lead.</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>Hehe, kind and obedient, huh？
-Like a girl who always follow
-your lead？</Dialog>
+          <Dialog>Hehe. Kind and quiet, right？
+Wouldn't you end up taking
+the lead？</Dialog>
           <Dialog>Yes, I think so.</Dialog>
-          <Dialog>But... Is it really okay like
-that？</Dialog>
+          <Dialog>But... that might be nice,
+too.</Dialog>
           <Dialog>The intellectual and strong
 type, I think...</Dialog>
-          <Dialog>...So you like some girls that
-are cooler than me？</Dialog>
-          <Dialog>No, no.
-▲姉ヶ崎＊▲
-is
+          <Dialog>...So you like girls who are
+cooler than I am？</Dialog>
+          <Dialog>No, no. You're you,
 ▲姉ヶ崎＊▲...</Dialog>
-          <Dialog>Hehe. Hmm, I understand. I'm
-just not so cool, huh？</Dialog>
+          <Dialog>Hehe. Yeah, I know. It's about
+how close to be, right？</Dialog>
           <Dialog>No, I didn't mean it like
 that...</Dialog>
-          <Dialog>No, it's really okay. Everyone
-has different taste.</Dialog>
+          <Dialog>No, it's really fine. Tastes
+are a subtle thing, right？</Dialog>
           <Dialog>But... I see... I should be a
 bit cooler...</Dialog>
           <Dialog>I think you're my ideal
 type just the way you are
 now, ▲姉ヶ崎＊▲.</Dialog>
-          <Dialog>Geez... Why are you flattering
-me like that？</Dialog>
+          <Dialog>Geez... Flattery like that
+won't get you anywhere, okay？</Dialog>
           <Dialog>I'm not flattering you. I
 just...</Dialog>
           <Dialog>Hehe, thanks. I'll give you
@@ -4641,29 +4611,27 @@ this. Here.</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 what do you usually do at
 home？</Dialog>
-          <Dialog>Eh？ I don't have anything to
-do in particular, though...</Dialog>
+          <Dialog>Eh？ I don't really do
+anything special, though...</Dialog>
           <Dialog>I was just wondering what
 you're like when you're not
 with me, ▲姉ヶ崎＊▲.</Dialog>
-          <Dialog>Ah, hmm... I'm not different
-from when I'm with you now.</Dialog>
+          <Dialog>Ah, yeah... But I doubt it's
+any different from now.</Dialog>
           <Dialog>Then what do you do when you
 relax at home？</Dialog>
           <Dialog>I read books or watch DVDs.
 Sometimes I help with
 household chores, too.</Dialog>
-          <Dialog>Eh？ So you're quite
-family-oriented.</Dialog>
-          <Dialog>Really？ I don't think I do
-anything much at home,
-though...</Dialog>
+          <Dialog>Wow, so you really are the
+domestic type.</Dialog>
+          <Dialog>Really？ I still have a long
+way to go, I think...</Dialog>
           <Dialog>You're still a student, so
 that's natural.</Dialog>
-          <Dialog>...Hmm, right. It'll still
-take a while until I can
-become a housewife... A while,
-okay？</Dialog>
+          <Dialog>...Yeah, right. Becoming a
+bride is still a long way
+off... It is, right？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4778,18 +4746,18 @@ Sci-Fi and mystery movies,
 too... I got a lot of DVDs.</Dialog>
           <Dialog>But most of them are horror
 movies, right？</Dialog>
-          <Dialog>Yeah, that's true. Ah, but
-some horror movies are
-categorized as mystery, too.</Dialog>
+          <Dialog>It just ends up that way. Ah,
+but a lot of them are more
+like thrillers, you know？</Dialog>
           <Dialog>Aren't you scared when you
 watch them alone？</Dialog>
           <Dialog>Hehe. Of course, I'm scared.</Dialog>
-          <Dialog>You're scared...？ You say it
-with a smile on your face. I
-think it's the opposite then.</Dialog>
-          <Dialog>A horror movie that can't
-scare people wouldn't be
-called horror movie, right？</Dialog>
+          <Dialog>You say you're scared with a
+smile like that... That's
+kind of scarier to me.</Dialog>
+          <Dialog>It's horror, after all. If it
+isn't scary, it isn't horror,
+right？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4920,26 +4888,25 @@ studying, huh？</Dialog>
 though. I don't really spend
 much time reviewing lessons
 and stuff.</Dialog>
-          <Dialog>Hmm？ That's so common.</Dialog>
-          <Dialog>Hehe. Is that different from
-your imagination？</Dialog>
+          <Dialog>Huh, so you're pretty normal.</Dialog>
+          <Dialog>Hehe. Were you imagining
+something else？</Dialog>
           <Dialog>Yeah. Knowing you, ▲姉ヶ崎＊▲,
 I kind of pictured you
 handling all the housework
 and everything.</Dialog>
-          <Dialog>Ah, hmm... I also do that.</Dialog>
+          <Dialog>Ah, yeah... You might be right
+about that.</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>I've always liked cooking and
 cleaning, so it's natural for
 me to help with household
 chores at home.</Dialog>
-          <Dialog>Exactly as I thought.
-Something like that suits
-▲姉ヶ崎＊▲
-best.</Dialog>
-          <Dialog>Hehe. If you say something
-like that, I could mistake it
-as your proposal, you know？</Dialog>
+          <Dialog>As I thought. That really
+suits you, ▲姉ヶ崎＊▲.</Dialog>
+          <Dialog>Hehe. Keep saying that and I
+might take it as a roundabout
+proposal, you know？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -5076,8 +5043,8 @@ as your proposal, you know？</Dialog>
           <Dialog>Hey.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>▲姉ヶ崎＊▲.
-What do you do when you stay
+          <Dialog>▲姉ヶ崎＊▲,
+what do you do when you stay
 home？</Dialog>
           <Dialog>What...？ Just something
 normal.</Dialog>
@@ -5092,16 +5059,16 @@ kid but I've changed somehow.</Dialog>
           <Dialog>Huh？ Mischievous
 ▲姉ヶ崎＊▲？
 I can't picture that.</Dialog>
-          <Dialog>Hehe. Right. I also think you
-can't.</Dialog>
+          <Dialog>Hehe. I know, right？ I can't
+either.</Dialog>
           <Dialog>So, you probably don't like it
 when I ask you to go out with
 me？</Dialog>
           <Dialog>No way.</Dialog>
           <Dialog>Eh？</Dialog>
-          <Dialog>I'm really happy when we're
-together, so I don't mind
-going out with you...</Dialog>
+          <Dialog>Being with you is so much fun.
+I've never really had anything
+like this before...</Dialog>
           <Dialog>I'll be really happy if you go
 out with me and take me to
 many places... I think.</Dialog>
@@ -5348,20 +5315,20 @@ many places... I think.</Dialog>
           <Dialog>Hey, you got a moment？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah, what is it？</Dialog>
-          <Dialog>Well, people have different
-sleeping and waking up habits,
-right？ How's yours？</Dialog>
-          <Dialog>Sleeping and waking up habit？
-Well...</Dialog>
+          <Dialog>You know how some people wake
+up easily and some don't？
+Which are you？</Dialog>
+          <Dialog>Waking up？ Hmm, let me see...</Dialog>
           <Dialog>I can get up easily</Dialog>
           <Dialog>I can barely get up</Dialog>
-          <Dialog>A man must get up early！</Dialog>
-          <Dialog>I stay up until morning</Dialog>
+          <Dialog>I'm a morning person</Dialog>
+          <Dialog>I'm a night owl</Dialog>
           <Dialog>I can get up easily. I usually
 don't have any problem waking
 up.</Dialog>
-          <Dialog>I see... You don't have any
-problem with it, huh？</Dialog>
+          <Dialog>I see... You've got it
+together when it comes to
+this, huh.</Dialog>
           <Dialog>Why do you look disappointed？</Dialog>
           <Dialog>No. It's good. It's not a bad
 thing at all.</Dialog>
@@ -5371,17 +5338,16 @@ the morning.</Dialog>
           <Dialog>Well, how about using an alarm
 clock？ You still can't get
 up？</Dialog>
-          <Dialog>Yeah. Many times, that still
-doesn't help.</Dialog>
+          <Dialog>It gets pretty bad sometimes,
+yeah.</Dialog>
           <Dialog>Then do you think it'd be nice
 if someone's there to wake you
 up？</Dialog>
-          <Dialog>Yeah. I've imagined that
-someone would wake me up
-gently.</Dialog>
-          <Dialog>Hmm, if I wake you up gently,
-you can wake up early in the
-morning, right？</Dialog>
+          <Dialog>Yeah. I do sometimes wish
+someone would wake me gently.</Dialog>
+          <Dialog>Right, I'd be gentle, of
+course. Like, "Come on, get up
+already."</Dialog>
           <Dialog>(Is she going to give me a
 morning call or something？)</Dialog>
           <Dialog>Even though I look like this,
@@ -5394,15 +5360,14 @@ morning, I just always wake up
 very early.</Dialog>
           <Dialog>I see...</Dialog>
           <Dialog>What's wrong？</Dialog>
-          <Dialog>No, never mind. It's just not
-my turn yet...</Dialog>
-          <Dialog>Actually, I'm a nocturnal
-person. I always have problem
-waking up in the morning.</Dialog>
+          <Dialog>No, it's nothing. Looks like
+I won't be needed...</Dialog>
+          <Dialog>Actually, I'm a night owl, so
+mornings are hard for me.</Dialog>
           <Dialog>Like you can't get up unless
 someone's there to wake you？</Dialog>
-          <Dialog>Hmm, maybe so. I can't rely on
-my alarm clock all the time.</Dialog>
+          <Dialog>Hmm, yeah. Sometimes my alarm
+doesn't feel like enough.</Dialog>
           <Dialog>I see... Let me help waking
 you up in the morning then.</Dialog>
           <Dialog>You mean...</Dialog>
