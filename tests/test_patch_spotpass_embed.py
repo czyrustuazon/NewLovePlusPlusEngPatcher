@@ -97,12 +97,24 @@ def test_save_erase_sites_stay_vanilla():
     assert sp.is_patched(data)
 
 
+def test_special_day_events_stay_vanilla():
+    """0x30BE90..0x30C1D0 maps special days to calendar events, not messages."""
+    data = _vanilla_blob()
+    assert sp.apply_patch(data) is True
+    assert data[0x30C008:0x30C00C] == bytes.fromhex("1700a0e3")
+    assert data[0x30C198:0x30C19C] == bytes.fromhex("590fa0e3")
+    # An older build holds the changed entries; patching it again repairs them.
+    data[0x30C008:0x30C00C] = bytes.fromhex("0000e0e3")
+    data[0x30C198:0x30C19C] = bytes.fromhex("b200a0e3")
+    assert not sp.is_patched(data)
+    assert sp.apply_patch(data) is True
+    assert data[0x30C008:0x30C00C] == bytes.fromhex("1700a0e3")
+    assert data[0x30C198:0x30C19C] == bytes.fromhex("590fa0e3")
+    assert sp.is_patched(data)
+
+
 def test_web_watcher_constants():
     assert sp.VANILLA_WEB_OPEN_LAYOUT == bytes.fromhex("6bea04eb")
-    assert sp.VANILLA_NODATA_MSG80 == bytes.fromhex("590fa0e3")
-    assert sp.VANILLA_NODATA_MSG3 == bytes.fromhex("1700a0e3")
-    assert sp.PATCHED_NODATA_MSG3 == bytes.fromhex("0000e0e3")
-    assert sp.PATCHED_NODATA_MSG80 == bytes.fromhex("b200a0e3")
     assert sp.VANILLA_WEB_EMPTY_NOTIFY == bytes.fromhex("3cff2fe1")
     assert sp.VANILLA_WEB_EMPTY_NOTIFY2 == bytes.fromhex("3cff2fe1")
     assert sp.VANILLA_MSG3_ENTRY == bytes.fromhex("f04f2de9")

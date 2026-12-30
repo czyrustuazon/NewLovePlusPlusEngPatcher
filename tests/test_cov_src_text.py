@@ -224,7 +224,7 @@ def test_chunk_walk_rejects_each_unexpected_site():
         (guard.ADDR_ROW_GATE, len(guard.build_row_gate()), "row gate"),
         (guard.ADDR_ROW_CHECK, len(guard.build_row_check()), "row check"),
         (guard.ADDR_MEMSET_CAVE, len(guard.build_memset_cave()), "memset cave"),
-        (guard.ADDR_MEMSET_STUB, len(guard.build_memset_stub()), "memset stub"),
+        *((slot, len(old) // 2, "is not 0.0") for slot, old, _, _ in guard.OLD_CONSTANT_CAVES),
         (guard.ADDR_PAK_INIT, 4, "unexpected pak init"),
     ]
     for addr, n, match in slots:

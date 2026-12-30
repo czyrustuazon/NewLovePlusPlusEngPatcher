@@ -4,20 +4,19 @@
 The string is TRB pack ``0x1901`` STRI 4808 (slots ``0x1e6`` / ``0x1e7``).
 ``FUN_0059a010`` is heap-arena stats, not DrawText.
 
-Boot UI ``FUN_000ea254`` state 0 binds slot ``0x1e7`` through
-``FUN_002626e8`` → ``FUN_004b119c``, shows it with
-``FUN_004b17b0(pane, 0x2b61)``, then **opens** ``FUN_000ea964`` (layout
-id ``0x3074``) — that is the empty warning window after the TRB wipe.
-``FUN_00319320`` @ ``0x000EED44`` is a later SysPopup of slot ``0x1e6``.
+The ``Introduction`` class (``0x000E9000``-``0x000EFB08``: introducing a
+friend or relative to the girlfriend) and the read-a-book-together sequence
+(``FUN_004b2574``) stay vanilla. Older versions of this patch took both for
+boot SpotPass UI, because they pass the numbers ``0x1e5``-``0x1e7`` and
+``0x2b61``. Those are scene ids (``FUN_002626e8`` picks by id, date and hour),
+not message slots. The rewritten sites froze both screens for good;
+``restored_sites`` lists them and ``_restore_scenes`` puts them back.
+See docs/technical.md §16.7.2.
 
 Patch:
 
-  * Hide ``FUN_000ea254`` ctor layout ``+0xa8`` then dismiss to state 7
-    (``0x001EA6C4``) so the empty warning window never stays up.
-  * NOP ``bl FUN_004b17b0`` (0x2b61 show) and ``bl FUN_004b119c`` (0x1e7 pane).
-  * State 4 tail ``b FUN_004b17b0`` @ ``0x000EA628`` → ``bx lr`` (BL NOPs miss this).
-  * Sister tick ``FUN_000ebe0c``: skip ``FUN_000eb3bc`` start-apply, and
-    ``mov r1,#1/#3/#4`` → ``#7`` so applying-wait never sticks.
+  * NOP ``bl FUN_004b17b0`` (0x2b61 show) and ``bl FUN_004b119c`` (0x1e7 pane)
+    at the sites outside ``Introduction``.
   * Title    UIOperator: skip ``+0x8c`` fail flag and pack ``0xd201`` DrawText.
     State 1 still shows ``+0x90`` (cafe overlay). Overlay
     24–31 / 41–42 idle-stay. ``CommunicationOptionUIOperator`` pack
@@ -50,8 +49,7 @@ Patch:
     in load state 22 via ``FUN_0059a788``, which this skip no longer
     reaches.
   * Overlay show/wait helpers stay vanilla (function-level stubs blanked
-    title attract). Boot UI still NOPs its own ``FUN_00443cd8`` call sites.
-  * NOP ``bl FUN_00319320`` @ ``0x000EED44`` (keep ``strb [obj,#0x5a]=1``).
+    title attract). ``0x000E0EAC`` still NOPs its ``FUN_00443cd8`` call.
   * Unconditional skip of the type-2 site (``beq`` → ``b`` @ ``0x0011021C``).
   * NOP leftover ``bl FUN_0059a010`` in NetDlTaskManager.
   * Jump table state 0 ``0x00709708`` → ``0x00709734`` (NewFlag only).
@@ -69,6 +67,7 @@ Ghidra image base 0; runtime VA = file + ``0x100000``. See docs/technical.md §1
 from __future__ import annotations
 
 import argparse
+import hashlib
 import shutil
 import struct
 import sys
@@ -85,59 +84,55 @@ FUN_PANE_SHOW = 0x004B17B0
 FUN_LAYOUT_VIS = 0x0044DFA4
 NOP = bytes.fromhex("0000a0e1")  # mov r0, r0
 
-# Boot UI FUN_000ee9f0 state 3: bl FUN_00319320(..., slot 0x1e6)
+# Introduction state 3: bl FUN_00319320(..., scene 0x1e6). Vanilla.
 ADDR_NODATA_BL = 0x000EED44
 # Second 0x1e6 SysPopup (type 2): beq skip → always skip
 ADDR_NODATA2_BEQ = 0x0011021C
 VANILLA_NODATA2_BEQ = bytes.fromhex("0f00000a")  # beq 0x00110260
 PATCHED_NODATA2_BEQ = bytes.fromhex("0f0000ea")  # b 0x00110260
 
-# Boot UI binds slot 0x1e7 (same STRI) via FUN_002626e8 → FUN_004b119c.
-# 0xEA2D0 = state 0 default sentence; 0x110298 = type-2 pane.
+# bl FUN_004b119c(obj, 0x1e7 or 0x2b61, 0) outside Introduction.
 BIND_SITES = (
     0x0005FDD0,
     0x00060464,
-    0x000EA2D0,
-    0x000EB128,
-    0x000EE5D0,
-    0x000EEFF4,
     0x00110298,
     0x0017A7E0,
 )
+INTRO_BIND_SITES = (0x000EA2D0, 0x000EB128, 0x000EE5D0, 0x000EEFF4)
 # TitleUI 0x2C8090/0x2C809C stay vanilla (msgid 0x2b61, blanked TRB).
 
-# FUN_000ea254 ldrcc-pc table @ 0x000EA280: state 0 opens FUN_000ea964.
+# Introduction (0xE9000-0xEFB08), vanilla again. The OLD_ values are what
+# earlier versions wrote; restored_sites() maps each site back.
+# FUN_000ea254 ldrcc-pc table @ 0x000EA280: state 0 calls FUN_000ea964.
 ADDR_UI_JT0 = 0x000EA280
 VANILLA_UI_JT0 = bytes.fromhex("a0a21e00")  # 0x001EA2A0
 OLD_DISMISS_UI_JT0 = bytes.fromhex("c4a61e00")  # 0x001EA6C4 skip-without-hide
-# FUN_000ea964 opens layout id 0x3074 (empty warning / apply chrome).
+# FUN_000ea964 fills the people list. Its body once held two caves.
 ADDR_OPEN_WARN = 0x000EA964
 VANILLA_OPEN_WARN = bytes.fromhex("f04f2de9")  # stmdb {r4-r11, lr}
-PATCHED_OPEN_WARN = bytes.fromhex("1eff2fe1")  # bx lr
+OLD_OPEN_WARN = bytes.fromhex("1eff2fe1")  # bx lr
+OPEN_WARN_BODY = (0x000EA968, 0x000EAB80)
+OPEN_WARN_BODY_SHA256 = "ee35577b247e9ec61b9b4cbf209ce854b2b831765deffad07fda86e6d1ec5685"
 
-# Hide ctor layout at +0xa8 then jump to dismiss 0xEA6C4. Overwrites state 0 head.
+# State 0 builds the menu. The old hide blob overwrote its head.
 ADDR_STATE0 = 0x000EA2A0
 VANILLA_STATE0 = bytes.fromhex("0d00a0e17a6010ebd000cde10020a0e3f801cde138049fe5")
 STATE0_LEN = 24
 
-# FUN_004b17b0(pane, 0x2b61) maps to slot 0x1e7 and actually *shows* the nag.
+# bl FUN_004b17b0(obj, 0x2b61) outside Introduction.
 SHOW_SITES = (
     0x0005FDDC,
     0x00060470,
-    0x000EA2DC,
-    0x000EE5DC,
-    0x000EF000,
     0x0017A7EC,
 )
+INTRO_SHOW_SITES = (0x000EA2DC, 0x000EE5DC, 0x000EF000)
 
-# State 4 is a tail-call `b FUN_004b17b0` (not a BL), so SHOW_SITES miss it.
-# FUN_000ebe0c sends the same object here after FUN_000ea964 returns.
+# State 4 tail-calls FUN_004b17b0.
 ADDR_STATE4_SHOW = 0x000EA628
 VANILLA_STATE4_SHOW = bytes.fromhex("601c0fea")  # b FUN_004b17b0
-PATCHED_STATE4_SHOW = bytes.fromhex("1eff2fe1")  # bx lr
+OLD_STATE4_SHOW = bytes.fromhex("1eff2fe1")  # bx lr
 
-# FUN_000ebe0c: state 1 is applying-wait (FUN_0062fa8c / save IPC).
-# After ea964 no-op, mov r1,#1/#4/#3 then b FUN_000ea218.
+# FUN_000ebe0c: next-state immediates before b FUN_000ea218.
 ADDR_EBE_START = 0x000EBE8C  # bl FUN_000eb3bc
 VANILLA_EBE_START = bytes.fromhex("4afdffeb")
 ADDR_EBE_ST1 = 0x000EBECC
@@ -146,7 +141,7 @@ ADDR_EBE_ST4 = 0x000EBF20
 VANILLA_EBE_ST4 = bytes.fromhex("0410a0e3")  # mov r1, #4
 ADDR_EBE_ST3 = 0x000EBF44
 VANILLA_EBE_ST3 = bytes.fromhex("0310a0e3")  # mov r1, #3
-PATCHED_EBE_STATE = bytes.fromhex("0710a0e3")  # mov r1, #7
+OLD_EBE_STATE = bytes.fromhex("0710a0e3")  # mov r1, #7
 
 # TitleUIOperator fail: FUN_00443e18 != 0 → +0x8c=1 / +0x5c=0xb → pack 0xd201.
 ADDR_TITLE_FAIL_BEQ = 0x002C6E18
@@ -159,18 +154,17 @@ ADDR_TITLE_D201 = 0x002C718C
 VANILLA_TITLE_D201 = bytes.fromhex("8c00d6e5")  # ldrb r0, [r6, #0x8c]
 PATCHED_TITLE_D201 = bytes.fromhex("480000ea")  # b 0x002C72B4
 
-# FUN_000ee9f0 (SysPopup parent): after skipped no-data, +0xf0==0
-# does mov r1,#6 → applying-wait (FUN_0062fa8c). Dismiss instead.
+# FUN_000ee9f0: state 6 waits on overlay +0xd0, then goes to 7.
 ADDR_EE9_JT6 = 0x000EEA28
 VANILLA_EE9_JT6 = bytes.fromhex("dcee1e00")  # 0x001EEEDC wait
-PATCHED_EE9_JT6 = bytes.fromhex("0cef1e00")  # 0x001EEF0C hide+state 7
+OLD_EE9_JT6 = bytes.fromhex("0cef1e00")  # 0x001EEF0C hide+state 7
 ADDR_EE9_ST6 = 0x000EEE1C
 VANILLA_EE9_ST6 = bytes.fromhex("0610a0e3")  # mov r1, #6
-PATCHED_EE9_ST6 = bytes.fromhex("0710a0e3")  # mov r1, #7
+OLD_EE9_ST6 = bytes.fromhex("0710a0e3")  # mov r1, #7
 
-# Applying spinner: FUN_0062fa8c r0==0 stays in the wait state; r0!=0
-# falls through to pack 0x1901 DrawText (“Applying SpotPass…”). Forcing
-# r0=1 therefore *showed* the spinner. Hide +0xd0 then always epilogue.
+# FUN_0062fa8c(overlay) returns 0 while the overlay animates and 1 when it is
+# idle; the state then moves on. The old rewrite always took the "still
+# busy" exit, so every Introduction wait with an overlay hung.
 FUN_APPLY_WAIT = 0x0062FA8C
 FUN_APPLY_SHOW = 0x00443CD8
 FUN_APPLY_HIDE = 0x00443BA8
@@ -207,8 +201,8 @@ WAIT_EPILOGUE = {
     0x000EF0F4: 0x000EF098,
     0x000EF240: 0x000EF098,
 }
-SHOW_APPLY_SITES = (
-    0x000E0EAC,
+SHOW_APPLY_SITES = (0x000E0EAC,)
+INTRO_APPLY_SITES = (
     0x000EBA30,
     0x000EC12C,
     0x000EC590,
@@ -217,8 +211,8 @@ SHOW_APPLY_SITES = (
     0x000EF08C,
     0x000EF384,
 )
-# Same show, but tail `b FUN_00443cd8` (BL list misses these).
-SHOW_APPLY_TAILS = (
+# Same show as a tail `b FUN_00443cd8`.
+INTRO_APPLY_TAILS = (
     0x000EB814,
     0x000EBF10,
     0x000EC374,
@@ -421,8 +415,9 @@ ADDR_TITLE_CMP_MAX = 0x002C629C
 VANILLA_TITLE_CMP_MAX = bytes.fromhex("200050e3")  # cmp r0, #0x20
 ADDR_TITLE_OOR = 0x002C62A4
 VANILLA_TITLE_OOR = bytes.fromhex("020400ea")  # b 0x2C72B4
-# FUN_004b2574 type 2 → pack 0x1901 slot 0x1e5 applying SysPopup.
-# Skipping only the ldreq still joined the SysPopup at 0x4B2660.
+# FUN_004b2574 (read a book together): scene 0x1e3 / 0x1e4 / 0x1e5 by girl.
+# The old branch left girl 2 at the epilogue with +0x47 still 0, so the
+# sequence never advanced. Vanilla again.
 ADDR_TYPE2_1E5 = 0x004B2634
 VANILLA_TYPE2_1E5 = bytes.fromhex("a4619f05")  # ldreq r6, [pc, #0x1a4]
 ADDR_TYPE2_EPILOGUE = 0x004B27CC
@@ -550,7 +545,7 @@ def _blne(here: int, target: int) -> bytes:
 
 
 def build_state0_hide() -> bytes:
-    """Hide ctor layout +0xa8 then take the state-7 dismiss path."""
+    """What older versions wrote over Introduction state 0 (upgrade only)."""
     blob = (
         bytes.fromhex("a80094e5")  # ldr r0, [r4, #0xa8]
         + bytes.fromhex("000050e3")  # cmp r0, #0
@@ -564,7 +559,7 @@ def build_state0_hide() -> bytes:
     return blob
 
 
-PATCHED_STATE0 = build_state0_hide()
+OLD_STATE0 = build_state0_hide()
 
 
 def build_title_dismiss_stub() -> bytes:
@@ -583,7 +578,7 @@ def build_title_dismiss_stub() -> bytes:
 
 
 PATCHED_TITLE_STUB = build_title_dismiss_stub()
-PATCHED_TYPE2_1E5 = _beq(ADDR_TYPE2_1E5, ADDR_TYPE2_EPILOGUE)
+OLD_TYPE2_1E5 = _beq(ADDR_TYPE2_1E5, ADDR_TYPE2_EPILOGUE)
 
 
 def build_title_mgr_release() -> bytes:
@@ -681,8 +676,8 @@ def _wait_vanilla_bytes(site: int) -> bytes:
     )
 
 
-def _wait_patched_bytes(site: int) -> bytes:
-    """Hide +0xd0 then return; do not fall through to applying DrawText."""
+def _wait_old_bytes(site: int) -> bytes:
+    """What older versions wrote: always leave as if still busy."""
     return (
         bytes.fromhex("d00094e5")  # ldr r0, [r4, #0xd0]
         + bytes.fromhex("000050e3")  # cmp r0, #0
@@ -691,23 +686,61 @@ def _wait_patched_bytes(site: int) -> bytes:
     )
 
 
-def _wait_vanilla(data: bytes) -> bool:
-    return all(
-        data[site : site + WAIT_LEN] == _wait_vanilla_bytes(site)
-        for site in WAIT_SITES
+def restored_sites() -> tuple[tuple[int, bytes, bytes], ...]:
+    """(address, vanilla, older patch's bytes) for the two scenes kept vanilla."""
+    rows = [
+        (ADDR_NODATA_BL, _bl_to_syspopup(), NOP),
+        (ADDR_UI_JT0, VANILLA_UI_JT0, OLD_DISMISS_UI_JT0),
+        (ADDR_STATE0, VANILLA_STATE0, OLD_STATE0),
+        (ADDR_OPEN_WARN, VANILLA_OPEN_WARN, OLD_OPEN_WARN),
+        (ADDR_STATE4_SHOW, VANILLA_STATE4_SHOW, OLD_STATE4_SHOW),
+        (ADDR_EBE_START, VANILLA_EBE_START, NOP),
+        (ADDR_EBE_ST1, VANILLA_EBE_ST1, OLD_EBE_STATE),
+        (ADDR_EBE_ST4, VANILLA_EBE_ST4, OLD_EBE_STATE),
+        (ADDR_EBE_ST3, VANILLA_EBE_ST3, OLD_EBE_STATE),
+        (ADDR_EE9_JT6, VANILLA_EE9_JT6, OLD_EE9_JT6),
+        (ADDR_EE9_ST6, VANILLA_EE9_ST6, OLD_EE9_ST6),
+        (ADDR_TYPE2_1E5, VANILLA_TYPE2_1E5, OLD_TYPE2_1E5),
+    ]
+    # The binds and shows at 0xEA2D0 / 0xEA2DC follow the state-0 blob.
+    rows += [(site, _bl_to_bind(site), NOP) for site in INTRO_BIND_SITES]
+    rows += [(site, _bl_to_show(site), NOP) for site in INTRO_SHOW_SITES]
+    rows += [(site, _wait_vanilla_bytes(site), _wait_old_bytes(site)) for site in WAIT_SITES]
+    rows += [(site, _bl_to_apply_show(site), NOP) for site in INTRO_APPLY_SITES]
+    rows += [(site, _b_to_apply_show(site), PATCHED_BX_LR) for site in INTRO_APPLY_TAILS]
+    return tuple(rows)
+
+
+def _scenes_vanilla(data: bytes) -> bool:
+    return all(data[at : at + len(van)] == van for at, van, _old in restored_sites())
+
+
+def _restore_scenes(data: bytearray) -> bool:
+    """Undo the older rewrite of Introduction and read-together."""
+    todo = []
+    for at, van, old in restored_sites():
+        cur = data[at : at + len(van)]
+        if cur == van:
+            continue
+        if cur != old:
+            raise ValueError(f"unexpected bytes @{at:#x}: {cur.hex()} (want {van.hex()})")
+        todo.append((at, van))
+    if not todo:
+        return False
+    if data[ADDR_OPEN_WARN : ADDR_OPEN_WARN + 4] == OLD_OPEN_WARN:
+        lo, hi = OPEN_WARN_BODY
+        if hashlib.sha256(bytes(data[lo:hi])).hexdigest() != OPEN_WARN_BODY_SHA256:
+            raise ValueError(
+                f"FUN_000ea964 @{lo:#x} holds caves from an older build; "
+                f"rebuild code.bin from vanilla"
+            )
+    for at, van in todo:
+        data[at : at + len(van)] = van
+    print(
+        f"[spotpass-skip] restored {len(todo)} vanilla sites in Introduction "
+        f"(0xE9000-0xEFB08) and read-together @{ADDR_TYPE2_1E5:#x}"
     )
-
-
-def _wait_patched(data: bytes) -> bool:
-    return all(
-        data[site : site + WAIT_LEN] == _wait_patched_bytes(site)
-        for site in WAIT_SITES
-    )
-
-
-def _apply_wait(data: bytearray) -> None:
-    for site in WAIT_SITES:
-        data[site : site + WAIT_LEN] = _wait_patched_bytes(site)
+    return True
 
 
 def _apply_show_nops(data: bytes) -> bool:
@@ -723,8 +756,6 @@ def _apply_show_vanilla(data: bytes) -> bool:
 def _apply_show_apply(data: bytearray) -> None:
     for site in SHOW_APPLY_SITES:
         data[site : site + 4] = NOP
-    for site in SHOW_APPLY_TAILS:
-        data[site : site + 4] = PATCHED_BX_LR
 
 
 def _title_jt_off(slot: int) -> int:
@@ -775,16 +806,12 @@ def _title_vanilla(data: bytes) -> bool:
         return False
     if data[ADDR_TITLE_OOR : ADDR_TITLE_OOR + 4] != VANILLA_TITLE_OOR:
         return False
-    if data[ADDR_TYPE2_1E5 : ADDR_TYPE2_1E5 + 4] != VANILLA_TYPE2_1E5:
-        return False
     if data[ADDR_TITLE_MSGID : ADDR_TITLE_MSGID + 4] != VANILLA_TITLE_MSGID:
         return False
     for slot in TITLE_JT_SLOTS:
         if data[_title_jt_off(slot) : _title_jt_off(slot) + 4] != VANILLA_TITLE_JT[slot]:
             return False
-    return all(
-        data[site : site + 4] == _b_to_apply_show(site) for site in SHOW_APPLY_TAILS
-    )
+    return True
 
 
 def _title_patched(data: bytes) -> bool:
@@ -831,14 +858,12 @@ def _title_patched(data: bytes) -> bool:
         return False
     if data[ADDR_TITLE_OOR : ADDR_TITLE_OOR + 4] != VANILLA_TITLE_OOR:
         return False
-    if data[ADDR_TYPE2_1E5 : ADDR_TYPE2_1E5 + 4] != PATCHED_TYPE2_1E5:
-        return False
     if data[ADDR_TITLE_MSGID : ADDR_TITLE_MSGID + 4] != VANILLA_TITLE_MSGID:
         return False
     for slot in TITLE_JT_SLOTS:
         if data[_title_jt_off(slot) : _title_jt_off(slot) + 4] != PATCHED_TITLE_JT_VA:
             return False
-    return all(data[site : site + 4] == PATCHED_BX_LR for site in SHOW_APPLY_TAILS)
+    return True
 
 
 def _apply_title(data: bytearray) -> None:
@@ -860,12 +885,9 @@ def _apply_title(data: bytearray) -> None:
     data[ADDR_TITLE_MGR_RELEASE : ADDR_TITLE_MGR_RELEASE + MGR_RELEASE_LEN] = PATCHED_TITLE_MGR_RELEASE
     data[ADDR_TITLE_CMP_MAX : ADDR_TITLE_CMP_MAX + 4] = VANILLA_TITLE_CMP_MAX
     data[ADDR_TITLE_OOR : ADDR_TITLE_OOR + 4] = VANILLA_TITLE_OOR
-    data[ADDR_TYPE2_1E5 : ADDR_TYPE2_1E5 + 4] = PATCHED_TYPE2_1E5
     data[ADDR_TITLE_MSGID : ADDR_TITLE_MSGID + 4] = VANILLA_TITLE_MSGID
     for slot in TITLE_JT_SLOTS:
         data[_title_jt_off(slot) : _title_jt_off(slot) + 4] = PATCHED_TITLE_JT_VA
-    for site in SHOW_APPLY_TAILS:
-        data[site : site + 4] = PATCHED_BX_LR
 
 
 def _revert_title(data: bytearray) -> None:
@@ -891,12 +913,9 @@ def _revert_title(data: bytearray) -> None:
     data[ADDR_TITLE_MGR_RELEASE : ADDR_TITLE_MGR_RELEASE + MGR_RELEASE_LEN] = VANILLA_TITLE_MGR_RELEASE
     data[ADDR_TITLE_CMP_MAX : ADDR_TITLE_CMP_MAX + 4] = VANILLA_TITLE_CMP_MAX
     data[ADDR_TITLE_OOR : ADDR_TITLE_OOR + 4] = VANILLA_TITLE_OOR
-    data[ADDR_TYPE2_1E5 : ADDR_TYPE2_1E5 + 4] = VANILLA_TYPE2_1E5
     data[ADDR_TITLE_MSGID : ADDR_TITLE_MSGID + 4] = VANILLA_TITLE_MSGID
     for slot in TITLE_JT_SLOTS:
         data[_title_jt_off(slot) : _title_jt_off(slot) + 4] = VANILLA_TITLE_JT[slot]
-    for site in SHOW_APPLY_TAILS:
-        data[site : site + 4] = _b_to_apply_show(site)
 
 
 def _sites_vanilla(data: bytes) -> bool:
@@ -920,17 +939,11 @@ def _manager_patched(data: bytes) -> bool:
 
 
 def _popup_vanilla(data: bytes) -> bool:
-    return (
-        data[ADDR_NODATA_BL : ADDR_NODATA_BL + 4] == _bl_to_syspopup()
-        and data[ADDR_NODATA2_BEQ : ADDR_NODATA2_BEQ + 4] == VANILLA_NODATA2_BEQ
-    )
+    return data[ADDR_NODATA2_BEQ : ADDR_NODATA2_BEQ + 4] == VANILLA_NODATA2_BEQ
 
 
 def _popup_patched(data: bytes) -> bool:
-    return (
-        data[ADDR_NODATA_BL : ADDR_NODATA_BL + 4] == NOP
-        and data[ADDR_NODATA2_BEQ : ADDR_NODATA2_BEQ + 4] == PATCHED_NODATA2_BEQ
-    )
+    return data[ADDR_NODATA2_BEQ : ADDR_NODATA2_BEQ + 4] == PATCHED_NODATA2_BEQ
 
 
 def _binds_vanilla(data: bytes) -> bool:
@@ -942,7 +955,6 @@ def _binds_nops(data: bytes) -> bool:
 
 
 def _apply_popup(data: bytearray) -> None:
-    data[ADDR_NODATA_BL : ADDR_NODATA_BL + 4] = NOP
     data[ADDR_NODATA2_BEQ : ADDR_NODATA2_BEQ + 4] = PATCHED_NODATA2_BEQ
 
 
@@ -962,25 +974,6 @@ def _show_nops(data: bytes) -> bool:
 def _apply_show(data: bytearray) -> None:
     for site in SHOW_SITES:
         data[site : site + 4] = NOP
-
-
-def _ui_jt_vanilla(data: bytes) -> bool:
-    return data[ADDR_UI_JT0 : ADDR_UI_JT0 + 4] == VANILLA_UI_JT0
-
-
-def _state0_vanilla(data: bytes) -> bool:
-    return data[ADDR_STATE0 : ADDR_STATE0 + STATE0_LEN] == VANILLA_STATE0
-
-
-def _state0_patched(data: bytes) -> bool:
-    return data[ADDR_STATE0 : ADDR_STATE0 + STATE0_LEN] == PATCHED_STATE0
-
-
-def _apply_ui_jt(data: bytearray) -> None:
-    data[ADDR_UI_JT0 : ADDR_UI_JT0 + 4] = VANILLA_UI_JT0
-    data[ADDR_STATE0 : ADDR_STATE0 + STATE0_LEN] = PATCHED_STATE0
-    data[ADDR_OPEN_WARN : ADDR_OPEN_WARN + 4] = PATCHED_OPEN_WARN
-    _apply_ui2(data)
 
 
 def _overlay_fn_vanilla(data: bytes) -> bool:
@@ -1126,17 +1119,9 @@ def _revert_14ed(data: bytearray) -> None:
 
 def _ui2_vanilla(data: bytes) -> bool:
     return (
-        data[ADDR_STATE4_SHOW : ADDR_STATE4_SHOW + 4] == VANILLA_STATE4_SHOW
-        and data[ADDR_EBE_START : ADDR_EBE_START + 4] == VANILLA_EBE_START
-        and data[ADDR_EBE_ST1 : ADDR_EBE_ST1 + 4] == VANILLA_EBE_ST1
-        and data[ADDR_EBE_ST4 : ADDR_EBE_ST4 + 4] == VANILLA_EBE_ST4
-        and data[ADDR_EBE_ST3 : ADDR_EBE_ST3 + 4] == VANILLA_EBE_ST3
-        and data[ADDR_TITLE_FAIL_BEQ : ADDR_TITLE_FAIL_BEQ + 4] == VANILLA_TITLE_FAIL_BEQ
+        data[ADDR_TITLE_FAIL_BEQ : ADDR_TITLE_FAIL_BEQ + 4] == VANILLA_TITLE_FAIL_BEQ
         and data[ADDR_TITLE_FAIL_STORES : ADDR_TITLE_FAIL_STORES + 4] == VANILLA_TITLE_FAIL_STORES
         and data[ADDR_TITLE_D201 : ADDR_TITLE_D201 + 4] == VANILLA_TITLE_D201
-        and data[ADDR_EE9_JT6 : ADDR_EE9_JT6 + 4] == VANILLA_EE9_JT6
-        and data[ADDR_EE9_ST6 : ADDR_EE9_ST6 + 4] == VANILLA_EE9_ST6
-        and _wait_vanilla(data)
         and _apply_show_vanilla(data)
         and _14ed_vanilla(data)
         and _overlay_fn_vanilla(data)
@@ -1146,17 +1131,9 @@ def _ui2_vanilla(data: bytes) -> bool:
 
 def _ui2_patched(data: bytes) -> bool:
     return (
-        data[ADDR_STATE4_SHOW : ADDR_STATE4_SHOW + 4] == PATCHED_STATE4_SHOW
-        and data[ADDR_EBE_START : ADDR_EBE_START + 4] == NOP
-        and data[ADDR_EBE_ST1 : ADDR_EBE_ST1 + 4] == PATCHED_EBE_STATE
-        and data[ADDR_EBE_ST4 : ADDR_EBE_ST4 + 4] == PATCHED_EBE_STATE
-        and data[ADDR_EBE_ST3 : ADDR_EBE_ST3 + 4] == PATCHED_EBE_STATE
-        and data[ADDR_TITLE_FAIL_BEQ : ADDR_TITLE_FAIL_BEQ + 4] == PATCHED_TITLE_FAIL_BEQ
+        data[ADDR_TITLE_FAIL_BEQ : ADDR_TITLE_FAIL_BEQ + 4] == PATCHED_TITLE_FAIL_BEQ
         and data[ADDR_TITLE_FAIL_STORES : ADDR_TITLE_FAIL_STORES + 4] == PATCHED_TITLE_FAIL_STORES
         and data[ADDR_TITLE_D201 : ADDR_TITLE_D201 + 4] == PATCHED_TITLE_D201
-        and data[ADDR_EE9_JT6 : ADDR_EE9_JT6 + 4] == PATCHED_EE9_JT6
-        and data[ADDR_EE9_ST6 : ADDR_EE9_ST6 + 4] == PATCHED_EE9_ST6
-        and _wait_patched(data)
         and _apply_show_nops(data)
         and _14ed_patched(data)
         and _overlay_fn_patched(data)
@@ -1165,17 +1142,9 @@ def _ui2_patched(data: bytes) -> bool:
 
 
 def _apply_ui2(data: bytearray) -> None:
-    data[ADDR_STATE4_SHOW : ADDR_STATE4_SHOW + 4] = PATCHED_STATE4_SHOW
-    data[ADDR_EBE_START : ADDR_EBE_START + 4] = NOP
-    data[ADDR_EBE_ST1 : ADDR_EBE_ST1 + 4] = PATCHED_EBE_STATE
-    data[ADDR_EBE_ST4 : ADDR_EBE_ST4 + 4] = PATCHED_EBE_STATE
-    data[ADDR_EBE_ST3 : ADDR_EBE_ST3 + 4] = PATCHED_EBE_STATE
     data[ADDR_TITLE_FAIL_BEQ : ADDR_TITLE_FAIL_BEQ + 4] = PATCHED_TITLE_FAIL_BEQ
     data[ADDR_TITLE_FAIL_STORES : ADDR_TITLE_FAIL_STORES + 4] = PATCHED_TITLE_FAIL_STORES
     data[ADDR_TITLE_D201 : ADDR_TITLE_D201 + 4] = PATCHED_TITLE_D201
-    data[ADDR_EE9_JT6 : ADDR_EE9_JT6 + 4] = PATCHED_EE9_JT6
-    data[ADDR_EE9_ST6 : ADDR_EE9_ST6 + 4] = PATCHED_EE9_ST6
-    _apply_wait(data)
     _apply_show_apply(data)
     _apply_14ed(data)
     _apply_overlay_fn(data)
@@ -1183,18 +1152,9 @@ def _apply_ui2(data: bytearray) -> None:
 
 
 def _revert_ui2(data: bytearray) -> None:
-    data[ADDR_STATE4_SHOW : ADDR_STATE4_SHOW + 4] = VANILLA_STATE4_SHOW
-    data[ADDR_EBE_START : ADDR_EBE_START + 4] = VANILLA_EBE_START
-    data[ADDR_EBE_ST1 : ADDR_EBE_ST1 + 4] = VANILLA_EBE_ST1
-    data[ADDR_EBE_ST4 : ADDR_EBE_ST4 + 4] = VANILLA_EBE_ST4
-    data[ADDR_EBE_ST3 : ADDR_EBE_ST3 + 4] = VANILLA_EBE_ST3
     data[ADDR_TITLE_FAIL_BEQ : ADDR_TITLE_FAIL_BEQ + 4] = VANILLA_TITLE_FAIL_BEQ
     data[ADDR_TITLE_FAIL_STORES : ADDR_TITLE_FAIL_STORES + 4] = VANILLA_TITLE_FAIL_STORES
     data[ADDR_TITLE_D201 : ADDR_TITLE_D201 + 4] = VANILLA_TITLE_D201
-    data[ADDR_EE9_JT6 : ADDR_EE9_JT6 + 4] = VANILLA_EE9_JT6
-    data[ADDR_EE9_ST6 : ADDR_EE9_ST6 + 4] = VANILLA_EE9_ST6
-    for site in WAIT_SITES:
-        data[site : site + WAIT_LEN] = _wait_vanilla_bytes(site)
     for site in SHOW_APPLY_SITES:
         data[site : site + 4] = _bl_to_apply_show(site)
     _revert_14ed(data)
@@ -1206,7 +1166,7 @@ def _apply_ui(data: bytearray) -> None:
     _apply_popup(data)
     _apply_binds(data)
     _apply_show(data)
-    _apply_ui_jt(data)
+    _apply_ui2(data)
 
 
 def is_vanilla(data: bytes) -> bool:
@@ -1221,9 +1181,7 @@ def is_vanilla(data: bytes) -> bool:
         and _popup_vanilla(data)
         and _binds_vanilla(data)
         and _show_vanilla(data)
-        and _ui_jt_vanilla(data)
-        and _state0_vanilla(data)
-        and data[ADDR_OPEN_WARN : ADDR_OPEN_WARN + 4] == VANILLA_OPEN_WARN
+        and _scenes_vanilla(data)
         and _ui2_vanilla(data)
     )
 
@@ -1236,9 +1194,7 @@ def is_patched(data: bytes) -> bool:
         and _popup_patched(data)
         and _binds_nops(data)
         and _show_nops(data)
-        and _ui_jt_vanilla(data)
-        and _state0_patched(data)
-        and data[ADDR_OPEN_WARN : ADDR_OPEN_WARN + 4] == PATCHED_OPEN_WARN
+        and _scenes_vanilla(data)
         and _ui2_patched(data)
     )
 
@@ -1388,6 +1344,7 @@ def _upgrade_title_mgr_release(data: bytearray) -> bool:
 
 def apply_patch(data: bytearray) -> bool:
     """Quiet missing NsData. Returns True if bytes changed."""
+    restored = _restore_scenes(data)
     if _restore_namecard_setup(data):
         return True
     if _upgrade_namecard_bars(data):
@@ -1401,49 +1358,18 @@ def apply_patch(data: bytearray) -> bool:
     if is_patched(data):
         print(
             f"[spotpass-skip] already patched "
-            f"FUN_000ea254 hide+dismiss + state4/ebe0c + TitleUI 0xd201 + "
-            f"apply-wait done + 0x2b61 show + 0x1e7 pane + SysPopup @{ADDR_NODATA_BL:#x}"
+            f"TitleUI 0xd201 + 0x2b61 show + 0x1e7 pane @{BIND_SITES[0]:#x}"
         )
-        return False
+        return restored
     if (
         _manager_patched(data)
         and _popup_patched(data)
         and _binds_nops(data)
         and _show_nops(data)
-        and _state0_patched(data)
-        and data[ADDR_OPEN_WARN : ADDR_OPEN_WARN + 4] == PATCHED_OPEN_WARN
-        and not _ui2_patched(data)
     ):
         _apply_ui2(data)
         print(
-            f"[spotpass-skip] state4 show @{ADDR_STATE4_SHOW:#x} -> bx lr; "
-            f"FUN_000ebe0c skip apply + state 7; FUN_000ee9f0 skip applying-wait; "
-            f"FUN_0062fa8c wait -> done; NOP FUN_00443cd8; TitleUI skip 0xd201"
-        )
-        return True
-    if (
-        _manager_patched(data)
-        and _popup_patched(data)
-        and _binds_nops(data)
-        and _show_nops(data)
-        and _state0_patched(data)
-        and data[ADDR_OPEN_WARN : ADDR_OPEN_WARN + 4] != PATCHED_OPEN_WARN
-    ):
-        data[ADDR_OPEN_WARN : ADDR_OPEN_WARN + 4] = PATCHED_OPEN_WARN
-        _apply_ui2(data)
-        print(f"[spotpass-skip] FUN_000ea964 @{ADDR_OPEN_WARN:#x} -> bx lr")
-        return True
-    if (
-        _manager_patched(data)
-        and _popup_patched(data)
-        and _binds_nops(data)
-        and _show_nops(data)
-        and not _state0_patched(data)
-    ):
-        _apply_ui_jt(data)
-        print(
-            f"[spotpass-skip] FUN_000ea254 state0 @{ADDR_STATE0:#x} hide +0xa8 "
-            f"then dismiss 0x001EA6C4"
+            f"[spotpass-skip] NOP FUN_00443cd8 @{SHOW_APPLY_SITES[0]:#x}; TitleUI skip 0xd201"
         )
         return True
     if (
@@ -1453,27 +1379,26 @@ def apply_patch(data: bytearray) -> bool:
         and _show_vanilla(data)
     ):
         _apply_show(data)
-        _apply_ui_jt(data)
+        _apply_ui2(data)
         print(
             f"[spotpass-skip] NOP {len(SHOW_SITES)} bl FUN_004b17b0 "
-            f"(0x2b61 show, first @{SHOW_SITES[0]:#x}); "
-            f"FUN_000ea254 jt0 -> dismiss"
+            f"(0x2b61 show, first @{SHOW_SITES[0]:#x})"
         )
         return True
     if _manager_patched(data) and _popup_patched(data) and _binds_vanilla(data) and _show_vanilla(data):
         _apply_binds(data)
         _apply_show(data)
-        _apply_ui_jt(data)
+        _apply_ui2(data)
         print(
             f"[spotpass-skip] NOP {len(BIND_SITES)} bl FUN_004b119c + "
-            f"{len(SHOW_SITES)} bl FUN_004b17b0; FUN_000ea254 jt0 -> dismiss"
+            f"{len(SHOW_SITES)} bl FUN_004b17b0"
         )
         return True
     if _manager_patched(data) and _popup_vanilla(data) and _binds_vanilla(data) and _show_vanilla(data):
         _apply_ui(data)
         print(
-            f"[spotpass-skip] NOP bl FUN_00319320 @{ADDR_NODATA_BL:#x}; "
-            f"NOP pane bind/show (0x1e7 / 0x2b61); FUN_000ea254 jt0 -> dismiss"
+            f"[spotpass-skip] b @{ADDR_NODATA2_BEQ:#x}; "
+            f"NOP pane bind/show (0x1e7 / 0x2b61)"
         )
         return True
     if not is_vanilla(data):
@@ -1488,10 +1413,8 @@ def apply_patch(data: bytearray) -> bool:
     data[ADDR_MOVEQ : ADDR_MOVEQ + 4] = PATCHED_MOVEQ
     _apply_ui(data)
     print(
-        f"[spotpass-skip] FUN_000ea254 jt0 @{ADDR_UI_JT0:#x} -> dismiss; "
-        f"NOP {len(SHOW_SITES)} bl FUN_004b17b0 (0x2b61 show); "
+        f"[spotpass-skip] NOP {len(SHOW_SITES)} bl FUN_004b17b0 (0x2b61 show); "
         f"NOP {len(BIND_SITES)} bl FUN_004b119c (0x1e7 pane); "
-        f"NOP bl FUN_00319320 @{ADDR_NODATA_BL:#x}; "
         f"NOP {len(DIALOG_SITES)} FUN_0059a010; "
         f"jt0 @{ADDR_JT0:#x} -> NewFlag; @{ADDR_MOVEQ:#x} moveq r0,#4 -> #0"
     )
@@ -1508,17 +1431,13 @@ def revert_patch(data: bytearray) -> bool:
         data[site : site + 4] = _bl_to_dialog(site)
     data[ADDR_JT0 : ADDR_JT0 + 4] = VANILLA_JT0
     data[ADDR_MOVEQ : ADDR_MOVEQ + 4] = VANILLA_MOVEQ
-    data[ADDR_NODATA_BL : ADDR_NODATA_BL + 4] = _bl_to_syspopup()
     data[ADDR_NODATA2_BEQ : ADDR_NODATA2_BEQ + 4] = VANILLA_NODATA2_BEQ
     for site in BIND_SITES:
         data[site : site + 4] = _bl_to_bind(site)
     for site in SHOW_SITES:
         data[site : site + 4] = _bl_to_show(site)
-    data[ADDR_UI_JT0 : ADDR_UI_JT0 + 4] = VANILLA_UI_JT0
-    data[ADDR_STATE0 : ADDR_STATE0 + STATE0_LEN] = VANILLA_STATE0
-    data[ADDR_OPEN_WARN : ADDR_OPEN_WARN + 4] = VANILLA_OPEN_WARN
     _revert_ui2(data)
-    print("[spotpass-skip] restored FUN_000ea254 state0 + 0x2b61 show + 0x1e7 pane + FUN_00319320 + FUN_0059a010")
+    print("[spotpass-skip] restored 0x2b61 show + 0x1e7 pane + title + FUN_0059a010")
     return True
 
 
@@ -1531,10 +1450,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.dry_run:
         print(
-            f"FUN_000ea254 jt0 @{ADDR_UI_JT0:#x} 0x001EA2A0 -> 0x001EA6C4; "
             f"NOP {len(SHOW_SITES)} bl FUN_004b17b0 (first @{SHOW_SITES[0]:#x}); "
             f"NOP {len(BIND_SITES)} bl FUN_004b119c (first @{BIND_SITES[0]:#x}); "
-            f"NOP bl FUN_00319320 @{ADDR_NODATA_BL:#x}; "
             f"b @{ADDR_NODATA2_BEQ:#x}; "
             f"NOP {len(DIALOG_SITES)} bl FUN_0059a010 "
             f"(first @{DIALOG_SITES[0]:#x}); "

@@ -3,8 +3,9 @@
 ``patch_camera_restore_default`` shows the softkey (slot 3). This makes a tap
 open a Yes/No dialog and, on Yes, reset the equipment. Both hooks are in the
 list update ``0x002D0438`` (r4 = camera-settings operator, r6 = softkey
-manager); the caves live in the dead body of ``FUN_000EA964``, which
-``patch_spotpass_skip`` turns into ``bx lr`` at its first word.
+manager); the caves live in the dead body of ``FUN_00608CAC``. Its callers are
+``FUN_006092C8`` (``SpotPass_UnpackTables``), which ``patch_spotpass_embed``
+stubs to return 1, and ``0x0060936C``, which nothing in the game calls.
 
 Press (``ldrb r0, [r6, #0xdb]`` @ ``0x002D07C8``, Back's pressed byte): the
 cave reads slot 3's pressed byte ``[r6+0x10f]`` (slot ``mgr+0x6C+3*0x34``,
@@ -50,14 +51,14 @@ from __future__ import annotations
 import hashlib
 import struct
 
-# Dead body of FUN_000EA964 (entry stubbed to bx lr by patch_spotpass_skip).
-# The rest of the body, up to its literal pool end 0x000EAB80, belongs to
-# patch_title_engpatch_info.
-ADDR_STUB = 0x000EA964
-STUB_PATCHED = bytes.fromhex("1eff2fe1")  # bx lr
-CAVE_START = 0x000EA968
-CAVE_END = 0x000EAA60
-CAVE_VANILLA_SHA256 = "beb9bef8b7acef4fe94722c87f11d2b3a8f7383cc5d60d40b6ecbd36c11e9628"
+# Dead FUN_00608CAC (0x608CAC-0x608EE8), called only by the SpotPass unpack
+# that patch_spotpass_embed stubs and by an unreferenced sibling. The next
+# part, up to 0x00608EC4, belongs to patch_title_engpatch_info.
+ADDR_STUB = 0x006092C8
+STUB_PATCHED = bytes.fromhex("0100a0e31eff2fe1")  # mov r0, #1; bx lr
+CAVE_START = 0x00608CAC
+CAVE_END = 0x00608DA4
+CAVE_VANILLA_SHA256 = "3e4b5a989949ad07f23432b8b69abeb8316ebdd13c6b9aba31fde4c9427c9740"
 
 HOOK_PRESS = 0x002D07C8
 HOOK_PRESS_VANILLA = bytes.fromhex("db00d6e5")  # ldrb r0, [r6, #0xdb]
@@ -232,8 +233,8 @@ def apply_patch(data: bytearray) -> bool:
     if is_patched(data):
         print(f"[camera-reset] already applied @{CAVE_START:#x}")
         return False
-    if data[ADDR_STUB : ADDR_STUB + 4] != STUB_PATCHED:
-        raise ValueError(f"{ADDR_STUB:#x} is not bx lr; apply patch_spotpass_skip first")
+    if data[ADDR_STUB : ADDR_STUB + len(STUB_PATCHED)] != STUB_PATCHED:
+        raise ValueError(f"{ADDR_STUB:#x} is not stubbed; apply patch_spotpass_embed first")
     got = hashlib.sha256(bytes(data[CAVE_START:CAVE_END])).hexdigest()
     if got != CAVE_VANILLA_SHA256:
         raise ValueError(f"dead body @{CAVE_START:#x} is not vanilla")

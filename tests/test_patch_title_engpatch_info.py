@@ -85,7 +85,7 @@ def test_apply_refuses_without_the_stubs():
     data = bytearray(info.HUB_TOUCH_SLOT + 0x10)
     with pytest.raises(ValueError, match="spotpass"):
         info.apply_patch(data)
-    data[rst.ADDR_STUB : rst.ADDR_STUB + 4] = rst.STUB_PATCHED
+    data[rst.ADDR_STUB : rst.ADDR_STUB + len(rst.STUB_PATCHED)] = rst.STUB_PATCHED
     with pytest.raises(ValueError, match="eula"):
         info.apply_patch(data)
 
