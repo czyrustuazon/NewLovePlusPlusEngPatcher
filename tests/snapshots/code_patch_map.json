@@ -1,6 +1,6 @@
 {
  "vanilla_sha256": "a83d349d0a000a127f93f743c038921903a2aae111b4b9005aadd446324ab890",
- "final_sha256": "1260f86404be897ebb752ac3d2a207bfbe4a1c1a275d56a2123687085169a125",
+ "final_sha256": "9f1327d511c011935da0e693836b20f057b0877f2394ae2c3416a0cba313c83b",
  "steps": [
   {
    "name": "apply_name_pane_patches",
@@ -257,7 +257,7 @@
   },
   {
    "name": "apply_spotpass_embed",
-   "written_sha256": "f89de8e3413208755aa5bab3746171ca568d749050c2f442500371a3932d6db2",
+   "written_sha256": "a4df993ee421a3fe1ef4d17441766ff205947f81cfa6074dcb377aca9faa27b6",
    "ranges": [
     "0x04fc20-0x04fc24",
     "0x04fc58-0x04fc5c",
@@ -270,8 +270,6 @@
     "0x14f018-0x14f01c",
     "0x195fe0-0x195fe4",
     "0x1fc308-0x1fc3a4",
-    "0x30c008-0x30c00c",
-    "0x30c198-0x30c19c",
     "0x3d7064-0x3d7068",
     "0x3d70bc-0x3d70c0",
     "0x3e6948-0x3e694c",

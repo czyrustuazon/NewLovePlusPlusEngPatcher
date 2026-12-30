@@ -225,17 +225,17 @@ PATCHED_WEB_LIST_HOLD = VANILLA_WEB_LIST_HOLD  # SaveErase
 # vanilla for the same reason: it is what attaches Lyt_Bg.
 ADDR_WEB_OPEN_LAYOUT = 0x0005B5F0  # bl FUN_00195fa4
 VANILLA_WEB_OPEN_LAYOUT = bytes.fromhex("6bea04eb")
-# Message id 80 returns pack 0x1901 slot 356 ("No data."). Slot 178 is the
-# retitled issue line. Same draw path; does not touch Lyt_Bg.
-ADDR_NODATA_MSG80 = 0x0030C198  # mov r0, #0x164
-VANILLA_NODATA_MSG80 = bytes.fromhex("590fa0e3")
-PATCHED_NODATA_MSG80 = bytes.fromhex("b200a0e3")  # mov r0, #0xb2 (slot 178)
-# Message id 3 is the other slot for this sentence (pack 0x1001 slot 23).
-# Both dialog copies call the switch. The in-room copy is the vmethod
-# at 0x629998; returning -1 makes it skip the text gate.
-ADDR_NODATA_MSG3 = 0x0030C008  # mov r0, #0x17
-VANILLA_NODATA_MSG3 = bytes.fromhex("1700a0e3")
-PATCHED_NODATA_MSG3 = bytes.fromhex("0000e0e3")  # mvn r0, #0
+# FUN_0030BE90 (0x30BE90..0x30C1D0) maps a special-day type to its calendar
+# event id. The event condition check FUN_0030628C and FUN_00629CB4 read it.
+# It was once taken for the "No data." message lookup, and two entries were
+# changed: type 80 to event 178, type 3 to -1 (no date check). Both stay
+# vanilla: PATCHED_* == VANILLA_* so apply_patch also repairs older images.
+ADDR_SPECIAL_DAY80 = 0x0030C198  # mov r0, #0x164
+VANILLA_SPECIAL_DAY80 = bytes.fromhex("590fa0e3")
+PATCHED_SPECIAL_DAY80 = VANILLA_SPECIAL_DAY80
+ADDR_SPECIAL_DAY3 = 0x0030C008  # mov r0, #0x17
+VANILLA_SPECIAL_DAY3 = bytes.fromhex("1700a0e3")
+PATCHED_SPECIAL_DAY3 = VANILLA_SPECIAL_DAY3
 # Empty spot content tells the room screen command 3, which opens the
 # ERROR card. State 6 (0x149D00) is the tap that still showed the card.
 # The content bind has the same notify at 0x14A0CC. Skip both.
@@ -244,9 +244,9 @@ ADDR_WEB_EMPTY_NOTIFY = 0x00149D00  # blx parent vtable+0x4c, r1 = 3
 VANILLA_WEB_EMPTY_NOTIFY = bytes.fromhex("3cff2fe1")
 ADDR_WEB_EMPTY_NOTIFY2 = 0x0014A0CC
 VANILLA_WEB_EMPTY_NOTIFY2 = bytes.fromhex("3cff2fe1")
-# Message id 3 returns pack 0x1001 slot 23, the other STRI for this card.
-# Parent notifies were not it. Return before the dialog is built.
-ADDR_MSG3_ENTRY = 0x0030628C  # stmdb of the message dialog
+# Entry of the event condition check. An older build returned from it at
+# once; apply_patch writes the vanilla word back.
+ADDR_MSG3_ENTRY = 0x0030628C  # stmdb of FUN_0030628C
 VANILLA_MSG3_ENTRY = bytes.fromhex("f04f2de9")
 ADDR_WEB_WATCHER_ST9_DUP = 0x0005AC04  # FUN_0005abd4 empty count → 9
 VANILLA_WEB_WATCHER_ST9_DUP = bytes.fromhex("0900a0e3")
@@ -683,8 +683,8 @@ MAGLIST_WORD_SITES = (
     (ADDR_WEB_WATCHER_EMPTY_BL, VANILLA_WEB_WATCHER_EMPTY_BL, PATCHED_WEB_WATCHER_EMPTY_BL),
     (ADDR_WEB_LIST_HOLD, VANILLA_WEB_LIST_HOLD, PATCHED_WEB_LIST_HOLD),
     (ADDR_WEB_OPEN_LAYOUT, VANILLA_WEB_OPEN_LAYOUT, VANILLA_WEB_OPEN_LAYOUT),
-    (ADDR_NODATA_MSG80, VANILLA_NODATA_MSG80, PATCHED_NODATA_MSG80),
-    (ADDR_NODATA_MSG3, VANILLA_NODATA_MSG3, PATCHED_NODATA_MSG3),
+    (ADDR_SPECIAL_DAY80, VANILLA_SPECIAL_DAY80, PATCHED_SPECIAL_DAY80),
+    (ADDR_SPECIAL_DAY3, VANILLA_SPECIAL_DAY3, PATCHED_SPECIAL_DAY3),
     (ADDR_WEB_EMPTY_NOTIFY, VANILLA_WEB_EMPTY_NOTIFY, ARM_NOP),
     (ADDR_WEB_EMPTY_NOTIFY2, VANILLA_WEB_EMPTY_NOTIFY2, ARM_NOP),
     (ADDR_MYROOM_NODATA_WIN, VANILLA_MYROOM_NODATA_WIN, ARM_NOP),
@@ -2207,7 +2207,7 @@ def apply_patch(data: bytearray) -> bool:
         f"has-rows/bind flags + parent MagList skip/st0, "
         f"payload {len(payload)} B @ {ADDR_SPOTPASS_PAYLOAD:#x}, "
         f"open layout @{ADDR_WEB_OPEN_LAYOUT:#x} vanilla (room backdrop), "
-        f"msg80 slot @{ADDR_NODATA_MSG80:#x} -> 178, "
+        f"special-day events @{ADDR_SPECIAL_DAY3:#x}/{ADDR_SPECIAL_DAY80:#x} vanilla, "
         f"skip empty notify @{ADDR_WEB_EMPTY_NOTIFY:#x}/{ADDR_WEB_EMPTY_NOTIFY2:#x}, "
         f"skip slot 356 @{ADDR_SLOT_SUM:#x}"
     )

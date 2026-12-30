@@ -1817,7 +1817,7 @@ Both calls are `nop` (`00f020e3`). The decrement stays paired with the increment
 
 ### 16.9 In-room Watcher ERROR card is the Town Guide book (2026-09-24)
 
-The bottom-screen **ERROR / sentence / OK** box on the in-room とわのウォッチャー tap is **not** `FUN_0005b49c`, message id 80, the layout-29 store at `0x000F3ED8`, or the menu mapper at `0x00100DA0`. Those were patched in turn and the card stayed. §16.8’s “Myroom layout 0xC, not TownGuide” line is that other operator. This tap is the tick at **`0x003E67C8`** (vtable word at file `0x00722EB0`).
+The bottom-screen **ERROR / sentence / OK** box on the in-room とわのウォッチャー tap is **not** `FUN_0005b49c`, message id 80, the layout-29 store at `0x000F3ED8`, or the menu mapper at `0x00100DA0`. Those were patched in turn and the card stayed. (**Correction, 2026-12-30:** “message id 80” and “message id 3” were never messages. `FUN_0030BE90` maps special-day types to calendar event ids for the event condition check `FUN_0030628C`. The leftover edits at `0x30C008` and `0x30C198` gave two special days the wrong date test; both are vanilla again.) §16.8’s “Myroom layout 0xC, not TownGuide” line is that other operator. This tap is the tick at **`0x003E67C8`** (vtable word at file `0x00722EB0`).
 
 `FUN_00195fa4` both links a one-line message record and returns a packed layout id. The sentence is pack **`0x1901`**, slot = table A[`layout`] + `mode` (halfwords at file `0x006C6F5C`). Slot **356** is STRI **3346** `データがありません。` Table A base **355** is layout **29**, so mode **1** is the only pair that prints that sentence. State 6 (`0x003E6DB8`) does exactly that when `[this+0x88]==0`:
 
