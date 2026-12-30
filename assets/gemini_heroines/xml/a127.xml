@@ -137,7 +137,7 @@
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>No, thanks.</Dialog>
+          <Dialog>It's okay.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -377,7 +377,7 @@
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>It is.</Dialog>
+          <Dialog>No.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>

@@ -464,7 +464,7 @@ that nervous.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>This is no good. Geez...</Dialog>
+          <Dialog>Not yet. Geez...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -576,9 +576,9 @@ unexpectedly warm... Hehe.</Dialog>
           <Dialog>Hehe. So warm.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yes...</Dialog>
-          <Dialog>So this is what it feels like
-to hold a guy's hand. My heart
-is throbbing. Hehe.</Dialog>
+          <Dialog>And it's a boy's hand. It
+makes my heart race a little.
+Hehe.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -616,9 +616,8 @@ is throbbing. Hehe.</Dialog>
           <Dialog>Ah...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Sorry. Did it hurt？</Dialog>
-          <Dialog>No, that's not the case. I was
-thinking that you are a man,
-and...</Dialog>
+          <Dialog>No, not that. I just thought,
+you really are a boy...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -653,7 +652,8 @@ and...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Can you hold my hand tightly？</Dialog>
+          <Dialog>You can hold it tighter, you
+know.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>...Like this？</Dialog>
           <Dialog>...Hehe, I thought you would
@@ -732,8 +732,8 @@ happy.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Why am I feeling so happy like
-this...？</Dialog>
+          <Dialog>Somehow... I feel all light
+and floaty...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>？</Dialog>
           <Dialog>We're just holding hands...
@@ -907,16 +907,15 @@ mind.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hehe... A success.</Dialog>
+          <Dialog>Hehe... You pass, I guess.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>You holding my hand. I can
-feel the touch from your palm
-and your fingers. This is such
-a success.</Dialog>
-          <Dialog>Hehe. Something a little
-cheesy like this is okay,
-right？</Dialog>
+          <Dialog>How tight you hold my hand,
+the feel of your palm and
+fingers... It all passes.</Dialog>
+          <Dialog>Hehe. I'm biased since I'm
+your girlfriend, but that's
+okay, right？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -954,9 +953,9 @@ right？</Dialog>
           <Dialog>I'm happy... Hehe.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>That we're holding hands like
-this. We're really like
-lovers, right？</Dialog>
+          <Dialog>Holding hands like this...
+We're just like a couple,
+aren't we？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -991,7 +990,7 @@ lovers, right？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, is it too loud？</Dialog>
+          <Dialog>Hey, isn't it loud？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Eh？ What？</Dialog>
           <Dialog>My heartbeats... No, never
@@ -1034,8 +1033,8 @@ mind.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>...This is unexpectedly
-exciting.</Dialog>
+          <Dialog>...My heart's beating faster
+than I expected.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What？</Dialog>
           <Dialog>We're just holding hands. I
@@ -1160,11 +1159,13 @@ it, we are lovers.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Can we hook our fingers？</Dialog>
+          <Dialog>Shall we lace our fingers,
+too？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Eh？</Dialog>
-          <Dialog>We're lovers, so this is
-natural, right？ ...Come on.</Dialog>
+          <Dialog>We're a couple, so lacing
+fingers is fine, right？
+...Here.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1224,9 +1225,9 @@ like lovers, right？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I feel like it's a bit
-unfortunate that we've arrived
-this soon...</Dialog>
+          <Dialog>I can't wait to get there, but
+getting there soon feels like
+a waste, too...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1266,7 +1267,7 @@ this soon...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>We're here already？</Dialog>
+          <Dialog>Are we almost there？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1306,8 +1307,8 @@ this soon...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>What a great time, it went by
-so quickly...</Dialog>
+          <Dialog>Good times are over before you
+know it, aren't they...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1347,7 +1348,7 @@ so quickly...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>We're here.</Dialog>
+          <Dialog>We're almost there.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1407,9 +1408,9 @@ so quickly...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Someone here just doesn't want
-to hold my hand. Isn't that
-regrettable？</Dialog>
+          <Dialog>Someone didn't hold my hand.
+That's my biggest regret,
+maybe？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1487,11 +1488,9 @@ garden？</Dialog>
           <Dialog>Where？</Dialog>
           <Dialog>Look, right there. See？</Dialog>
           <Dialog>You're right.</Dialog>
-          <Dialog>Hehe. Although I want you to
-always keep your eyes on me,
-it's such a waste if you don't
-look at your surroundings at
-all.</Dialog>
+          <Dialog>Hehe. Looking at me is nice,
+but it's a waste if you don't
+look around, too, you know？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1536,8 +1535,7 @@ all.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Ah, that house's
-reconstruction has finished.</Dialog>
+          <Dialog>Ah, this house was rebuilt.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Look at the nameplate. It's
 made of wood and has a heart
@@ -1547,7 +1545,7 @@ they're newlyweds？</Dialog>
           <Dialog>Hehe. It would be nice to have
 something like that when we
 build our home.</Dialog>
-          <Dialog>I think so... What？ Our？</Dialog>
+          <Dialog>Yeah... Huh？ Our home？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1606,9 +1604,8 @@ the Showa era, right？</Dialog>
           <Dialog>I wonder if there's a public
 bath nearby.</Dialog>
           <Dialog>A public bath？ Why？</Dialog>
-          <Dialog>Eh？ I think people who lived
-in apartments in the Showa era
-relied on public baths,
+          <Dialog>Eh？ A Showa apartment always
+comes with a public bath,
 right？</Dialog>
         </Dialogs>
       </SDL2>
@@ -1663,21 +1660,19 @@ right？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah... That mansion... I think
-I've seen it in a movie.</Dialog>
+          <Dialog>Ah... That apartment building
+might've been in a movie.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Which one？</Dialog>
           <Dialog>Look, right there. I know I've
 seen that balcony from
 somewhere before.</Dialog>
-          <Dialog>That one？ It looks like a
-nice mansion... Do you
-remember which movie you saw
-it from？</Dialog>
+          <Dialog>That one？ It's a nice
+building... Do you remember
+which movie it was in？</Dialog>
           <Dialog>I think it was a horror movie
-where the whole family became
-ghosts... Hmm, which one was
-that？</Dialog>
+where the whole building was a
+monster's body... Or was it？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1727,15 +1722,14 @@ that？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah... Hey, hey. Do you think
-that old house feels nice？</Dialog>
+          <Dialog>Ah... Hey, hey. That old house
+over there has just the right
+look, don't you think？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Eh？ Don't you think it
-somehow belongs in a horror
-movie？</Dialog>
-          <Dialog>Well... I was thinking it was
-like a witch's hut.</Dialog>
-          <Dialog>...A witch's hut？</Dialog>
+          <Dialog>That？ By "the right look," do
+you mean like a horror movie？</Dialog>
+          <Dialog>No, I mean a witch's house.</Dialog>
+          <Dialog>...A witch's house？</Dialog>
           <Dialog>But it's too bad that it
 doesn't have a chimney. That's
 disappointing.</Dialog>
@@ -1797,13 +1791,11 @@ little birds on the power
 cable.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>...Hmm, you're right.</Dialog>
-          <Dialog>Hehe. They're cuddling close
-together... I wonder if they
-see us the same way as we see
-them.</Dialog>
-          <Dialog>Well... Shall we show them
-that we're cuddling close
-together, too？</Dialog>
+          <Dialog>Hehe. They're snuggling... But
+to them, maybe we look like
+the ones snuggling？</Dialog>
+          <Dialog>Um... Should we make it look
+that way？</Dialog>
           <Dialog>Geez... You could do something
 like that without asking.</Dialog>
         </Dialogs>
@@ -1859,9 +1851,9 @@ like that without asking.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>...Do you think they're
 staring at us？</Dialog>
-          <Dialog>Yeah... And there are more and
-more of them coming this way.
-Why's that？</Dialog>
+          <Dialog>Yeah... There've been a lot
+more of them for a while now.
+I wonder why.</Dialog>
           <Dialog>I don't feel good about this.
 Let's get out of here, okay？</Dialog>
           <Dialog>Ah, okay. Somehow, this is a
@@ -1922,8 +1914,8 @@ little scary...</Dialog>
           <Dialog>Ah... So cute... That kitten
 on the wall is so cute.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Eh？ Is it sleeping？ And look
-at its tail...</Dialog>
+          <Dialog>Eh, is it asleep？ But its
+tail is...</Dialog>
           <Dialog>Hehe. It might be dreaming
 about chasing a mouse, huh？</Dialog>
           <Dialog>Do cats dream too？</Dialog>
@@ -1985,9 +1977,9 @@ dog. It's big.</Dialog>
           <Dialog>Hehe. It's looking this way.</Dialog>
           <Dialog>Look how it's wagging its tail
 happily...</Dialog>
-          <Dialog>Sorry. This big sister already
-has this one to take care of.
-Hehe.</Dialog>
+          <Dialog>Sorry, I can't play with you.
+I've got my hands full with
+this one. Hehe.</Dialog>
           <Dialog>(This one...？ Did she mean
 me？)</Dialog>
         </Dialogs>
@@ -2050,9 +2042,9 @@ me？)</Dialog>
 went in there...</Dialog>
           <Dialog>In there... You mean there's a
 peacock in there？</Dialog>
-          <Dialog>Is it someone's pet？ ...But
-do people raise peacocks as
-pets？ That's amazing.</Dialog>
+          <Dialog>Is it a pet？ But keeping a
+peacock... I get why, but
+wow.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2114,7 +2106,7 @@ disappeared.</Dialog>
 you. I see... So you'll
 disappear someday, too...</Dialog>
           <Dialog>I won't disappear！</Dialog>
-          <Dialog>...Hehe, is that so？</Dialog>
+          <Dialog>...Hehe, really？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2167,7 +2159,7 @@ disappear someday, too...</Dialog>
           <Dialog>Ah... Was that a shooting
 star？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>In the middle of the day？</Dialog>
+          <Dialog>At this hour？</Dialog>
           <Dialog>...Ah, I forgot to make a
 wish. What a waste...</Dialog>
           <Dialog>What did you want to wish
@@ -2222,18 +2214,16 @@ for？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, something smells nice...
-What was that smell？</Dialog>
+          <Dialog>Ah, that smells nice... I
+wonder what it is.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Smell？ I didn't smell
 anything... .Was it just your
 imagination？</Dialog>
-          <Dialog>Eh？ Come on, the smell was...
-I don't really know how to
-describe it.</Dialog>
-          <Dialog>▲姉ヶ崎＊▲.
-I only know that your
-hair smells nice...</Dialog>
+          <Dialog>Eh？ You know, this... How do
+I put it？ You can't tell？</Dialog>
+          <Dialog>I can tell your hair smells
+nice, ▲姉ヶ崎＊▲...</Dialog>
           <Dialog>Geez... That's like a surprise
 attack. You're so crafty.</Dialog>
         </Dialogs>
@@ -2293,10 +2283,9 @@ to rain... right？</Dialog>
 time walking with you...</Dialog>
           <Dialog>...Let's hurry and go before
 it starts raining, okay？</Dialog>
-          <Dialog>No. Even if it rains, we can
-share this umbrella,
-right...？ Hehe. Do you hate
-that？</Dialog>
+          <Dialog>No. Even if it rains, we'd
+share one umbrella... right？
+Hehe. Do you dislike that？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2336,8 +2325,8 @@ that？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hmm... No, geez... Something
-got in my eyes...</Dialog>
+          <Dialog>Mm... Oh no, geez... Something
+got in my eye...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Are you okay？</Dialog>
           <Dialog>No, this is bad. Can you take
@@ -2522,13 +2511,13 @@ be happy...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What's wrong？ You look
 surprised...</Dialog>
-          <Dialog>Ah, well... Do you happen to
-have a twin brother or a
-cousin that looks like you？</Dialog>
+          <Dialog>Ah, um... Do you have a
+brother or relative who looks
+just like you？</Dialog>
           <Dialog>No, I don't...</Dialog>
-          <Dialog>Okay then... I just saw a guy
-who looked exactly like you.
-That's why I was surprised.</Dialog>
+          <Dialog>Then was it my imagination？ I
+saw a boy just like you... It
+surprised me.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2647,14 +2636,13 @@ you're cute, I'll forgive you.</Dialog>
           <Dialog>...Hehe.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>Come on. There was a girl who
-just ran by, right？</Dialog>
-          <Dialog>Yeah... Somehow, she was
-smiling happily, huh？</Dialog>
-          <Dialog>Could it be love？ Even for a
-small girl, when she's in love
-she can smile like that...
-right？</Dialog>
+          <Dialog>You know the little girl who
+just ran by？</Dialog>
+          <Dialog>Yeah. ...How do I put it, the
+girl with the happy smile？</Dialog>
+          <Dialog>Could it be love？ Even little
+girls are girls. It made me
+smile to think that...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2704,8 +2692,8 @@ right？</Dialog>
           <Dialog>...Hehe. You protected me in
 such casual manner.</Dialog>
           <Dialog>Well...</Dialog>
-          <Dialog>Now you make me feel very glad
-to be your girlfriend.</Dialog>
+          <Dialog>It just sank in that I'm your
+girlfriend.</Dialog>
           <Dialog>Okay... Well, this kind of
 makes me feel embarrassed...</Dialog>
         </Dialogs>
@@ -2769,13 +2757,11 @@ very big motorcycle.</Dialog>
           <Dialog>That's cool...</Dialog>
           <Dialog>Do you want to ride that kind
 of motorcycle, too？</Dialog>
-          <Dialog>A little bit, I think... Will
-you ride on the back of it if
-I get one？</Dialog>
-          <Dialog>Hehe, sure. But wouldn't it be
-a problem to travel by bike
-when our family members
-increase？</Dialog>
+          <Dialog>A little... If I get to ride
+one, will you sit behind me？</Dialog>
+          <Dialog>Hehe, sure. But a bike would
+be a problem once our family
+grows, you know？</Dialog>
           <Dialog>(F-Family...？)</Dialog>
         </Dialogs>
       </SDL2>
@@ -2833,12 +2819,11 @@ looks like a toy car...</Dialog>
 very small.</Dialog>
           <Dialog>But I think a small car is
 easier to drive...</Dialog>
-          <Dialog>▲姉ヶ崎＊▲,
-do you drive？</Dialog>
-          <Dialog>Hehe. Well, when I get a
-driver's license, will you let
-this big sister take you for a
-ride？</Dialog>
+          <Dialog>Will you be the driver,
+▲姉ヶ崎＊▲？</Dialog>
+          <Dialog>Hehe, I guess. When I get my
+license, shall your big sister
+take you somewhere？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2892,8 +2877,9 @@ ride？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Eh？ That's an extremely
-expensive foreign car, right？</Dialog>
+          <Dialog>Isn't that one of those
+foreign cars that cost tens of
+millions of yen？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Well, I'm not sure. But I can
 tell that it's a luxurious car
@@ -2959,14 +2945,14 @@ expensive cars.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Ah, another ambulance.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Another？</Dialog>
+          <Dialog>Again？</Dialog>
           <Dialog>Didn't you hear the sirens
 just a while ago？</Dialog>
           <Dialog>I see...</Dialog>
-          <Dialog>Geez, if you keep spacing out
-like this, you might get in an
-accident. I don't want to see
-you in an ambulance, okay？</Dialog>
+          <Dialog>Geez. If you space out, you'll
+have an accident and end up in
+an ambulance. I'd hate that,
+okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3104,11 +3090,10 @@ getting loose.</Dialog>
           <Dialog>......</Dialog>
           <Dialog>What's wrong？</Dialog>
           <Dialog>A lion... Ah, a costume？ No,
-it can't be. Why is it walking
-there...？ And with that
-collar？</Dialog>
-          <Dialog>What's wrong？ I think you
-just saw something impossible.</Dialog>
+it isn't. Is it on a walk？
+Huh？ Where's its collar？</Dialog>
+          <Dialog>What's wrong？ You look like
+you saw something impossible.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3165,16 +3150,15 @@ just saw something impossible.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>......</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Ah, right. Have you heard of a
-giant turtle that moves at
-high speed？</Dialog>
-          <Dialog>Yes... I saw it...</Dialog>
-          <Dialog>Do you mean you've seen that
-legendary, high-speed giant
-turtle？</Dialog>
-          <Dialog>...Yes, just now... It must've
-been a dream. Yeah, it must've
-been a dream. A dream.</Dialog>
+          <Dialog>Ah, right. Have you heard of
+the high-speed tortoise？</Dialog>
+          <Dialog>Yeah... I'm looking at it...</Dialog>
+          <Dialog>It's an urban legend about a
+giant tortoise racing down the
+road... Wait, looking at it？</Dialog>
+          <Dialog>...Yeah, just now... It must
+be a dream. Right. A dream,
+just a dream.</Dialog>
           <Dialog>(Did you mistake it for
 something else...？)</Dialog>
         </Dialogs>
@@ -3242,14 +3226,13 @@ something else...？)</Dialog>
           <Dialog>！？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>What's wrong？</Dialog>
-          <Dialog>J-Just now... That car-sized
-cockroach... No, it's nothing.
-Yeah, it's really nothing.</Dialog>
-          <Dialog>A car-sized cockroach...？</Dialog>
-          <Dialog>That's why I said it was
-nothing！ A cockroach can't be
-that big... And it was
-flying... That's impossible.</Dialog>
+          <Dialog>J-Just now... A c-cockroach as
+big as a car... No, it's
+nothing. Yeah, nothing.</Dialog>
+          <Dialog>As big as a car...？</Dialog>
+          <Dialog>I said it's nothing！ There's
+no way a cockroach that big
+was flying. No way.</Dialog>
           <Dialog>(W-What did she see then？)</Dialog>
         </Dialogs>
       </SDL2>
@@ -3304,20 +3287,17 @@ flying... That's impossible.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, could that be...</Dialog>
+          <Dialog>Ah, is that...！</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲姉ヶ崎＊▲！？</Dialog>
-          <Dialog>That person just now was that
-film director... The famous
-one who made many horror films
-that are known worldwide.</Dialog>
-          <Dialog>Didn't you just mistake
-someone else for him？ You
-don't have to be this
-disappointed...</Dialog>
-          <Dialog>Okay... But I should have
-asked for a handshake, at
-least...</Dialog>
+          <Dialog>That was definitely that
+director... He's famous, you
+know？ He's the world's best
+at horror movies.</Dialog>
+          <Dialog>You might've been mistaken, so
+don't be so down...</Dialog>
+          <Dialog>Yeah... But I wanted to shake
+his hand...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3367,8 +3347,8 @@ least...</Dialog>
 Watch out！</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Eh...？ Kyaa！</Dialog>
-          <Dialog>That was dangerous... Who
-dropped this thing？</Dialog>
+          <Dialog>That was close... Who dropped
+something like this！</Dialog>
           <Dialog>T-Thanks...</Dialog>
           <Dialog>Okay, let's get going...</Dialog>
         </Dialogs>

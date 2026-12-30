@@ -7,7 +7,7 @@ alwaysApply: true
 
 Before reverse-engineering UI, patching `img.bin`/`code.bin`/TRB, or “searching for the Japanese string again”:
 
-1. Read **`docs/technical.md`** (this repo and/or `../NewLovePlusPlusEngPatcher/docs/technical.md`) — addresses, BCLIM quirks, TRB/INDX, softkeys, dead ends, §13.3 third-party stack.
+1. Read **`docs/technical.md`** (this repo and/or `../NewLovePlusPlusEngPatcher/docs/technical.md`) — addresses, BCLIM quirks, TRB/INDX, softkeys, dead ends, §13.3 third-party stack. Music / BGM: **`docs/music.md`** (§27). Models: **`docs/models.md`** (§26).
 2. Skim Cursor rules:
    - `nlpp-repo-workflow` — how to pack/deploy/address-convert; **gold bake / Drop CIA (§15.5)**
    - `from-scratch-bake` — real-3DS ship path: Drop CIA / `rebuild_bake_img.py --rom`; name-input caves in `.text`

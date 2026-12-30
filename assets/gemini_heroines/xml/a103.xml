@@ -1894,7 +1894,7 @@ and the wind blew it away.</Dialog>
           <Dialog>...Hmm？ Isn't that it right there,
 caught on that tree branch？</Dialog>
           <Dialog>Ah, you're right! Wow, great job!
-Good boy, good boy, ▼!</Dialog>
+Good boy, good boy▼!</Dialog>
           <Dialog>(This is embarrassing...)</Dialog>
         </Dialogs>
       </SDL2>
@@ -5615,7 +5615,7 @@ Wanna share？</Dialog>
           <Dialog>Oh, ▲姉ヶ崎＊▲.
 Ready to head home？</Dialog>
           <Dialog>Yeah. Do you have an umbrella？</Dialog>
-          <Dialog>Yeah, I'm free.</Dialog>
+          <Dialog>Yeah, I've got one.</Dialog>
           <Dialog>All right. Let's get going.</Dialog>
         </Dialogs>
       </SDL2>
@@ -6407,7 +6407,7 @@ weird, did I...？)</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Rise and shineー!</Dialog>
+          <Dialog>Rise and shine~!</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Whoa!</Dialog>
           <Dialog>Morning,

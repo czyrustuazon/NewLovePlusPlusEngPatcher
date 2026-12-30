@@ -99,22 +99,20 @@
 New Year resolution. We
 usually forget about it soon
 after New Year's Day, right？</Dialog>
-          <Dialog>Every year, I try to come up
-with a resolution that I must
-not forget.</Dialog>
-          <Dialog>But then, I can't decide which
-resolution I should choose to
-be the one that I must not
+          <Dialog>So every year, I try to pick
+one I won't forget.</Dialog>
+          <Dialog>But I have no idea what kind
+of resolution you'd never
 forget.</Dialog>
-          <Dialog>The resolution that you must
-not forget？</Dialog>
+          <Dialog>One you'd never forget,
+huh...</Dialog>
           <Dialog>Any idea？</Dialog>
           <Dialog>Hmm... This is difficult.</Dialog>
-          <Dialog>Right？ So I often have
-troubles deciding my
-resolution until spring.</Dialog>
-          <Dialog>Hah... I wonder how it's going
-to be this year.</Dialog>
+          <Dialog>Right？ So I'm often still
+agonizing over it when
+spring comes.</Dialog>
+          <Dialog>Hah... What should I do this
+year？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -238,10 +236,9 @@ right？ So why does everyone
 have to make a demon mask,
 then？</Dialog>
           <Dialog>Eh？</Dialog>
-          <Dialog>Hey, do you think it's weird
-that everyone has to make a
-demon mask while no one
-becomes demon？</Dialog>
+          <Dialog>Right？ Not everyone plays the
+demon, but everyone makes a
+mask. Strange, isn't it？</Dialog>
           <Dialog>Well, when you say it like
 that, I agree.</Dialog>
           <Dialog>Hey.</Dialog>
@@ -324,18 +321,17 @@ that, I agree.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey... Do you think it's too
-much for a boy if he has to
-carry a lot of presents？</Dialog>
+          <Dialog>Hey... Do boys ever find
+elaborate presents a bit too
+much？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Hmm... That depends, I think.</Dialog>
           <Dialog>How about you？</Dialog>
-          <Dialog>I think I'll be really happy
-with that.</Dialog>
+          <Dialog>I'd just be happy, I think.</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>Yeah, I think.</Dialog>
           <Dialog>I see... That's good.</Dialog>
-          <Dialog>What do you mean？</Dialog>
+          <Dialog>Is something wrong？</Dialog>
           <Dialog>No, I was talking to myself.
 It's nothing, so don't worry.</Dialog>
         </Dialogs>
@@ -422,9 +418,8 @@ It's nothing, so don't worry.</Dialog>
           <Dialog>...Ah, it's this season again.</Dialog>
           <Dialog>Eh？ What season？</Dialog>
           <Dialog>I don't know.</Dialog>
-          <Dialog>Hehe. Then it's gonna be
-something sweet. What kinds of
-sweets do you like？</Dialog>
+          <Dialog>Hehe. Well, among sweets, are
+there any you really like？</Dialog>
           <Dialog>Hmm. I don't think I have any
 preference.</Dialog>
           <Dialog>Many boys like dark chocolate.
@@ -523,8 +518,8 @@ a hint？</Dialog>
           <Dialog>It's almost Valentine's Day.
 Is there something you want？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Hmm... If you give me a
-chocolate, I'll be very happy.</Dialog>
+          <Dialog>Hmm... Just getting chocolate
+would make me happy.</Dialog>
           <Dialog>You can ask for something
 else, too.</Dialog>
           <Dialog>Something else？</Dialog>
@@ -532,15 +527,14 @@ else, too.</Dialog>
 chocolate... or even some
 clothes, or shoes.</Dialog>
           <Dialog>Hmm... But it's Valentine's
-Day, after all. A chocolate
-would be best.</Dialog>
+Day, so I'd go with
+chocolate.</Dialog>
           <Dialog>Anything else besides
 chocolate？</Dialog>
-          <Dialog>A chocolate would be enough.</Dialog>
-          <Dialog>If you think of something
-else, tell me, okay？ I'll be
-happy to give you any
-presents.</Dialog>
+          <Dialog>Chocolate is plenty.</Dialog>
+          <Dialog>Tell me if you think of
+something. Giving you
+presents makes me happy.</Dialog>
           <Dialog>(▲姉ヶ崎＊▲...)</Dialog>
         </Dialogs>
       </SDL2>
@@ -636,35 +630,30 @@ presents.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>It's almost time to put the
-dolls on decoration. Do you
-feel like spring's coming
-soon？</Dialog>
+          <Dialog>It's almost time for the
+hina dolls. Doesn't it feel
+like spring's finally here？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Doll decoration... You mean
-Hinamatsuri？</Dialog>
-          <Dialog>Did I say something weird？</Dialog>
-          <Dialog>No. I just didn't get what you
-mean at first.</Dialog>
-          <Dialog>At my house, we're always busy
-setting up the dolls display
-two nights before the
-festival.</Dialog>
-          <Dialog>Hehe. We take the dolls' boxes
-out beforehand, but we usually
-leave the boxes there after
-we're done with the dolls.</Dialog>
-          <Dialog>The room will look a bit
-untidy for a while with all
-the boxes in it...</Dialog>
-          <Dialog>On the festival day when we
-decorate the doll, the room
-will suddenly look brilliant.</Dialog>
+          <Dialog>Hina dolls... You mean the
+Doll Festival？</Dialog>
+          <Dialog>Is that strange？</Dialog>
+          <Dialog>I sort of get it, I guess.</Dialog>
+          <Dialog>At my house, we always rush
+to set up the dolls on the
+night before the festival.</Dialog>
+          <Dialog>Hehe. We take the boxes out a
+bit earlier, but then put off
+the decorating.</Dialog>
+          <Dialog>So until the day before, the
+room's full of wooden boxes
+and a little dreary...</Dialog>
+          <Dialog>But on the day, the dolls are
+up and the whole house turns
+bright and cheerful.</Dialog>
           <Dialog>Ah, that's why you feel like
 spring's coming.</Dialog>
-          <Dialog>Yes. For me, until I see the
-dolls on decoration, I don't
-feel like winter's over yet.</Dialog>
+          <Dialog>Yes. So for me, winter isn't
+over until I see the dolls.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -762,7 +751,7 @@ Day, but...</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>It's okay. If you can be with
 me, that's enough already.</Dialog>
-          <Dialog>I don't think so.</Dialog>
+          <Dialog>I can't just do that.</Dialog>
           <Dialog>No, it's really okay. And...
 Come on...</Dialog>
           <Dialog>Hmm？</Dialog>
@@ -772,9 +761,9 @@ too？</Dialog>
           <Dialog>Eh？</Dialog>
           <Dialog>Ah, no. Never mind. Never
 mind.</Dialog>
-          <Dialog>Anyway, I know it's not a big
-deal, but I'll give you a
-return gift.</Dialog>
+          <Dialog>Anyway, it won't be anything
+fancy, but I'll give you a
+proper return gift.</Dialog>
           <Dialog>O-Okay. But, instead of a
 gift, I just want you to be
 with me. ...Just remember
@@ -889,16 +878,16 @@ along with me, it's not fun.</Dialog>
 apologizing, you should plan
 for a lot of things on White
 Day, right？</Dialog>
-          <Dialog>I'm beat. If you say a lot of
-things, I...</Dialog>
+          <Dialog>That's tough. Even if you say
+a lot of things...</Dialog>
           <Dialog>Hehe. I was just joking. Just
 joking.</Dialog>
           <Dialog>Then on White Day...</Dialog>
-          <Dialog>I won't be expecting anything
-much, so don't overdo it and
-don't do something
-unreasonable, okay？</Dialog>
-          <Dialog>Okay, I'll keep that in mind.</Dialog>
+          <Dialog>I'll expect just enough not
+to be expecting. But don't
+push or overreach, okay？</Dialog>
+          <Dialog>I planned on that from the
+start.</Dialog>
           <Dialog>Hehe. I'll be looking forward
 to it. I wonder what you'll do
 for me.</Dialog>
@@ -993,31 +982,28 @@ for me.</Dialog>
           <Dialog>Ah, it's almost White Day...
 What should I do？</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Geez, you shouldn't have asked
-me that, right？</Dialog>
-          <Dialog>Even if you say that...</Dialog>
+          <Dialog>Geez, it's no use asking me
+that, is it？</Dialog>
+          <Dialog>When you put it that way...</Dialog>
           <Dialog>Hehe. It's common sense to
 give me something 3 times more
 valuable than what I gave you.
 I'm looking forward to it.</Dialog>
           <Dialog>Three times...？ My pocket
 money is probably not enough.</Dialog>
-          <Dialog>No, not something you buy with
-money. It can be something
-filled with your feelings...
-okay？</Dialog>
-          <Dialog>Then... I have to give you
-back 3 times more than your
-feelings？</Dialog>
+          <Dialog>No, it's not about money.
+What matters is how much
+feeling you put into it.</Dialog>
+          <Dialog>So... three times the
+feelings back？</Dialog>
           <Dialog>Yes, right. And... I can
 accept it if you want to give
 it to me in installments,
 okay？</Dialog>
           <Dialog>That's fair enough.</Dialog>
-          <Dialog>Hehe. I'll only charge low
-handling fee. And the
-settlement date is on the
-14th, okay？</Dialog>
+          <Dialog>Hehe. So a small handling fee
+will do. And it's due on the
+14th, of course.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1134,20 +1120,17 @@ they'll wither in no time.</Dialog>
 between people, don't you
 think？</Dialog>
           <Dialog>That's why I like cherry
-blossoms. I like them in
-spring, in summer, in fall,
-and in winter.</Dialog>
-          <Dialog>I can't think of cherry
-blossoms in other seasons
-except the spring.</Dialog>
-          <Dialog>That's common. But it's not
-like cherry blossoms appear
-out of nowhere in spring,
-right？</Dialog>
-          <Dialog>They've always been here.</Dialog>
-          <Dialog>Always been here... huh？</Dialog>
-          <Dialog>Hehe, I'll always be here,
-too, as long as you need me.</Dialog>
+trees. In spring, summer,
+fall, and winter.</Dialog>
+          <Dialog>Cherry trees outside spring,
+huh... I can't recall any.</Dialog>
+          <Dialog>Most people can't. But cherry
+trees don't suddenly appear
+in spring, you know？</Dialog>
+          <Dialog>They're always there.</Dialog>
+          <Dialog>Always there... huh.</Dialog>
+          <Dialog>Hehe. I'm always here too. As
+long as you want me to be.</Dialog>
           <Dialog>(▲姉ヶ崎＊▲...)</Dialog>
         </Dialogs>
       </SDL2>
@@ -1254,8 +1237,8 @@ spend my time working at a
 part-time job.</Dialog>
           <Dialog>I should probably do that as
 well, then.</Dialog>
-          <Dialog>Ah, you don't have keep me
-company at work, you know？</Dialog>
+          <Dialog>Ah, you don't have to keep me
+company, you know？</Dialog>
           <Dialog>I'll earn some money and get
 to be with you, ▲姉ヶ崎＊▲.
 Two birds with one stone.</Dialog>
@@ -1354,17 +1337,16 @@ a lot of things！ ...Geez.</Dialog>
 almost the sports festival,
 right？</Dialog>
           <Dialog>Are you not good at sports？</Dialog>
-          <Dialog>I'm confident with my physical
-strength. But if I have to run
-or jump...
-...Hah.</Dialog>
-          <Dialog>▲姉ヶ崎＊▲
-is somewhat melancholic too.</Dialog>
+          <Dialog>I'm confident in my stamina,
+you know？ But running and
+jumping... Hah.</Dialog>
+          <Dialog>So even you get gloomy
+sometimes.</Dialog>
           <Dialog>Urgh.</Dialog>
           <Dialog>It's okay. You'll be able to
 do it somehow.</Dialog>
-          <Dialog>...But if I can't do it, I'm
-gonna be very frustrated.</Dialog>
+          <Dialog>...If it doesn't work out,
+I'm taking it out on you.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1463,18 +1445,16 @@ gonna be very frustrated.</Dialog>
 summer uniform.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Geez... You've just noticed？</Dialog>
-          <Dialog>Sorry. Even now, I'm still not
-used to wearing the summer
-uniform myself.</Dialog>
+          <Dialog>Sorry, I didn't notice.</Dialog>
           <Dialog>Do you have anything else to
 say？</Dialog>
-          <Dialog>You look good in it. You look
-so good that I kind of feel
-nervous now.</Dialog>
+          <Dialog>You look good. It suits you
+so well, maybe that's why
+nothing seemed different.</Dialog>
           <Dialog>Hehe. Thanks. I'll forgive you
 for the flattery part then.</Dialog>
           <Dialog>It wasn't flattery.</Dialog>
-          <Dialog>How could I tell？</Dialog>
+          <Dialog>I wonder about that.</Dialog>
           <Dialog>...You didn't really forgive
 me, did you？</Dialog>
           <Dialog>I already forgave you. I'm
@@ -1590,11 +1570,10 @@ Tanabata story？</Dialog>
           <Dialog>Yeah. The story about the
 lovers' reunion is quite
 romantic...</Dialog>
-          <Dialog>But after they reunite,
-they'll have to be apart
-again. If it's not July 7th,
-they can't meet each other.
-That's very sad.</Dialog>
+          <Dialog>But after they reunite, they
+part again. They meet only on
+the night of July 7th. Isn't
+that so painful？</Dialog>
           <Dialog>It's sad, yeah.</Dialog>
           <Dialog>Well, this might sound stupid,
 but after we met and I got
@@ -1699,21 +1678,18 @@ thinking about the final exams
 first？</Dialog>
           <Dialog>It's too late to worry about
 it now.</Dialog>
-          <Dialog>Which means you're really
-confident with it, or is it
-totally hopeless？</Dialog>
+          <Dialog>Is that confidence, or have
+you just given up？</Dialog>
           <Dialog>Hmm, how should I answer？</Dialog>
           <Dialog>Hehe. After the exams, we can
 start talking about the summer
 break, okay？</Dialog>
           <Dialog>How about before the exams？</Dialog>
-          <Dialog>We can talk about it
-moderately.</Dialog>
+          <Dialog>We can talk, in moderation.</Dialog>
           <Dialog>So, we can talk about it？</Dialog>
-          <Dialog>We'll surely want to talk
-about it, right？ We'll be
-having a lot of fun during
-this summer.</Dialog>
+          <Dialog>Well, I'll want to talk about
+it. We can only enjoy this
+summer this year.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2057,8 +2033,7 @@ a yukata...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Summer break has almost
-ended...</Dialog>
+          <Dialog>Summer break's almost over...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah...</Dialog>
           <Dialog>Hehe. When I spend time with
@@ -2066,13 +2041,12 @@ you, time flies by so fast.</Dialog>
           <Dialog>Time always passes by fast
 when you're having fun.</Dialog>
           <Dialog>Do you think so, too？</Dialog>
-          <Dialog>Of course I did.</Dialog>
+          <Dialog>Yeah.</Dialog>
           <Dialog>If it's like this, our time
 after this will pass by very
 fast then...</Dialog>
-          <Dialog>Even so, we've already had a
-lot of memorable moments,
-right？</Dialog>
+          <Dialog>Then that means we're making
+that many more fun memories.</Dialog>
           <Dialog>...Yeah, I think so.</Dialog>
           <Dialog>And we'll create a lot more
 memorable moments from now on,
@@ -2199,18 +2173,15 @@ the rabbit couldn't be there.</Dialog>
           <Dialog>Were you shocked？</Dialog>
           <Dialog>No, I was relieved.</Dialog>
           <Dialog>Relieved？</Dialog>
-          <Dialog>Before that, I thought it was
-pitiful. Because the rabbit on
-the moon could only eat rice
-cakes and couldn't have
-carrots.</Dialog>
-          <Dialog>Ah, I see. So, you thought
-that it couldn't eat its
-favorite food.</Dialog>
-          <Dialog>Yeah. That's why I was
-relieved. I was wishing there
-could be some carrots on the
-moon.</Dialog>
+          <Dialog>Before that, I'd felt sorry
+for it. The moon rabbit only
+gets rice cakes, but rabbits
+love carrots, right？</Dialog>
+          <Dialog>Ah, I see. You thought it had
+to eat stuff it didn't like.</Dialog>
+          <Dialog>Yeah. So I was relieved. But
+maybe there were moon carrots
+after all.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2330,10 +2301,9 @@ than the summer uniforms？</Dialog>
           <Dialog>Hmm, I think both look good.
 And you especially look
 great in both, ▲姉ヶ崎＊▲.</Dialog>
-          <Dialog>Geez... You said that. Anyway,
-you might prefer me wearing
-the thin summer uniform,
-right？</Dialog>
+          <Dialog>Geez... There you go. I bet
+you prefer the thin summer
+uniform anyway.</Dialog>
           <Dialog>...I can't deny that.</Dialog>
           <Dialog>Hehe. Shall I keep wearing the
 summer uniform？</Dialog>
@@ -2468,9 +2438,9 @@ festival, it'd look boring,
 right？</Dialog>
           <Dialog>Right. Although I still think
 it's unfair to others.</Dialog>
-          <Dialog>It'll be okay. I don't mind if
-it's a little unfair as long
-as I can make you happy.</Dialog>
+          <Dialog>It's fine. As long as I can
+have fun with you, I don't
+mind being a bit unfair.</Dialog>
           <Dialog>(▲姉ヶ崎＊▲...)</Dialog>
         </Dialogs>
       </SDL2>
@@ -2774,15 +2744,14 @@ same for me, okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>We're gonna stay in a suite
-room in a hotel, right？</Dialog>
+          <Dialog>It's almost Christmas...</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Oh yeah. We'll have a night
-cruise in a helicopter, too.</Dialog>
+          <Dialog>We're staying in a hotel
+suite, of course, right？</Dialog>
           <Dialog>Eh？</Dialog>
           <Dialog>Oh yeah. We'll have a night
 cruise in a helicopter, too.</Dialog>
-          <Dialog>Excuse me...</Dialog>
+          <Dialog>Um...</Dialog>
           <Dialog>Hehe. I was just joking, of
 course.</Dialog>
           <Dialog>Joking？</Dialog>
@@ -2790,11 +2759,11 @@ course.</Dialog>
 can spend our peaceful time
 together, anywhere, just the
 two of us.</Dialog>
-          <Dialog>A present might be nice, but
-just being able to be with you
-is more than enough for me.</Dialog>
+          <Dialog>I don't need presents either.
+Just having you with me is
+enough.</Dialog>
           <Dialog>▲姉ヶ崎＊▲...
-Don't frighten me.</Dialog>
+Don't scare me like that.</Dialog>
           <Dialog>Hehe, sorry. I just felt like
 teasing you a bit.</Dialog>
         </Dialogs>
@@ -2886,7 +2855,7 @@ teasing you a bit.</Dialog>
           <Dialog>Hehe. Do you think it's cruel
 if you have to be alone during
 this season？</Dialog>
-          <Dialog>No. Why？</Dialog>
+          <Dialog>Hmm, I'm not sure.</Dialog>
           <Dialog>In Japan, it's another
 occasion for lovers besides
 Valentine's, right？</Dialog>
@@ -2898,9 +2867,8 @@ season.</Dialog>
 feel the same？</Dialog>
           <Dialog>No. Because I already have
 you.</Dialog>
-          <Dialog>Yeah. Me, too. It feels so
-warm to be with
-▲姉ヶ崎＊▲.</Dialog>
+          <Dialog>Yeah. I'm warm too, as long
+as I have you.</Dialog>
           <Dialog>Hehe. This Christmas, this big
 sister will make you feel even
 warmer▼</Dialog>
@@ -3157,35 +3125,31 @@ warmer▼</Dialog>
 thing that happened to you
 this year？</Dialog>
           <Dialog>Eh？ Me？</Dialog>
-          <Dialog>Our first date？</Dialog>
+          <Dialog>When we started dating？</Dialog>
           <Dialog>Our first kiss？</Dialog>
           <Dialog>What was it？</Dialog>
-          <Dialog>Of course, it was our first
-date.</Dialog>
-          <Dialog>...Right. I still can't
-believe you said "Okay" to me
-back then.</Dialog>
-          <Dialog>I always felt depressed and
-thought that it would end up
-as my unrequited love...</Dialog>
-          <Dialog>You thought it'd end up like
-that？</Dialog>
-          <Dialog>Yeah. That's why I was
-surprised because what I
-thought would end turned out
-to be a new start.</Dialog>
+          <Dialog>When we started dating, of
+course.</Dialog>
+          <Dialog>...To be honest, I didn't
+think you'd say yes.</Dialog>
+          <Dialog>I just wanted to end that
+foggy, one-sided love... It's
+all I was thinking of.</Dialog>
+          <Dialog>You meant to end it？</Dialog>
+          <Dialog>Yeah. So I was surprised.
+What I thought was an ending
+turned into a beginning.</Dialog>
           <Dialog>I see.</Dialog>
           <Dialog>...Please take care of me next
 year, too.</Dialog>
           <Dialog>Same here. Please take care of
 me.</Dialog>
-          <Dialog>Since we started dating, it's
-that thing... I mean, our
-first kiss.</Dialog>
-          <Dialog>Ah, yeah... It's the same to
-me. It was really
-mysterious...</Dialog>
-          <Dialog>Mysterious？</Dialog>
+          <Dialog>Starting to date was big, but
+for me... you know, our first
+kiss.</Dialog>
+          <Dialog>Ah, yeah... Maybe me too. And
+it was a little strange...</Dialog>
+          <Dialog>Strange？</Dialog>
           <Dialog>Because it was just that...
 The moment our lips touched, I
 felt like I had known you ever
@@ -3290,14 +3254,14 @@ that one.</Dialog>
 year, huh？</Dialog>
           <Dialog>Yeah. It'd be nice if we can
 still be this way next year...</Dialog>
-          <Dialog>Will you still be with me？</Dialog>
-          <Dialog>I will. And we'll talk about
-what happened in the past
-year, like this.</Dialog>
+          <Dialog>Will we be able to？</Dialog>
+          <Dialog>We will. I bet we'll be
+saying "a lot happened"
+again.</Dialog>
           <Dialog>I wonder if there will be a
 lot of things to talk about.</Dialog>
           <Dialog>There will be, I'm sure.</Dialog>
-          <Dialog>Yeah, let's.</Dialog>
+          <Dialog>Yeah, I think so.</Dialog>
           <Dialog>Let's do a lot of things
 together next year, okay？ Can
 you promise？</Dialog>
@@ -3396,20 +3360,21 @@ huh？</Dialog>
           <Dialog>Hehehe. Spring is coming, so
 it's natural.</Dialog>
           <Dialog>Natural, huh？</Dialog>
-          <Dialog>Don't keep your habit of
-oversleeping even in spring,
-okay？</Dialog>
+          <Dialog>Don't become a habitual
+oversleeper just because
+it's spring, okay？</Dialog>
           <Dialog>I'll be fine, I'll be fine.</Dialog>
-          <Dialog>There are people who always
-get sleepy in spring.</Dialog>
+          <Dialog>Some people say spring's the
+one exception.</Dialog>
           <Dialog>I'm really okay.</Dialog>
           <Dialog>Hehe. It's a nice season to
 take an afternoon nap. I can
 let you sleep on my lap.</Dialog>
           <Dialog>In that case, I'd like to do
 that even when I'm not sleepy.</Dialog>
-          <Dialog>Hehe, wait until later then.</Dialog>
-          <Dialog>(Until later, huh...？)</Dialog>
+          <Dialog>Hehe, maybe one of these
+days.</Dialog>
+          <Dialog>(One of these days... Hmm.)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3792,8 +3757,8 @@ you think it's true？</Dialog>
           <Dialog>I don't know.</Dialog>
           <Dialog>I wonder if it's true.</Dialog>
           <Dialog>......</Dialog>
-          <Dialog>.......Somehow, our brains
-aren't working today, huh？</Dialog>
+          <Dialog>Somehow our brains aren't
+working, huh.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3885,7 +3850,8 @@ evening lately？</Dialog>
           <Dialog>Fall is approaching, huh？</Dialog>
           <Dialog>But it still doesn't feel like
 fall at all.</Dialog>
-          <Dialog>Maybe it hasn't arrived yet.</Dialog>
+          <Dialog>I think the real thing's
+still to come.</Dialog>
           <Dialog>Hehe. By the way, what do you
 think when you talk about
 fall？</Dialog>
@@ -4027,11 +3993,11 @@ it with you, ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Geez... That makes me happy,
 but now I can't decide what to
 do.</Dialog>
-          <Dialog>Why？</Dialog>
+          <Dialog>What do you mean？</Dialog>
           <Dialog>I want to go eat something
 with you... Or maybe cook
 something for you.</Dialog>
-          <Dialog>h, can I look forward to it？</Dialog>
+          <Dialog>Oh, can I look forward to it？</Dialog>
           <Dialog>Hehe. I don't know▼</Dialog>
           <Dialog>(Urgh. She really enjoys
 teasing me...)</Dialog>
@@ -4124,18 +4090,18 @@ how about you？</Dialog>
           <Dialog>Me？ I'm okay with cold
 weather. But are you sure
 you're okay？</Dialog>
-          <Dialog>Hehe. I'm good with cold
-weather.</Dialog>
+          <Dialog>Huh, so you're good with the
+cold.</Dialog>
           <Dialog>Ah, okay. Winter is the season
 I like most. It makes me feel
 calm.</Dialog>
-          <Dialog>And we'll have long holidays
-on New Year's, right？</Dialog>
-          <Dialog>I'm usually busy around that
-time and I'm not good at doing
-things in a hurry.</Dialog>
-          <Dialog>Maybe I should just relax with
-you this year.</Dialog>
+          <Dialog>Even counting the New Year's
+holidays？</Dialog>
+          <Dialog>I'm not good with the rush,
+though. Even teachers run
+around in December, right？</Dialog>
+          <Dialog>This year, I'd like to take
+it easy with you.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4251,19 +4217,16 @@ something thicker than this.</Dialog>
           <Dialog>Right. I'll be careful.</Dialog>
           <Dialog>It'd be bad if you caught a
 cold.</Dialog>
-          <Dialog>Yeah, I'm free.</Dialog>
+          <Dialog>I'm okay.</Dialog>
           <Dialog>...Come on. Use this hand
 warmer.</Dialog>
-          <Dialog>But then
-▲姉ヶ崎＊▲
-will...</Dialog>
+          <Dialog>But then you'll...</Dialog>
           <Dialog>I'll be okay. I'm not cold.
 Just listen to this big sister
 for once.</Dialog>
           <Dialog>Okay, thank you.</Dialog>
-          <Dialog>Geez... It's okay to behave
-like a spoiled child
-sometimes, all right？</Dialog>
+          <Dialog>Geez... You could lean on me
+a little yourself sometimes.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>

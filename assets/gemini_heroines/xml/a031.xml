@@ -99,24 +99,24 @@
           <Dialog>Anegasaki</Dialog>
           <Dialog>Hey, wake up.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Um... Just a little bit...</Dialog>
+          <Dialog>Hmm... Just a little longer...</Dialog>
           <Dialog>You're gonna be late.</Dialog>
-          <Dialog>Only a little bit...</Dialog>
-          <Dialog>Geez... Your girlfriend is
-waking you up. Do you intend
-to keep sleeping？</Dialog>
+          <Dialog>Like I said, a little
+longer...</Dialog>
+          <Dialog>Geez... Your girlfriend's
+waking you up and you're going
+to sleep？</Dialog>
           <Dialog>Eh...？</Dialog>
           <Dialog>Ah,
 ▲姉ヶ崎＊▲！？
 W-Why are you in my room！？</Dialog>
-          <Dialog>Hey, I already told you. I'm
-here to wake you up.</Dialog>
-          <Dialog>Is that so？ Whoa, you saw me
-in my pajamas.</Dialog>
-          <Dialog>Isn't it too late to say that
-now？ Hey, if you don't get
-ready, I'll be leaving, you
-sleepyhead.</Dialog>
+          <Dialog>Geez, I told you. I said I'd
+come wake you up.</Dialog>
+          <Dialog>Did you？ Whoa, did you see me
+in my pajamas？</Dialog>
+          <Dialog>It's a bit late for that. Come
+on, get ready or I'll leave
+you behind, sleepyhead.</Dialog>
           <Dialog>...Okay.</Dialog>
           <Dialog>Geez, you're still a kid...</Dialog>
         </Dialogs>
@@ -221,13 +221,13 @@ as my girlfriend...</Dialog>
           <Dialog>Eh...？</Dialog>
           <Dialog>▲姉ヶ崎＊▲！？
 You're here to wake me up？</Dialog>
-          <Dialog>Yeah, and I'm wondering who
-you were having an affair with
-in your dream.</Dialog>
+          <Dialog>Yeah. Even for someone who
+cheats in his dreams, I keep
+my promises.</Dialog>
           <Dialog>My dream？ ...I can't remember
 it. Hahaha.</Dialog>
-          <Dialog>I'll listen to your excuse
-later.</Dialog>
+          <Dialog>I'll hear your excuses nice
+and slowly, later.</Dialog>
           <Dialog>Ahaha...</Dialog>
         </Dialogs>
       </SDL2>
@@ -346,11 +346,10 @@ Hey, wake up.</Dialog>
           <Dialog>I promised to wake you up in
 the morning. Did you forget？</Dialog>
           <Dialog>Sorry... Is that so...？</Dialog>
-          <Dialog>Now, get out of your blanket.
-...Kyaa！</Dialog>
+          <Dialog>Come on, out of bed... Eek！</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>Hey, fix your clothes first.
-They're falling down.</Dialog>
+          <Dialog>Geez, put your clothes on
+properly. You're a mess.</Dialog>
           <Dialog>Sorry.</Dialog>
           <Dialog>(She saw me in such an
 embarrassing condition...)</Dialog>
@@ -411,8 +410,7 @@ embarrassing condition...)</Dialog>
 ▲姉ヶ崎＊▲...
 Good morning.</Dialog>
           <Dialog>Yeah, good morning. Somehow...
-This feels as if we are a
-married couple...</Dialog>
+we're like a married couple...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -466,12 +464,12 @@ married couple...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Hmm~ Hmm...</Dialog>
           <Dialog>Geez... If you don't get up,
-I'll start teasing you.</Dialog>
-          <Dialog>▲姉ヶ崎＊▲...
-'Morning. Whoa...！</Dialog>
-          <Dialog>'Morning. Hehe, hurry and get
-ready, otherwise, you won't
-have time for breakfast.</Dialog>
+I'll play a trick on you.</Dialog>
+          <Dialog>...Huh？ ▲姉ヶ崎＊▲...
+'Morning. *yawn*</Dialog>
+          <Dialog>'Morning. Hehe, get ready
+fast. Or no breakfast for
+you, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -534,9 +532,8 @@ have time for breakfast.</Dialog>
 good morning.</Dialog>
           <Dialog>Hehe, look at your bed hair.</Dialog>
           <Dialog>Eh！？</Dialog>
-          <Dialog>Geez, you're so helpless. I
-really have to be take care of
-you, huh？</Dialog>
+          <Dialog>Geez, you're hopeless. You
+really need me, don't you？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -621,8 +618,8 @@ you, huh？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, I'll be happy if you feel
-hungry now...</Dialog>
+          <Dialog>Hey, I'd be happy if you were
+hungry right now...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>It's the lunch break. Of
 course, I'm hungry. But, why？</Dialog>
@@ -644,9 +641,9 @@ tastes, okay？</Dialog>
           <Dialog>Okay, the taste is perfect. I
 like it with light seasonings
 like this.</Dialog>
-          <Dialog>I'm glad... I'll make it for
-you again, so I want to hear
-your opinion.</Dialog>
+          <Dialog>I'm glad... I'll make it
+again, so tell me what you
+think, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -752,21 +749,20 @@ What's up？</Dialog>
           <Dialog>Hehe, actually, I made a lunch
 box today.</Dialog>
           <Dialog>A lunch box？ Is it for me？</Dialog>
-          <Dialog>I have one condition, though.
-You must eat it all. How's
-that？</Dialog>
+          <Dialog>On one condition: eat it all.
+Okay？</Dialog>
           <Dialog>Ah, it's a Japanese style
 lunch box. This is nice. It's
 homemade too.</Dialog>
-          <Dialog>I picked a menu that's good
-for your health. I wonder if
-you don't like it.</Dialog>
+          <Dialog>I picked healthy things and it
+ended up this way. Do you not
+like this kind？</Dialog>
           <Dialog>No way. ...Um, it's delicious.
 ▲姉ヶ崎＊▲
 is very good at cooking.</Dialog>
           <Dialog>Hehe, it's fun to cook. I'll
 make some more for you later.</Dialog>
-          <Dialog>Okay, then.</Dialog>
+          <Dialog>Yeah, please do.</Dialog>
           <Dialog>Hehe... Ah, look！ You have to
 chew it properly... I have
 some tea too, so take your
@@ -947,8 +943,8 @@ make some more for you later.</Dialog>
           <Dialog>Thanks.</Dialog>
           <Dialog>Today is a Japanese style
 lunch box.</Dialog>
-          <Dialog>Yay！ I really like it. I'm
-eating it now.</Dialog>
+          <Dialog>Yay！ I love this. Thanks for
+the food！</Dialog>
           <Dialog>Eat a lot then.</Dialog>
         </Dialogs>
       </SDL2>
@@ -1007,7 +1003,7 @@ Japanese food？</Dialog>
 boyfriend's health, so
 Japanese food is the best
 choice.</Dialog>
-          <Dialog>Okay, I'm eating it now.</Dialog>
+          <Dialog>Yeah. Thanks for the food！</Dialog>
           <Dialog>Hey, no one is going to snatch
 it from you, so eat slowly.
 Okay？</Dialog>
@@ -1062,15 +1058,15 @@ Okay？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Here you are.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Thanks. I've been waiting for
-this moment.</Dialog>
-          <Dialog>Hehe, you say something that
-makes me happy again. Today, I
-made some miso soup, too.</Dialog>
-          <Dialog>Oh, it smells nice. I'll hurry
-and taste it.</Dialog>
-          <Dialog>Ah, wait. Don't be hasty. It's
-still very hot.</Dialog>
+          <Dialog>Thanks. Lately, this is what I
+look forward to.</Dialog>
+          <Dialog>Hehe, what a nice thing to
+say... Today it comes with
+miso soup, you know？</Dialog>
+          <Dialog>Ooh, smells good. I'll dig
+right in.</Dialog>
+          <Dialog>Ah, wait, don't rush. You'll
+burn yourself.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1178,15 +1174,14 @@ you.</Dialog>
           <Dialog>For me！？ I'm so happy. Can I
 really have it？</Dialog>
           <Dialog>I hope you'll like it...</Dialog>
-          <Dialog>Wow, this looks wonderful. You
-even made some decorations
-too...</Dialog>
+          <Dialog>Wow, this is fancy. It's even
+nicely decorated...</Dialog>
           <Dialog>What do you think about its
 taste then？</Dialog>
           <Dialog>I'll try it now... Oh, this is
 great. Perfect！</Dialog>
-          <Dialog>Hehehe. I think guys like to
-eat something like this.</Dialog>
+          <Dialog>Hehehe. I figured boys like
+rich food like this.</Dialog>
           <Dialog>Yes, it's delicious.
 ▲姉ヶ崎＊▲'s
 food is very delicious.</Dialog>
@@ -1315,28 +1310,26 @@ what's wrong？</Dialog>
 lunch break, right？</Dialog>
           <Dialog>Then do you want to eat with
 me？</Dialog>
-          <Dialog>Hehe, that's why I made a
-lunch box for you. What do you
-say？</Dialog>
-          <Dialog>A lunch box！？</Dialog>
+          <Dialog>Hehe. I thought so and made
+lunch... What do you say？</Dialog>
+          <Dialog>Really！？</Dialog>
           <Dialog>Here you are. I tried making
 this Western style lunch. Do
 you like it？</Dialog>
-          <Dialog>Yes, I like it. I like it！
-Thanks！ I'm eating it now.</Dialog>
+          <Dialog>Yeah, I love it. Thanks！
+Let's eat！</Dialog>
           <Dialog>How is it？ Delicious？</Dialog>
           <Dialog>Yes, very delicious！
 ▲姉ヶ崎＊▲
 is really good at cooking.</Dialog>
-          <Dialog>Although I look like this, I
-like to cook. But I think I
-still have to keep practicing,
-right？</Dialog>
+          <Dialog>I do like it, believe it or
+not. But I still need more
+practice, I guess？</Dialog>
           <Dialog>This is already very
 delicious.</Dialog>
-          <Dialog>If you praise me like this,
-I'll start stuffing you, you
-know？ Hehe.</Dialog>
+          <Dialog>If you praise me that much,
+I'll win you over with food,
+you know？ Hehe.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1435,27 +1428,26 @@ know？ Hehe.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, you really are here. Hehe,
-my guess wasn't wrong.</Dialog>
+          <Dialog>Ah, here you are. Hehe, just
+as I expected.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Eh,
 ▲姉ヶ崎＊▲？
 Why are you here during the
 lunch break？</Dialog>
-          <Dialog>Hehe, I have a question. I
-made a lunch box. Will you eat
-it with me？ What's your
-answer？</Dialog>
+          <Dialog>Hehe, quiz time. I made us
+lunch. Eat with me, or not？
+Which is it？</Dialog>
           <Dialog>Really！？ I'll eat it. I'll
 eat it！</Dialog>
           <Dialog>Hehe. Then here you are.</Dialog>
           <Dialog>Western style lunch？ This is
 nice. I like it.</Dialog>
-          <Dialog>I know. How does it taste？
-Let me know what you think.</Dialog>
-          <Dialog>I'm eating it now. Um, nothing
-to complain. It's delicious.
-What did you put in it？</Dialog>
+          <Dialog>I knew it. Tell me what you
+think of the taste？</Dialog>
+          <Dialog>Thanks for the food！ Yeah,
+the taste is perfect, too！ So
+good. What's in it？</Dialog>
           <Dialog>I put so many things in there,
 but the most important
 ingredient is my love.</Dialog>
@@ -1516,14 +1508,12 @@ anything that you can't eat？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Oh, thanks. This looks
 delicious...</Dialog>
-          <Dialog>I put my effort in it. ...How
-does it taste？</Dialog>
-          <Dialog>Um, delicious. A taste like
-this is like it was cooked by
-a professional.</Dialog>
-          <Dialog>I don't think it's that good.
-...Anyway, I'm glad. Take you
-time to savor it.</Dialog>
+          <Dialog>I tried something a little
+different... How is it？</Dialog>
+          <Dialog>Yeah, it's good. This one's
+like a pro made it.</Dialog>
+          <Dialog>Not that good... But I'm glad.
+Take your time eating.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1583,14 +1573,13 @@ time to savor it.</Dialog>
 Hmm...？ It looks like
 something that could be sold
 at a store.</Dialog>
-          <Dialog>Hehe, do you only appreciate
-its appearance？</Dialog>
+          <Dialog>Hehe. Maybe it's only the
+looks？</Dialog>
           <Dialog>Of course not. ...Yes, it's
 very delicious！</Dialog>
-          <Dialog>Hehe. No matter how many times
-you say this, it still sounds
-so flattery. Ah, something's
-sticking on your cheek. Geez.</Dialog>
+          <Dialog>Hehe, say it too much and it
+sounds like flattery. Ah,
+there's some on your cheek.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1640,18 +1629,17 @@ sticking on your cheek. Geez.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Okay, today's lunch box is my
-skillful Western style lunch.</Dialog>
+          <Dialog>Here, today's lunch is a
+Western meal I put all my
+skill into.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>You made the whole thing by
 yourself,
 ▲姉ヶ崎＊▲？</Dialog>
-          <Dialog>Hehe, I picked this one as
-it's low in calorie and salt
-content. How's that？</Dialog>
-          <Dialog>I have to look at you
-differently... This is really
-great.</Dialog>
+          <Dialog>Hehe. A healthy menu, low in
+salt and calories. Impressed？</Dialog>
+          <Dialog>More than impressed... This is
+amazing.</Dialog>
           <Dialog>Hehe. Do you want me to feed
 you？</Dialog>
         </Dialogs>
@@ -1752,20 +1740,19 @@ you？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲姉ヶ崎＊▲？
 What's up？</Dialog>
-          <Dialog>W-Well... I had some time in
-the morning, so I prepared a
-lunch box.</Dialog>
+          <Dialog>W-Well... I had some extra
+time this morning... so I made
+you lunch.</Dialog>
           <Dialog>You made it for me？</Dialog>
-          <Dialog>Yeah... Does this trouble
-you？</Dialog>
+          <Dialog>Yeah... Was it unnecessary？</Dialog>
           <Dialog>That's not the case. I'm
 really happy.</Dialog>
-          <Dialog>Is Chinese food okay for you？
-I'm sorry if you don't like
-it...</Dialog>
-          <Dialog>It's absolutely okay. And...
-This looks awesome. It's like
-the one shown in the store.</Dialog>
+          <Dialog>Is Chinese food okay？ If you
+don't like it, sorry about
+today...</Dialog>
+          <Dialog>It's totally fine. But wow...
+It's like something you'd buy
+at a shop.</Dialog>
           <Dialog>I wonder how you'll like the
 taste. I tried my best with
 the seasonings.</Dialog>
@@ -1891,25 +1878,23 @@ Why are you here during the
 lunch break？</Dialog>
           <Dialog>Actually, I've made a lunch
 box for you.</Dialog>
-          <Dialog>Eh？ Really？ Yay！ I'm so
-happy~</Dialog>
-          <Dialog>...If you say too much, I
-won't give it to you.</Dialog>
+          <Dialog>Eh, really？ Yes！ I saved my
+lunch money~</Dialog>
+          <Dialog>...If you say that, you can't
+have any.</Dialog>
           <Dialog>Wait. Sorry, please forgive
 me.</Dialog>
-          <Dialog>Geez, since I don't want to
-waste my food, I'll forgive
-you then.</Dialog>
-          <Dialog>Okay, Chinese food special！</Dialog>
-          <Dialog>I love it, I love it. This
-looks good.</Dialog>
+          <Dialog>Geez. It'd be a waste, so I'll
+forgive you.</Dialog>
+          <Dialog>Here, the Chinese special.</Dialog>
+          <Dialog>I love it. This kind is so
+filling, it's great.</Dialog>
           <Dialog>How about the taste？ Ah, you
 can tell me honestly. I won't
 get angry.</Dialog>
-          <Dialog>Oh, it's very delicious！ This
-is great. You should open a
-restaurant. It'll sell really
-well！</Dialog>
+          <Dialog>No, really, it's good！ Wow.
+You could open a restaurant.
+It'd be a hit！</Dialog>
           <Dialog>Hey, saying too much like that
 would make it sound like
 you're lying. Anyway, I'm glad
@@ -2011,13 +1996,11 @@ made a lot！ I'll start
 eating.</Dialog>
           <Dialog>How's the taste？ I tried my
 best. Does it taste good？</Dialog>
-          <Dialog>Delicious... So delicious that
-I feel like I don't deserve
-it.</Dialog>
-          <Dialog>If you make me feel happier
-than this, I could be
-floating. I'll make some more
-for you later.</Dialog>
+          <Dialog>Good... Too good... It's
+almost a waste to eat.</Dialog>
+          <Dialog>You say such nice things. I'll
+get carried away and make more
+again, you know？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2072,7 +2055,7 @@ for you later.</Dialog>
           <Dialog>Oh, thanks.</Dialog>
           <Dialog>You like Chinese food, right？</Dialog>
           <Dialog>Yes. I'll eat it now.</Dialog>
-          <Dialog>Yes, please eat it. Hehe.</Dialog>
+          <Dialog>Okay, please do. Hehe.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2131,15 +2114,13 @@ food. I packed it in an
 insulated box so it wouldn't
 get cold.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Thanks. I'll eat it now...
-Ouch！ Hot！</Dialog>
-          <Dialog>Hey, I've just told you. Wait
-until it cools down a bit
-before eating.</Dialog>
-          <Dialog>But this is very delicious.</Dialog>
-          <Dialog>If you insist, just go ahead
-and eat it. Ah, I made some
-soup, too.</Dialog>
+          <Dialog>Thanks. Let's eat... Ow, hot！</Dialog>
+          <Dialog>Geez, I just told you. Can't
+you eat a little more calmly？</Dialog>
+          <Dialog>But it's really good.</Dialog>
+          <Dialog>If you put it that way, I give
+up. Eat how you like. Ah,
+there's soup, too.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2193,19 +2174,18 @@ soup, too.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Okay, your lunch box. Today's
-the energy boosting Chinese
-food.</Dialog>
+          <Dialog>Here's your lunch. A Chinese
+meal packed with energy today.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I'm eating it！ Yes,
-delicious！</Dialog>
-          <Dialog>Hehe. It's delicious, huh？
-Then I'll try it too.</Dialog>
+          <Dialog>Let's eat！ Yeah, so good！</Dialog>
+          <Dialog>Hehe. Is it good？ Then do you
+want to try mine, too？</Dialog>
           <Dialog>But then you won't have any
-left for yourself, ▲姉ヶ崎＊▲？</Dialog>
-          <Dialog>I made plenty, so how about
-you treat me specially for
-today？ Can you feed me then？</Dialog>
+left for yourself,
+▲姉ヶ崎＊▲？</Dialog>
+          <Dialog>I made too much anyway... As a
+special treat, I'll feed you
+today. Say "ahh"？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>

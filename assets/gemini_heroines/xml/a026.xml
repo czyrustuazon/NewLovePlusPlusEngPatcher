@@ -82,10 +82,9 @@
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>By the way, the store
-assistant who was just
-transferred to our restaurant
-didn't look happy lately.</Dialog>
+          <Dialog>By the way, that assistant
+they sent over seems down
+lately.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Eh？ You mean the one with
 long sideburns？</Dialog>
@@ -95,16 +94,15 @@ happened to him.</Dialog>
           <Dialog>I heard that he was dumped by
 his girlfriend.</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>And I heard it was a cruel
-break up and he took it pretty
-badly. He still can't gain his
-footing.</Dialog>
-          <Dialog>That's why he's been
-absent-minded during work.</Dialog>
+          <Dialog>It sounds like he was dumped
+pretty badly, and he can't
+get over the shock.</Dialog>
+          <Dialog>So he can't really put his
+heart into his work, either.</Dialog>
           <Dialog>I see...</Dialog>
-          <Dialog>So, next time you have to work
-with him, you must watch out
-for him too.</Dialog>
+          <Dialog>So maybe we should help him
+out next time we share a
+shift.</Dialog>
           <Dialog>I see... Okay, I'll keep that
 in mind.</Dialog>
         </Dialogs>
@@ -213,8 +211,8 @@ in mind.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>By the way, did you see that
-assistant with sideburns？</Dialog>
+          <Dialog>By the way, did you see Mr.
+Sideburns, the assistant？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>I did and I was surprised.</Dialog>
           <Dialog>He used to have long
@@ -227,22 +225,17 @@ employee.</Dialog>
 that much...</Dialog>
           <Dialog>But why did he decide to do
 that？</Dialog>
-          <Dialog>I accidentally heard it while
-he was chatting with others.
-He was heartbroken so he
-wanted to give himself a fresh
-start.</Dialog>
+          <Dialog>I happened to overhear him. He
+shaved it all off to get over
+his broken heart.</Dialog>
           <Dialog>Really...？</Dialog>
-          <Dialog>He felt like he was reborn as
-a new person after he shaved
-his sideburns. ...That sounded
-like a reckless decision to
-me.</Dialog>
-          <Dialog>The manager tried to cheer him
-up by saying that when his
-sideburn grew again, the wound
-in his heart would slowly be
-cured.</Dialog>
+          <Dialog>He said, "I feel reborn as a
+new man," but he sounds a bit
+like he's given up.</Dialog>
+          <Dialog>The manager cheered him up,
+saying his heart will heal by
+the time they grow back. And
+he said, "Yeah, I guess."</Dialog>
           <Dialog>So, he'll grow his sideburns
 again, huh...？</Dialog>
         </Dialogs>
@@ -347,29 +340,26 @@ again, huh...？</Dialog>
 lately.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Mr. Napoli？</Dialog>
-          <Dialog>Ah, you don't know him？
-There's a regular customer who
-always orders Napolitan every
-time, right？</Dialog>
+          <Dialog>Ah, you don't know？ Our
+regular who comes every day
+and always orders Napolitan.</Dialog>
           <Dialog>Ah, that guy. Yeah, I haven't
 seen him lately...</Dialog>
-          <Dialog>Is that so？ Maybe he goes to
-a different restaurant now.</Dialog>
-          <Dialog>He might get bored of eating
-Napolitan, right？</Dialog>
+          <Dialog>Right？ Maybe he switched to
+another restaurant after all.</Dialog>
+          <Dialog>Maybe he just got tired of
+Napolitan？</Dialog>
           <Dialog>No, that can't be the reason.
 His passion for Napolitan is
 real.</Dialog>
-          <Dialog>He's been eating our Napolitan
-for over a year now. He can't
-just get bored of it suddenly,
-right？</Dialog>
-          <Dialog>Over a year...？ I think that
-has passed the point where he
-could get bored of it,
-huh...？</Dialog>
-          <Dialog>You think so, too？ Yeah, I
-wonder what happened to him...</Dialog>
+          <Dialog>He's eaten our Napolitan for
+over a year, you know？ Would
+he get tired of it now？</Dialog>
+          <Dialog>Over a year...？ Yeah, that's
+way past the point of getting
+tired of it...</Dialog>
+          <Dialog>Right？ Hmm, I wonder what
+happened to him...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -462,9 +452,9 @@ wonder what happened to him...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, yeah. Did you know？
-Earlier, Mr. Napoli has
-returned to Dixie's.</Dialog>
+          <Dialog>Oh, hey, listen. The other
+day, Mr. Napoli finally came
+back to Dixie's.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Ah, the customer who always
 orders Napolitan, right？</Dialog>
@@ -472,21 +462,17 @@ orders Napolitan, right？</Dialog>
 ordered this time.</Dialog>
           <Dialog>Not Napolitan？</Dialog>
           <Dialog>Well... He ordered carbonara.</Dialog>
-          <Dialog>Hey, could it be that you got
-the wrong person？</Dialog>
+          <Dialog>Then wasn't it someone else？</Dialog>
           <Dialog>No, everyone remembered him.
 It couldn't be the wrong
 person.</Dialog>
-          <Dialog>Eh...？ Then his favorite dish
-has changed. I think it's just
-common that people change
-their mind, huh？</Dialog>
-          <Dialog>...To hear you say that, I'm
-feeling very insecure now...
-Are you going to get bored of
-me？</Dialog>
-          <Dialog>B-But we were talking about
-food...</Dialog>
+          <Dialog>Huh... Then his tastes
+changed. He's only human, so
+that happens.</Dialog>
+          <Dialog>...Hearing that from you makes
+me really uneasy... So you do
+get tired of things？</Dialog>
+          <Dialog>I-I meant food...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -579,35 +565,28 @@ food...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>By the way, have you
-remembered the new menus？</Dialog>
+          <Dialog>By the way, have you learned
+the new menu？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Menus...？ At Dixie's？</Dialog>
-          <Dialog>Geez... You must remember
-them, okay？ Did you forget
-what I taught you？</Dialog>
+          <Dialog>Menu... at Dixie's？</Dialog>
+          <Dialog>Geez... Did you forget I
+taught you to memorize it？</Dialog>
           <Dialog>Now that you mention it...</Dialog>
-          <Dialog>At least you must remember
-what dishes were taken off.
-It'd cause problems if you
-took those orders from the
-customers.</Dialog>
-          <Dialog>But, when we key those items
-into the machine, we'll know
-that they are no longer
-available...</Dialog>
-          <Dialog>No. If you wait until then,
-you'd have to go back to take
-the orders again, right？</Dialog>
-          <Dialog>You mean the customers will
-have to wait longer？</Dialog>
-          <Dialog>It's very good that you
-remembered. If the service is
-slow, it'll affect customer
-satisfaction, okay？</Dialog>
-          <Dialog>Yeah... That'd be bad. I'll
-have to try to remember the
-new menus...</Dialog>
+          <Dialog>At the very least, learn the
+items we dropped right away.
+Or you'll be slow to respond
+when someone orders them.</Dialog>
+          <Dialog>But we'd find out they're gone
+when we key them in...</Dialog>
+          <Dialog>No. When that happens, you'd
+think you keyed it wrong and
+try over and over, right？</Dialog>
+          <Dialog>So we'd keep customers
+waiting for nothing？</Dialog>
+          <Dialog>Very good. If we're slow, it
+hurts our reputation, okay？</Dialog>
+          <Dialog>Yeah... This is bad. I'd
+better learn it fast...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -701,35 +680,33 @@ new menus...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>The menus at Dixie's have been
-changed for quite a while.
-Have you remembered them？</Dialog>
+          <Dialog>It's been a while since the
+Dixie's menu changed... You've
+learned it by now, right？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Yeah. I have.</Dialog>
-          <Dialog>Hehe. That's good. As your
-former supervisor, I feel like
-you've grown up.</Dialog>
-          <Dialog>But the list of things to
-remember keeps piling up.
-...We're only working
-part-time. Does Dixie's expect
-too much from us？</Dialog>
+          <Dialog>Yeah, of course.</Dialog>
+          <Dialog>Hehe. That's the spirit. As
+your former trainer, I care
+how you're coming along.</Dialog>
+          <Dialog>But there's always more to
+learn... Doesn't Dixie's
+expect too much from its
+part-timers？</Dialog>
           <Dialog>Hmm？ Really？ I don't think
 so...</Dialog>
-          <Dialog>I wonder if it's the same if I
-work at a different place.</Dialog>
-          <Dialog>I don't know. But if they pay
-you to work, at least you have
-to work hard for them, right？</Dialog>
-          <Dialog>If this is how I feel when I
-work part-time, I wonder how
-it'll be for my real job...</Dialog>
-          <Dialog>Hehe. I don't mind working to
-earn more money for our
-family. You don't have to
-worry much about your salary.</Dialog>
+          <Dialog>Are other part-time jobs like
+this, too？</Dialog>
+          <Dialog>I wonder. But isn't that what
+it means to get paid for
+working？</Dialog>
+          <Dialog>If a part-time job is like
+this, what'll it be like when
+I get a real job...</Dialog>
+          <Dialog>Hehe. I plan on us both
+working for a while, so a low
+salary is fine, okay？</Dialog>
           <Dialog>That would be nice...</Dialog>
-          <Dialog>Eh？ ...For our family？</Dialog>
+          <Dialog>Hm？ ...Both of us？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -823,20 +800,18 @@ employee guidance！？</Dialog>
           <Dialog>Hehe, I'm a bit worried about
 that.</Dialog>
           <Dialog>I'm even more worried...</Dialog>
-          <Dialog>Really？</Dialog>
-          <Dialog>Well...
-▲姉ヶ崎＊▲,
-do you think I can
-guide anyone...？</Dialog>
+          <Dialog>So you are worried？</Dialog>
+          <Dialog>Well, yeah... I don't know if
+I can teach as well as you
+taught me, ▲姉ヶ崎＊▲...</Dialog>
           <Dialog>You'll be fine. When I had to
 guide you, I was also nervous
 at first.</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 too？</Dialog>
-          <Dialog>Yeah. So... Right！ Should I
-guide you how to guide
-others？</Dialog>
-          <Dialog>If you please.</Dialog>
+          <Dialog>Yeah. So... I know！ Should I
+be the trainer's trainer？</Dialog>
+          <Dialog>Yes, please.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -942,22 +917,21 @@ much for you...</Dialog>
           <Dialog>When I teach the new guy, I'm
 trying to recall how you
 taught me...</Dialog>
-          <Dialog>Hehe... Which means you're
-teaching him attentively,
-right？</Dialog>
-          <Dialog>Y-Yeah？</Dialog>
-          <Dialog>Do you remember when I taught
-you how to wash the
-tableware...</Dialog>
-          <Dialog>The new employee is a guy.
-It's not good for me to teach
-him closely like that...</Dialog>
-          <Dialog>...If he were a girl, you'd do
-that？</Dialog>
-          <Dialog>I wouldn't. No, I mean I
-couldn't. I already have
+          <Dialog>Hehe. So you mean... you're
+teaching him hands-on？</Dialog>
+          <Dialog>W-Was it like that？</Dialog>
+          <Dialog>Don't you remember？ Like when
+I taught you to use the
+dishwasher...</Dialog>
+          <Dialog>He's a guy, so getting close
+and teaching him hands-on
+is...</Dialog>
+          <Dialog>...If it were a girl, would
+you do it？</Dialog>
+          <Dialog>I wouldn't, and I couldn't.
+I already have you,
 ▲姉ヶ崎＊▲...</Dialog>
-          <Dialog>Yeah, very well.</Dialog>
+          <Dialog>Good answer.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1055,28 +1029,25 @@ him？</Dialog>
 many foreign customers at our
 restaurant...</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>Yeah. They aren't very
-conspicuous. But there are
-customers who take their
-family to our restaurant many
-times a month.</Dialog>
-          <Dialog>Eh？ Dixie's is like an
-international restaurant then.</Dialog>
-          <Dialog>Hehe. Anyway, why did you
-bring this up？</Dialog>
-          <Dialog>Right. At that time, I was
-hesitating if I should greet
-him in English instead of
-Japanese.</Dialog>
-          <Dialog>Well, not all foreigners speak
+          <Dialog>Yeah. They don't stand out,
+but one customer brings his
+family a few times a month.</Dialog>
+          <Dialog>Huh, Dixie's is more
+international than I thought.</Dialog>
+          <Dialog>Hehe. So, what happened？</Dialog>
+          <Dialog>Yeah. I wondered if we should
+speak English then, if we
+can. Like "Irasshaimase" and
+so on.</Dialog>
+          <Dialog>I don't know. They may not be
+from a country that speaks
 English...</Dialog>
           <Dialog>That's true... Hmm, but that
 customer could speak Japanese
 fluently...</Dialog>
-          <Dialog>You even paid that much
-attention to the customer？
-Hehe. I think I should be
-happy about this.</Dialog>
+          <Dialog>So you've started noticing
+things like that... Hehe. That
+makes me a little happy.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1185,39 +1156,33 @@ happy about this.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, right. I think it might be
-okay to greet customers with
-"Hello" at our restaurant.</Dialog>
+          <Dialog>Ah, right. At restaurants, it
+seems just "Hello" is fine.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>What？</Dialog>
-          <Dialog>We say "Irasshaimase" to
-customers, right？ How can we
-translate it to English then？</Dialog>
-          <Dialog>Ah... We talked about foreign
-customers earlier. So you've
-been thinking about it.</Dialog>
-          <Dialog>But I think it's more common
-to greet them with "May I help
-you？"</Dialog>
-          <Dialog>Yeah. But at a restaurant,
-maybe we should greet them
-less formally. Like, "Good
-afternoon."</Dialog>
+          <Dialog>What's that？</Dialog>
+          <Dialog>How to say "Irasshaimase" in
+English.</Dialog>
+          <Dialog>Ah... About the foreign
+customer we talked about？ You
+looked it up for me.</Dialog>
+          <Dialog>But isn't it usually "May I
+help you？"</Dialog>
+          <Dialog>Yeah, but restaurants keep it
+lighter, just a greeting. Like
+"Good afternoon."</Dialog>
           <Dialog>Really...？</Dialog>
-          <Dialog>But I think I like to greet
-customers with "Irasshaimase"
-best.</Dialog>
+          <Dialog>But I think "Irasshaimase" in
+Japanese is still the best.</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>If we use English, it's like
-we're thinking that they don't
-understand Japanese. Many
-foreigners can speak Japanese
-well.</Dialog>
+          <Dialog>English might seem rude, like
+"You don't know Japanese,
+right？" Many of them do,
+after all.</Dialog>
           <Dialog>I see.</Dialog>
-          <Dialog>And if we speak to them in
-English, it'd cause troubles
-to other employees who can't
-speak English, right？</Dialog>
+          <Dialog>And if you answer in shaky
+English, they may think you
+can speak it. That'd be
+trouble, right？</Dialog>
           <Dialog>That's right...</Dialog>
         </Dialogs>
       </SDL2>
@@ -1314,17 +1279,18 @@ speak English, right？</Dialog>
 about work. There was that
 time when the parents brought
 their kids...</Dialog>
-          <Dialog>What happened then？</Dialog>
-          <Dialog>Those kids were following you
-and imitating your moves.</Dialog>
-          <Dialog>They must think that I was
-funny... Hah...</Dialog>
-          <Dialog>Hehe. Don't feel down. At
-least the kids liked you,
-okay？</Dialog>
+          <Dialog>That was, how should I put
+it...</Dialog>
+          <Dialog>Those kids kept following you
+around, copying you.</Dialog>
+          <Dialog>They must've found the way I
+move really funny... *sigh*</Dialog>
+          <Dialog>Hehe. Don't be down. It means
+kids like you, right？</Dialog>
           <Dialog>Is that so？</Dialog>
-          <Dialog>I think it's a wonderful thing
-that kids like you.</Dialog>
+          <Dialog>I think someone kids like is
+far nicer than someone they
+don't.</Dialog>
           <Dialog>If you say so... Hmm... I
 think it's not bad then.</Dialog>
         </Dialogs>
@@ -1417,23 +1383,18 @@ didn't want to leave
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Ah... That boy. He was so
 cute.</Dialog>
-          <Dialog>Yeah, his mother went to the
-restroom to change her baby's
-diaper.</Dialog>
-          <Dialog>And then that boy
-somehow grabbed
-▲姉ヶ崎＊▲'s
-skirt and wouldn't
-let go of it.</Dialog>
-          <Dialog>Hehe. Boys always like to
-behave like a spoiled kid in
-front of their mothers.</Dialog>
-          <Dialog>But... Does
-▲姉ヶ崎＊▲
-look like his mother？</Dialog>
-          <Dialog>Geez... I think he thought of
-me as his older sister, not
-his mother.</Dialog>
+          <Dialog>Yeah. His mom was changing
+the baby's diaper in the
+restroom, right？</Dialog>
+          <Dialog>But why did that boy hold
+your skirt and not let go,
+▲姉ヶ崎＊▲？</Dialog>
+          <Dialog>Hehe. Boys like to be babied
+by their moms, right？</Dialog>
+          <Dialog>Then... he saw you as his
+mom, ▲姉ヶ崎＊▲？</Dialog>
+          <Dialog>Geez... A big sister, maybe,
+but not his mom.</Dialog>
           <Dialog>Haha, sorry.</Dialog>
         </Dialogs>
       </SDL2>
@@ -1523,32 +1484,29 @@ his mother.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, have you heard about
-Dixie's new branch？</Dialog>
+          <Dialog>Ah, did you hear Dixie's is
+opening a new restaurant？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>No, this is the first time I
 hear that. Where will it be？</Dialog>
           <Dialog>Well, it's gonna be right next
 to the one we're working at.</Dialog>
-          <Dialog>That means... It's going to be
-our rival？</Dialog>
-          <Dialog>Come on. Our branch sells well
-and us employees have freedom
-to choose our work shifts,
-right？</Dialog>
-          <Dialog>But if there's a new branch,
-they'll be hiring new people,
-too...</Dialog>
-          <Dialog>Yeah, I'm worried about that,
-too. But the headquarters seem
-to want to expand the
-business... Our manager is in
-trouble.</Dialog>
+          <Dialog>Then... Couldn't they end up
+competing with us？</Dialog>
+          <Dialog>Well, we sell well, and we
+have enough staff to change
+shifts freely, right？</Dialog>
+          <Dialog>But not enough for another
+restaurant... They'll hire
+more people, I guess...</Dialog>
+          <Dialog>I think so, too, but the head
+office is eager... It's giving
+the manager trouble, too.</Dialog>
           <Dialog>Yeah... Our manager has really
 been working hard...</Dialog>
-          <Dialog>If it's going to impact us, I
-wish they would cancel this
-new branch...</Dialog>
+          <Dialog>It may be a problem for the
+company... but I hope the new
+restaurant falls through...</Dialog>
           <Dialog>Yeah, me too...</Dialog>
         </Dialogs>
       </SDL2>
@@ -1653,17 +1611,16 @@ branch, whether they'd build
 it or not, right？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Are you saying...</Dialog>
-          <Dialog>They officially canceled the
-plan.</Dialog>
-          <Dialog>Yeah！ Now, our manager can
-feel relieved.</Dialog>
-          <Dialog>Rather, it's us who should
-feel relieved.</Dialog>
+          <Dialog>It's officially been
+canceled.</Dialog>
+          <Dialog>Yes！ Now the manager can
+relax.</Dialog>
+          <Dialog>More than that, we can relax,
+too.</Dialog>
           <Dialog>Why？</Dialog>
-          <Dialog>Eh？ If they built a new
-branch, we might have to work
-at different places. You
-didn't think about that？</Dialog>
+          <Dialog>Eh, we might've been split up
+between the two restaurants.
+...You didn't notice？</Dialog>
           <Dialog>Yeah...</Dialog>
           <Dialog>Geez, I've been worried all
 this time...</Dialog>
@@ -1778,25 +1735,24 @@ are those junior high school
 girls who often come to
 Dixie's, right？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I think they just stop by
-after their prep school.</Dialog>
+          <Dialog>Now that you mention it... I
+get the feeling they're on
+their way home from cram
+school.</Dialog>
           <Dialog>...Urgh.</Dialog>
           <Dialog>What's wrong？</Dialog>
-          <Dialog>They come because of you.
-Didn't you realize that？</Dialog>
+          <Dialog>Haven't you noticed those
+girls are after you？</Dialog>
           <Dialog>...No way...</Dialog>
-          <Dialog>It can't be helped. You're so
-cool and so cute. You get
-clumsy at times, but you're
-usually reliable at a crucial
-moment.</Dialog>
+          <Dialog>Of course they are. You're
+cool and cute, a bit careless,
+but you seem like you'd come
+through when it counts...</Dialog>
           <Dialog>Well...</Dialog>
-          <Dialog>I feel very uneasy about
-this... I trust you, but I
-don't feel good about it...
-okay？</Dialog>
-          <Dialog>It'll be okay. I have only
-▲姉ヶ崎＊▲.</Dialog>
+          <Dialog>I'm so uneasy... I trust you,
+but still... okay？</Dialog>
+          <Dialog>It's fine. You're the only
+one for me, ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>...Yeah, I know. But I still
 feel uneasy about it. So you
 should keep that in mind,
@@ -1905,32 +1861,28 @@ okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>By the way... Someone
-confessed to you, right？</Dialog>
+          <Dialog>By the way... Did they
+confess to you？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Confessed？</Dialog>
-          <Dialog>Come on... There were those
-junior high school girls who
-often came to our restaurant.</Dialog>
+          <Dialog>You know... those junior high
+girls who started coming in.</Dialog>
           <Dialog>Ah, those girls... But they
-didn't come anymore, right？</Dialog>
+haven't come lately, right？</Dialog>
           <Dialog>Yeah... But why？</Dialog>
-          <Dialog>I told them that I'm dating
-▲姉ヶ崎＊▲.
-That's probably why...</Dialog>
-          <Dialog>...You told them.</Dialog>
-          <Dialog>Because they asked me if I was
-already dating someone... Does
-this cause you trouble？</Dialog>
+          <Dialog>Because I told them I'm going
+out with you, ▲姉ヶ崎＊▲... I
+guess？</Dialog>
+          <Dialog>...So you told them.</Dialog>
+          <Dialog>They asked if I was seeing
+anyone... Was that a bother？</Dialog>
           <Dialog>No, it's just... Well... Did
 you tell them that I'm your
 girlfriend？</Dialog>
           <Dialog>Of course I did.</Dialog>
-          <Dialog>...Okay. Then I can forgive
-you.</Dialog>
-          <Dialog>Hehe. If you're like this, no
-matter what you did, I can
-always forgive you. Hehe.</Dialog>
+          <Dialog>...Okay. Then you're forgiven.</Dialog>
+          <Dialog>Hehe, if that's the reason,
+I'll forgive anything. Hehe.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2019,19 +1971,19 @@ always forgive you. Hehe.</Dialog>
 that the uniforms at Dixie's
 might be changed...</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Yeah, I heard that, too.
-...But I'm not sure about the
-change.</Dialog>
+          <Dialog>Yeah, seems so... But they
+probably won't change, I
+think.</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>So you haven't seen the
 designs for the new uniforms？</Dialog>
           <Dialog>I only heard about it from the
 manager... Eh？ They even have
 the designs ready？</Dialog>
-          <Dialog>It's okay for male uniforms.
-Nothing has changed much.</Dialog>
-          <Dialog>...Which means there's a big
-change for female uniforms？</Dialog>
+          <Dialog>The men's is fine. It's not
+that different from now.</Dialog>
+          <Dialog>...So the women's one is
+something else？</Dialog>
           <Dialog>Hmm... If I only have to wear
 it in front of you, I might
 think about it...</Dialog>
@@ -2127,10 +2079,9 @@ approve the new designs.</Dialog>
 the designs for Dixie's new
 uniforms were rejected？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Yeah. I also voted "No" for
-those designs.</Dialog>
-          <Dialog>Hehe... So you've already seen
-the designs, huh？</Dialog>
+          <Dialog>Of course. I was against it.</Dialog>
+          <Dialog>Hehe... So they showed you
+the designs.</Dialog>
           <Dialog>If you have to wear a uniform
 that short, our restaurant
 won't be called family
@@ -2238,8 +2189,8 @@ kidding, okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Have you got used to working
-at Dixie's yet？</Dialog>
+          <Dialog>Has working at Dixie's become
+routine for you？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah. I try to stay on my
 toes, though. You've warned
@@ -2249,11 +2200,10 @@ me plenty of times,
 restaurant's most promising
 employee.</Dialog>
           <Dialog>Most promising employee...</Dialog>
-          <Dialog>The manager said that, you
-know？ He even said that if
-you need a job after you
-graduate, he'd hire you
-full-time.</Dialog>
+          <Dialog>The manager says so, too. If
+you were a job-hunting college
+student, you'd be hired for
+sure.</Dialog>
           <Dialog>That was flattery. I'm still
 not that good...</Dialog>
           <Dialog>No, I can see that you're very
@@ -2262,9 +2212,8 @@ Have confidence in yourself.</Dialog>
           <Dialog>...You think so？</Dialog>
           <Dialog>Hehe. Modesty is one of your
 good points.</Dialog>
-          <Dialog>I think it's just thanks to
-you teaching me,
-▲姉ヶ崎＊▲...</Dialog>
+          <Dialog>It's all thanks to you
+teaching me, ▲姉ヶ崎＊▲...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2365,28 +2314,23 @@ work, right？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Yeah, did he say something to
 you？</Dialog>
-          <Dialog>The manager also praised
-▲姉ヶ崎＊▲
-for being very reliable.</Dialog>
-          <Dialog>For him to say that... Did you
-force him to say it somehow？</Dialog>
-          <Dialog>I didn't. He trusted you,
-▲姉ヶ崎＊▲,
-that you can handle
-everything. He mentioned that
-you've been very helpful to
-him.</Dialog>
-          <Dialog>I see... But I'm more
-concerned about what he thinks
-about you more than what he
-thinks about me... somehow.</Dialog>
+          <Dialog>The manager praised you, too,
+▲姉ヶ崎＊▲. Said you're
+really reliable.</Dialog>
+          <Dialog>You say that... but you forced
+it out of him, right？</Dialog>
+          <Dialog>I didn't. He said it helps
+that you look after all the
+part-timers, ▲姉ヶ崎＊▲.</Dialog>
+          <Dialog>I see... But I care more about
+what you think of me than what
+he does... maybe？</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>Nothing. I think our manager
-is honey-tongued.</Dialog>
-          <Dialog>Yeah, but I'm really happy
-to hear him praise
-▲姉ヶ崎＊▲.</Dialog>
-          <Dialog>Because you're like my mentor.</Dialog>
+          <Dialog>Nothing. Just that our manager
+is a smooth talker, right？</Dialog>
+          <Dialog>Yeah. But I was happy to
+hear you praised, ▲姉ヶ崎＊▲.</Dialog>
+          <Dialog>You're my teacher, after all.</Dialog>
           <Dialog>...Geez.</Dialog>
         </Dialogs>
       </SDL2>
@@ -2471,33 +2415,31 @@ to hear him praise
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, that's Kuro-chan... isn't
-it？ I think it is.</Dialog>
+          <Dialog>Ah, Kuro-chan... No, it can't
+be. Of course not.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Eh？
 ▲姉ヶ崎＊▲,
 do you have a cat？</Dialog>
-          <Dialog>No. It's the stray cat that's
-usually around the back
-entrance of Dixie's. Haven't
-you seen it？</Dialog>
-          <Dialog>I think I've seen it sometimes
-when I took the trash out.</Dialog>
-          <Dialog>There usually aren't any
-people at the back entrance
-and there are some sunny spots
-for the cats.</Dialog>
-          <Dialog>Ah, that's why there are
-always some cats around that
-area.</Dialog>
-          <Dialog>Kuro-chan is the stray cats'
-boss. It's so small but other
-cats are afraid of it.</Dialog>
+          <Dialog>No. Stray cats often come to
+the back door of Dixie's.
+Haven't you seen them？</Dialog>
+          <Dialog>Now that you mention it, I see
+them sometimes when I take the
+trash out.</Dialog>
+          <Dialog>I guess it's because few
+people pass the back door, and
+there's a sunny spot.</Dialog>
+          <Dialog>Ah, that's why there are cats
+all year round.</Dialog>
+          <Dialog>Kuro-chan's the boss of the
+strays. So small, but they all
+give way.</Dialog>
           <Dialog>Huh...？ Maybe it's very
 strong when it fights.</Dialog>
-          <Dialog>I've never seen it fights
-though... Hehe. I'd better ask
-Kuro-chan next time.</Dialog>
+          <Dialog>I've never seen any fights,
+though... Hehe, maybe I'll
+ask Kuro-chan next time.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2612,26 +2554,22 @@ Kuro-chan？</Dialog>
           <Dialog>The stray cats' boss at
 Dixie's？ I also saw him
 earlier.</Dialog>
-          <Dialog>It's actually someone's pet
-cat.</Dialog>
+          <Dialog>That cat was someone's pet.</Dialog>
           <Dialog>But it's the stray cats' boss.</Dialog>
-          <Dialog>Surprising, right？ I
-accidentally saw it with an
-old lady who lives at the
-house near Dixie's.</Dialog>
+          <Dialog>Surprised？ I happened to see
+Kuro-chan go into a house near
+Dixie's with an old lady.</Dialog>
           <Dialog>It was acting very cute, like
 a little kitten, in front of
 her.</Dialog>
-          <Dialog>Huh...？ Even the boss also
-behaves itself in front of its
-owner.</Dialog>
-          <Dialog>I want to do that too.</Dialog>
+          <Dialog>Huh... So even the boss gets
+clingy with his owner.</Dialog>
+          <Dialog>I'd like to do that, too.</Dialog>
           <Dialog>？</Dialog>
-          <Dialog>Sometimes, I want someone to
-act cute like that to me
-too...</Dialog>
-          <Dialog>Umm... Well, if I'm good
-enough for you...</Dialog>
+          <Dialog>Sometimes I'd like to be
+clingy with someone, too, as
+much as I want...</Dialog>
+          <Dialog>Um... Well, if I'll do...</Dialog>
           <Dialog>...Hehe. I'll think about it.</Dialog>
         </Dialogs>
       </SDL2>
@@ -2732,13 +2670,13 @@ popular lately, right？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Eh？ You mean purses that look
 like a frog...？</Dialog>
-          <Dialog>Yeah. They are very small so
-people often lose them. They
-can only hold coins.</Dialog>
-          <Dialog>I think I've seen them... But,
-I don't know if they're
-popular or not. I've never
-heard of them though.</Dialog>
+          <Dialog>Yeah. You know, lots of them
+end up as lost items lately.
+Little ones that only hold
+coins.</Dialog>
+          <Dialog>Now that you mention it... But
+are they popular？ I haven't
+heard that.</Dialog>
           <Dialog>So, they are not popular among
 people in your grade, huh？</Dialog>
           <Dialog>Not among the guys, but I
@@ -2751,9 +2689,9 @@ in the same group during
 classes... That's all.</Dialog>
           <Dialog>Hmm...？ That's quite
 unexpected.</Dialog>
-          <Dialog>Really？ Since I already have
-▲姉ヶ崎＊▲,
-I think that's natural.</Dialog>
+          <Dialog>Really？ With you around,
+▲姉ヶ崎＊▲, that's only
+natural.</Dialog>
           <Dialog>I see... Okay, I got it.</Dialog>
         </Dialogs>
       </SDL2>
@@ -2862,27 +2800,26 @@ a younger boyfriend, but...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Why do you mention this all of
 a sudden？</Dialog>
-          <Dialog>...To tell you the truth, I'm
-quite worried. When some girls
-got close to you...</Dialog>
-          <Dialog>No, no. Nothing will ever
-happen. Even at work... Ah, do
-you remember the frog purse？</Dialog>
-          <Dialog>The one that the customer
-forgot？</Dialog>
-          <Dialog>Yeah. And did you know that
-its owner is a housewife？</Dialog>
-          <Dialog>Ah, right... Speaking of
-which, you're quite popular
-among old women, huh？</Dialog>
-          <Dialog>They get close to me because
-they just enjoy teasing me, I
-think.</Dialog>
-          <Dialog>...Yeah. I know that.</Dialog>
-          <Dialog>But I already have
-▲姉ヶ崎＊▲,
-so it doesn't matter who
-gets close to me, right？</Dialog>
+          <Dialog>...Honestly, I'm still uneasy.
+That someone might make a move
+on you.</Dialog>
+          <Dialog>No way, never. Even at
+work... Ah, do you remember
+the frog purses？</Dialog>
+          <Dialog>The lost items？</Dialog>
+          <Dialog>Yeah, those. Did you hear
+most of the owners were
+housewives？</Dialog>
+          <Dialog>Ah... Yeah. Come to think of
+it, older ladies love you,
+too.</Dialog>
+          <Dialog>They're just toying with me...
+Don't people tease me more
+than they hit on me？</Dialog>
+          <Dialog>...Yeah. I kind of get that.</Dialog>
+          <Dialog>Besides, it's you I love,
+▲姉ヶ崎＊▲, so it doesn't
+matter who comes on to me.</Dialog>
           <Dialog>...Hehe. If you say that, I
 have no choice but to trust
 you. You're so crafty. Geez.</Dialog>

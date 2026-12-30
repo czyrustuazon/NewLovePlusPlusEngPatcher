@@ -1,8 +1,17 @@
 # Title Konami code → custom BGM
 
-Plan for one case only: the title theme is a **standalone Siren stream** (small header, DSP-ADPCM body, loop points). Entering the Konami code on the attract/logo beat stops that cue and starts a second cue whose file we encoded from outside audio.
+**Status (2026-12-29):** inventory is done. BGM is NintendoWare CSAR +
+`.bcstm`, not Siren. See [`docs/music.md`](music.md) and `technical.md` §27.
+The title cue is still unidentified: it may be a `STRM_*` stream or a
+`BGM_*` sequence. Do not start the Siren encoder todos below.
 
-If the theme is a sequenced bank (`.spp` / multi-cue program, same shape as `Siren14Voice.spp`), stop. That is a different project. Do not keep going through the encoder todos.
+Plan for one case only: the title theme is a **standalone stream** (CSTM
+header, DSP-ADPCM body, loop points). Entering the Konami code on the
+attract/logo beat stops that cue and starts a second cue whose file we
+encoded from outside audio.
+
+If the theme is a sequenced `BGM_*` cue inside `LP2_CTR.bcsar`, stop. That
+is a different project. Do not keep going through the encoder todos.
 
 Sequence: **Up Up Down Down Left Right Left Right B A**. Edge-triggered. Wrong press or a short timeout resets. Listen on the attract/logo beat, before the hub list owns the d-pad.
 
@@ -10,10 +19,10 @@ Ship path, same as other `code.bin` hooks: `deploy_name_input_en.py` → `releas
 
 ## 0. Confirm the file is a standalone stream
 
-- [ ] From a full RomFS (`cache/vanilla_from_rom` or the sibling dump), list `romfs/Plus/Sound/` and note sizes, extensions, and which names look like music versus `Siren14voice.bin` / `Siren14Voice.spp`.
+- [x] From a full RomFS (`cache/vanilla_from_rom` or the sibling dump), list `romfs/Plus/Sound/` and note sizes, extensions, and which names look like music versus `Siren14voice.bin` / `Siren14Voice.spp`. Done 2026-12-29: music is `LP2_CTR.bcsar` + `stream/*.bcstm`. Siren is TTS only. `docs/music.md`.
 - [ ] In Ghidra (`code.bin`, image base 0), find the title/attract state’s call that starts BGM. Record the function, the cue or path argument, and the stop call.
-- [ ] Open the file that call uses. Standalone means: one header, one sample-rate / channel / loop pair, then a DSP-ADPCM body you can decode to a waveform that is the title theme.
-- [ ] **Gate.** Header decodes and the body is the title theme → continue. Body is a sequence, a bank index, or silence → write that down in `docs/technical.md` and stop this plan.
+- [ ] Open the file or sequence that call uses. Standalone stream means: one CSTM header, one sample-rate / channel / loop pair, then a DSP-ADPCM body you can decode to a waveform that is the title theme.
+- [ ] **Gate.** Title starts a `STRM_*` cue and the `.bcstm` body is the title theme → continue. Title starts a `BGM_*` sequence → write that down in `docs/music.md` and stop this plan.
 
 ## 1. Document the container
 

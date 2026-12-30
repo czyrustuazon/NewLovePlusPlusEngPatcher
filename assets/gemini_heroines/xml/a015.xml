@@ -74,11 +74,12 @@ coming up, right？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Wanna come to study at my
-house？ You haven't studied
-for the coming tests, right？</Dialog>
+          <Dialog>Want to study for the tests at
+my house？ I bet you haven't
+started yet.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>The coming tests...？</Dialog>
+          <Dialog>Studying for the tests,
+huh...</Dialog>
           <Dialog>Okay, I'd love to</Dialog>
           <Dialog>I'll study by myself</Dialog>
         </Dialogs>
@@ -468,8 +469,8 @@ have to study hard, okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I see. It's sudden, huh？
-Sorry...</Dialog>
+          <Dialog>I see. It was sudden, after
+all. Sorry...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -489,9 +490,9 @@ Sorry...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>You turned me down... Well,
-it's probably so sudden.
-Sorry.</Dialog>
+          <Dialog>You're turning me down. Hmm...
+Just kidding. Sorry to ask so
+suddenly.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -511,8 +512,8 @@ Sorry.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>A-ha... You rejected me. What
-a pity. Maybe next time then.</Dialog>
+          <Dialog>Oh dear, rejected. Too bad.
+Another time, then.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -537,13 +538,12 @@ a pity. Maybe next time then.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I don't quite understand. How
-about we study together？</Dialog>
+          <Dialog>There's something I don't get.
+Want to study together？</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>That's fine. Although I'm not
-confident that I can teach
-you, you can come to study at
-my house.</Dialog>
+          <Dialog>Sure, though I'm not sure I
+can teach you. In my room,
+okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -568,8 +568,8 @@ my house.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I don't quite understand. How
-about we study together？</Dialog>
+          <Dialog>There's something I don't get.
+Want to study together？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Hehe, come to study at my
 house. I'll teach you then.</Dialog>
@@ -597,8 +597,8 @@ house. I'll teach you then.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I don't quite understand. How
-about we study together？</Dialog>
+          <Dialog>There's something I don't get.
+Want to study together？</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>Then come to study at my
 house. This is like I'm your
@@ -631,8 +631,8 @@ tutor, huh？</Dialog>
 right？ This is a little
 embarrassing...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Yes... Well, I'll have to
-bother you today...</Dialog>
+          <Dialog>Yeah... Well, thanks for
+having me...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -718,8 +718,7 @@ nervous.</Dialog>
           <Dialog>Welcome to my home. Now, let's
 get inside.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Okay, I have to bother you
-today.</Dialog>
+          <Dialog>Okay. Thanks for having me.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -748,8 +747,8 @@ today.</Dialog>
 in my room like you did last
 time, okay？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I won't... Then I have to
-bother you today.</Dialog>
+          <Dialog>I didn't do that... Well,
+thanks for having me.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -774,13 +773,11 @@ bother you today.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Okay, welcome to my home. I've
-always been waiting for you to
-come here. Hehe.</Dialog>
+          <Dialog>Welcome. I've been waiting and
+waiting for you. Hehe.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>You're exaggerating again...
-Then I have to bother you
-today.</Dialog>
+          <Dialog>There you go exaggerating...
+Well, thanks for having me.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -823,9 +820,8 @@ don't stare.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>The only thing you can do in
-here is to sit down and stay
-still, okay？</Dialog>
+          <Dialog>In my room, you sit down and
+stay still. That's the rule.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -888,9 +884,9 @@ can you...？ Hehe.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Let's sit there. That way you
-can't look around my room.
-It's embarrassing...</Dialog>
+          <Dialog>You there. Don't look around
+the room like that. It's
+pretty embarrassing...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -910,9 +906,9 @@ It's embarrassing...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Are you still nervous？
-Actually, I'm not used to
-something like this either.</Dialog>
+          <Dialog>Still nervous？ Me, too,
+actually. It's hard to get
+used to.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -932,8 +928,8 @@ something like this either.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Shall we sit over there？
-Let's get started.</Dialog>
+          <Dialog>You can sit there. Let's
+start.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -974,8 +970,8 @@ seat....Where shall we start？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Now, shall we start our lesson
-reviews？</Dialog>
+          <Dialog>Okay, shall we start our study
+session？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1015,7 +1011,7 @@ reviews？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Okay, we should get started.</Dialog>
+          <Dialog>Okay, I'll keep them coming.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1066,11 +1062,9 @@ ready？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>There will be a set of 3
-questions. If you answer them
-all correctly, I'll give you a
-reward... Do you feel
-motivated now？</Dialog>
+          <Dialog>There are 3 questions. Get
+them all right and maybe I'll
+give you a reward？</Dialog>
           <Dialog>Okay, start！</Dialog>
         </Dialogs>
       </SDL2>
@@ -1111,7 +1105,7 @@ motivated now？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, that's correct.</Dialog>
+          <Dialog>Aww, you got it right.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1151,7 +1145,7 @@ motivated now？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>No... Calm down, okay？</Dialog>
+          <Dialog>Hmm. Calm down... okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1191,7 +1185,7 @@ motivated now？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Boo-boo~</Dialog>
+          <Dialog>Bzzt~</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1379,7 +1373,7 @@ right...？</Dialog>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
           <Dialog>You got them all. Hehe... Then
-my reward for this is...</Dialog>
+your reward is...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1441,8 +1435,8 @@ back.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Too bad... It's regrettable,
-but you missed one question...</Dialog>
+          <Dialog>Too bad... So close. Just one
+more question...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1505,8 +1499,7 @@ okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>What's next？ Wanna try
-again？</Dialog>
+          <Dialog>What'll you do？ Try again？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1567,8 +1560,8 @@ huh...？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Wait, this doesn't seem
-good...</Dialog>
+          <Dialog>You weren't quite in form, I
+guess...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1610,9 +1603,8 @@ hard, huh？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Don't mind, don't mind. Don't
-lose your heart with just
-something like this.</Dialog>
+          <Dialog>Don't worry, don't worry. You
+can't let this get you down.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1653,7 +1645,8 @@ is not to give up.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Geez... You gave up already.</Dialog>
+          <Dialog>Geez... You're giving up
+already.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1673,8 +1666,8 @@ is not to give up.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>You still haven't learned
-anything much, right？</Dialog>
+          <Dialog>This isn't much of a study
+session, is it？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2739,7 +2732,7 @@ you a "good job" stamp.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hehe. You've done very well.</Dialog>
+          <Dialog>Hehe. Good work today.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2801,9 +2794,9 @@ coming exams...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Things didn't go well today
-but I guess we can manage it
-somehow, right？</Dialog>
+          <Dialog>You weren't at your best
+today... but it'll work out
+somehow, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2823,7 +2816,7 @@ somehow, right？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Things went all wrong...</Dialog>
+          <Dialog>That was hopeless...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2897,9 +2890,8 @@ Hehe.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I think we have covered
-everything for the tests.
-...You wanna go home now？</Dialog>
+          <Dialog>That's enough test studying,
+so... are you going home？</Dialog>
           <Dialog>I'm tired. I'll go home.</Dialog>
           <Dialog>Can I stay for a while？</Dialog>
         </Dialogs>
@@ -2995,10 +2987,9 @@ productively.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I don't know why things turned
-out to be like that... But if
-there's a chance, let's do
-this again.</Dialog>
+          <Dialog>I don't know if that counts as
+studying... but come again if
+you get the chance.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Um, let's do that.</Dialog>
         </Dialogs>
@@ -3025,8 +3016,8 @@ this again.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>In the middle of our study, we
-did some strange things...</Dialog>
+          <Dialog>Today... got kind of strange
+partway through.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah... But it was fun.</Dialog>
         </Dialogs>

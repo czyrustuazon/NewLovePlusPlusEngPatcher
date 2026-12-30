@@ -77,8 +77,8 @@
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, you smiled. Something good
-must've happened.</Dialog>
+          <Dialog>Ah, you're smiling. Something
+good happened, huh？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -138,7 +138,7 @@ must've happened.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hehehe. Just a little bit.</Dialog>
+          <Dialog>Hehehe. A little something.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -158,7 +158,7 @@ must've happened.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>It's going well, I guess.</Dialog>
+          <Dialog>So-so, I guess.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -198,7 +198,7 @@ must've happened.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Well...</Dialog>
+          <Dialog>Anyway...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -258,7 +258,7 @@ must've happened.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Excuse me...</Dialog>
+          <Dialog>Umm...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -278,7 +278,7 @@ must've happened.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Okay.</Dialog>
+          <Dialog>Now then.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -298,7 +298,8 @@ must've happened.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Let's start our conversation.</Dialog>
+          <Dialog>Let's start our info-sharing
+session.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -318,8 +319,8 @@ must've happened.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>How should we proceed about
-today's meeting？</Dialog>
+          <Dialog>How's today's info-sharing
+going to go？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -339,7 +340,8 @@ today's meeting？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>We met a lot. Hehehe.</Dialog>
+          <Dialog>We see each other a lot.
+Hehehe.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -359,7 +361,8 @@ today's meeting？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>We didn't meet much...</Dialog>
+          <Dialog>We don't see each other
+much...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -608,8 +611,8 @@ dates with him.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Date...？ Sometimes he made me
-feel terrible...</Dialog>
+          <Dialog>Dates... often get awkward
+between us...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -671,7 +674,7 @@ what I wear.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>He always gives me presents！</Dialog>
+          <Dialog>Actually, I got a present！</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -753,8 +756,8 @@ Teeheehee.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>He likes to take me to the
-same places over and over.</Dialog>
+          <Dialog>Lately, a lot of our dates are
+at the same places.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -774,8 +777,8 @@ same places over and over.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>He sent me a lot of messages.
-Teeheehee.</Dialog>
+          <Dialog>He sends me lots of messages.
+Hehehe.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -795,9 +798,9 @@ Teeheehee.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>He rarely sends me messages.
-It's painful when we can't
-meet.</Dialog>
+          <Dialog>He doesn't send many messages.
+It's a little hard when we
+can't meet.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -817,8 +820,8 @@ meet.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>He likes to ask me to hang out
-with him. Teeheehee.</Dialog>
+          <Dialog>He likes to call me up to
+talk. Hehehe.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -838,8 +841,8 @@ with him. Teeheehee.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Speaking of which, he rarely
-asks me to hang out with him.</Dialog>
+          <Dialog>Come to think of it, he
+doesn't call me up much.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -944,9 +947,8 @@ my room, we end up kissing...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Our dates usually end quite
-late, so we have to hurry
-home.</Dialog>
+          <Dialog>Time flies on our dates, so I
+end up getting home late.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -966,8 +968,8 @@ home.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>During the dates, we usually
-stop by at coffee shops.</Dialog>
+          <Dialog>After a date, we often stop at
+a coffee shop and talk.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1050,8 +1052,8 @@ wearing them.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>He likes casual clothes. I'm
-trying to wear them. Hehe.</Dialog>
+          <Dialog>He likes calm, mature clothes.
+So I'm making an effort, hehe.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1071,9 +1073,8 @@ trying to wear them. Hehe.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>He likes simple clothes. I
-think that saves me the
-hassle.</Dialog>
+          <Dialog>He likes simple, neat clothes.
+That helps me out, actually.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1093,9 +1094,8 @@ hassle.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>His clothing preference keeps
-changing. It's very hard for
-me.</Dialog>
+          <Dialog>His taste in clothes changes a
+lot, so it's hard to keep up.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1201,8 +1201,8 @@ Teeheehee.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I always want him to be beside
-me. It's that kind of feeling.</Dialog>
+          <Dialog>Having him beside me is just
+natural now. It's like that.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1222,8 +1222,8 @@ me. It's that kind of feeling.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I don't want to be separated
-from him.</Dialog>
+          <Dialog>I don't want to let him go
+anymore.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1285,9 +1285,8 @@ captive▼</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>When I can't meet him, it
-feels like I can't do
-anything.</Dialog>
+          <Dialog>When I can't see him, I fall
+apart.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1307,9 +1306,8 @@ anything.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>As long as he's with me, I
-don't really care about
-anything else.</Dialog>
+          <Dialog>I can only see him now.
+Nothing else matters.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1430,7 +1428,7 @@ it！</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Eh？ What, what？</Dialog>
+          <Dialog>Eh, and then, and then？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1450,8 +1448,8 @@ it！</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I want to ask you this
-question...</Dialog>
+          <Dialog>I'm going to ask you this,
+too, but...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1534,9 +1532,8 @@ forever with him.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Of course. Let's see. I'll
-never want to be separated
-from him.</Dialog>
+          <Dialog>Of course. I never, ever want
+to be apart from him.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1596,7 +1593,7 @@ from him.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>E-Eh？</Dialog>
+          <Dialog>O-Oh...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1636,7 +1633,7 @@ from him.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Isn't that good？</Dialog>
+          <Dialog>That's so nice.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1656,7 +1653,7 @@ from him.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Is that so？</Dialog>
+          <Dialog>I see.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1676,7 +1673,7 @@ from him.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I see. Hmm.</Dialog>
+          <Dialog>Yeah, you're right.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1696,7 +1693,7 @@ from him.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hmm... Just a little.</Dialog>
+          <Dialog>Yeah... Just a little.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1736,8 +1733,7 @@ from him.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>It feels like this, I guess.
-Teeheehee.</Dialog>
+          <Dialog>That's about it. Hehehe.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1757,7 +1753,7 @@ Teeheehee.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>It feels like this.</Dialog>
+          <Dialog>That's how it is.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1777,7 +1773,7 @@ Teeheehee.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Is that so？ That's nice.</Dialog>
+          <Dialog>I see. That's nice.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1797,8 +1793,8 @@ Teeheehee.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>There's so much going on when
-we go out with someone.</Dialog>
+          <Dialog>A lot happens when you're
+dating someone, huh.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1838,7 +1834,7 @@ we go out with someone.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I guess I'll go.</Dialog>
+          <Dialog>Okay, see you.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>

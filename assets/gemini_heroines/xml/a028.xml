@@ -105,7 +105,7 @@
           <Dialog>Hey.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>Umm, about a kiss...</Dialog>
+          <Dialog>Umm, about kissing...</Dialog>
           <Dialog>Eh！？ Ah, yes！？</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 do you actually... hate to
@@ -265,11 +265,11 @@ about... a kiss？</Dialog>
           <Dialog>What do I think...？ I like
 it.</Dialog>
           <Dialog>R-Really？</Dialog>
-          <Dialog>Hehe, really. But rather than
-like, it makes me feel
-relieved.</Dialog>
+          <Dialog>Hehe, I do. But more than
+liking it, it makes me feel
+at ease.</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>What do you mean？</Dialog>
+          <Dialog>What's the matter？</Dialog>
           <Dialog>I was thinking that you might
 hate it but just tried to bear
 with it.</Dialog>
@@ -384,17 +384,16 @@ very cute▼</Dialog>
           <Dialog>It might be sudden, but...
 What do you think about my
 kiss？</Dialog>
-          <Dialog>？*What do I think？ Are you
-worried about it？</Dialog>
+          <Dialog>What do I think...？ Is
+something worrying you？</Dialog>
           <Dialog>I wonder if you might hate
 it...</Dialog>
           <Dialog>What？ Why？ I don't hate it.</Dialog>
           <Dialog>Okay. I probably think too
 much.</Dialog>
-          <Dialog>Yeah, you think too much.
-Anyway, the mood and the
-timing are very important, and
-you must not rush it, okay？</Dialog>
+          <Dialog>Yeah, you are. Sure, mood and
+timing matter, but don't be
+so timid about it.</Dialog>
           <Dialog>Urgh, I'll try my best.</Dialog>
           <Dialog>Yeah. This big sister will be
 rooting for you▼</Dialog>
@@ -817,15 +816,15 @@ you like it when we kiss？</Dialog>
           <Dialog>Hmm... If you don't like it,
 we don't have to kiss.</Dialog>
           <Dialog>I...</Dialog>
-          <Dialog>Because you always take your
-time until you kiss me,
+          <Dialog>Because you look so dead set
+every time you go to kiss me,
 right？ So...</Dialog>
           <Dialog>No. I kiss you because I
 really want to.</Dialog>
           <Dialog>Really...？</Dialog>
-          <Dialog>I don't hate it. But if I do
-it recklessly, I'm afraid that
-you might not like it...</Dialog>
+          <Dialog>Of course I don't hate it.
+But if I do it too often, you
+might get sick of it...</Dialog>
           <Dialog>Then that's the reason why
 you're nervous.</Dialog>
           <Dialog>Yeah... I can't decide if I
@@ -982,7 +981,7 @@ answer me？</Dialog>
           <Dialog>...I like it.</Dialog>
           <Dialog>Why do you like it？</Dialog>
           <Dialog>W-Why...？</Dialog>
-          <Dialog>I can tell you, all right？</Dialog>
+          <Dialog>I can say why, you know？</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>Yeah. I like it when we kiss.
 I love it.</Dialog>
@@ -1135,10 +1134,9 @@ before I did...</Dialog>
           <Dialog>If that happened, I probably
 wouldn't be able to forgive
 myself.</Dialog>
-          <Dialog>That's why I made up my mind
-to confess to you. If you
-rejected me, that would be
-fine.</Dialog>
+          <Dialog>So I thought, even if it's a
+no, I have to get these
+feelings across to you.</Dialog>
           <Dialog>I see... But I didn't reject
 you, okay？</Dialog>
           <Dialog>Yeah, you accepted my
@@ -1281,25 +1279,23 @@ feelings. I was very happy.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>What？</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
-were you nervous when you
-confessed to me？</Dialog>
+was your heart pounding when
+you confessed to me？</Dialog>
           <Dialog>Eh！？ W-Why do you ask all of
 a sudden！？</Dialog>
           <Dialog>Well, I just want to know.</Dialog>
-          <Dialog>Umm... Well. I wasn't
-nervous... I think.</Dialog>
+          <Dialog>Umm... Let's see. My heart
+wasn't pounding, I think？</Dialog>
           <Dialog>Really！？</Dialog>
-          <Dialog>It's more like I was in a
-panic.</Dialog>
+          <Dialog>It was more like BOOM, BOOM,
+BOOM.</Dialog>
           <Dialog>...？</Dialog>
-          <Dialog>It was like my heart was about
-to explode and it was
-difficult to breathe. I looked
-calm but I wasn't calm at
-all...</Dialog>
-          <Dialog>So, it wasn't nervousness. It
-was something much worse,
-okay？</Dialog>
+          <Dialog>My heart felt ready to burst.
+I couldn't breathe, and I
+couldn't calm down at all...</Dialog>
+          <Dialog>So it wasn't just pounding.
+It was way beyond that level,
+you know？</Dialog>
           <Dialog>I see...</Dialog>
           <Dialog>Are you satisfied now？</Dialog>
           <Dialog>Yeah. If I didn't ask you, I
@@ -1467,26 +1463,25 @@ right？</Dialog>
           <Dialog>Hehe. It's not courage, you
 know？</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>Yeah. I... actually just
-wanted to end my anxiety. So I
-made up my mind.</Dialog>
+          <Dialog>Yeah. I... really just wanted
+to put an end to it. To these
+feelings.</Dialog>
           <Dialog>I had to study, to work, and
 to do a lot of things. But no
 matter what, I couldn't stop
 thinking about you. That was
 bad.</Dialog>
           <Dialog>So... You decided to confess？</Dialog>
-          <Dialog>Yeah. I was really scared, but
-it would be worse if I
-didn't...</Dialog>
-          <Dialog>It was like an adventure for
-me somehow.</Dialog>
+          <Dialog>Yeah. I was really scared,
+but I hated standing still
+and doing nothing...</Dialog>
+          <Dialog>Even I think it was quite a
+leap for me, you know？</Dialog>
           <Dialog>And... I knew I dared to do
 that because the one I fell in
 love with was you...</Dialog>
           <Dialog>...？</Dialog>
-          <Dialog>It's like I'm confessing to
-you again now. Hehe.</Dialog>
+          <Dialog>So I confessed again. Hehe.</Dialog>
           <Dialog>(▲姉ヶ崎＊▲...)</Dialog>
         </Dialogs>
       </SDL2>
@@ -1635,10 +1630,8 @@ If it's you, ▲姉ヶ崎＊▲, what
 kind would make you happy？</Dialog>
           <Dialog>Hmm... So, it's from my point
 of view, right？</Dialog>
-          <Dialog>Yeah. What kind of confession
-would
-▲姉ヶ崎＊▲
-want to hear？</Dialog>
+          <Dialog>Right. I'm asking what you'd
+like.</Dialog>
           <Dialog>If it's me... I'd like to hear
 a straightforward confession.
 Just get it out.</Dialog>
@@ -1776,10 +1769,10 @@ like from now on？</Dialog>
           <Dialog>Somehow, I'm just worrying
 about our future...</Dialog>
           <Dialog>I've never thought about it,
-but...</Dialog>
-          <Dialog>Yeah, now I wonder how we will
-be. Will we break up sometime
-later？</Dialog>
+but... Yeah. I wonder what
+will happen to us？</Dialog>
+          <Dialog>Could there come a day when
+we break up？</Dialog>
           <Dialog>Hmm... But I can't think about
 dating anyone else except you.</Dialog>
           <Dialog>Yeah. Same.</Dialog>
@@ -1924,8 +1917,8 @@ always love you.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>What？</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
-do you regret it that you
-confessed to me？</Dialog>
+do you ever regret confessing
+to me？</Dialog>
           <Dialog>Eh！？</Dialog>
           <Dialog>...Am I a good boyfriend？ I
 wonder.</Dialog>
@@ -1933,19 +1926,18 @@ wonder.</Dialog>
 I'm older than you？</Dialog>
           <Dialog>I'm not sure... I really don't
 know why I'm worried.</Dialog>
-          <Dialog>I'm also worried and I wish
-that I could be younger than
-you.</Dialog>
+          <Dialog>I do mind it. Even I think it
+would've been nice to be the
+younger one.</Dialog>
           <Dialog>I see...</Dialog>
-          <Dialog>Even though you're younger
-than me, it's not like you're
-not reliable.</Dialog>
+          <Dialog>But I've never once thought
+you were unreliable for being
+younger.</Dialog>
           <Dialog>So... Yeah, even though I
 still care how people would
 see us, that's just something
 trivial.</Dialog>
-          <Dialog>But, even if you're okay with
-it...</Dialog>
+          <Dialog>If that's so, then good...</Dialog>
           <Dialog>You should have more
 confidence in yourself. You're
 the person I love, okay？</Dialog>
@@ -2084,25 +2076,23 @@ do you enjoy going out with
 me？</Dialog>
           <Dialog>Eh！？ What is this all of a
 sudden？</Dialog>
-          <Dialog>Hmm... I'm younger than ,you,
-so you might think that I'm
+          <Dialog>Hmm... I'm younger than you,
+so I feel like you see me as
 childish...</Dialog>
           <Dialog>...Yeah, you're actually a
 little childish, I think.</Dialog>
           <Dialog>As I thought...</Dialog>
-          <Dialog>Yeah, I feel like you're
-childish to ask me such a
-question.</Dialog>
+          <Dialog>But asking that kind of
+question is what makes you
+seem childish.</Dialog>
           <Dialog>...？</Dialog>
           <Dialog>I love you. That's why I
 confessed to you. Got it？</Dialog>
           <Dialog>...Yeah.</Dialog>
-          <Dialog>You're like this, and that's
-why I love you, okay？ The
-childish part, and the other
-parts, I love everything in
-you.</Dialog>
-          <Dialog>...Okay.</Dialog>
+          <Dialog>I fell for you because you're
+you. The childish parts and
+the rest, I love all of you.</Dialog>
+          <Dialog>...I see.</Dialog>
           <Dialog>So don't worry, okay？ When
 you want to act spoiled, I'll
 let you. All right？</Dialog>
@@ -2223,18 +2213,19 @@ jealous？</Dialog>
 think？</Dialog>
           <Dialog>Hmm... I can't imagine you
 getting jealous.</Dialog>
-          <Dialog>Okay. Then I'm not jealous.</Dialog>
-          <Dialog>...？</Dialog>
-          <Dialog>I can trust you, right？
-That's why I don't get
+          <Dialog>Okay. Then I won't get
 jealous.</Dialog>
-          <Dialog>But I'm a little sad that you
-wouldn't get jealous for me.</Dialog>
-          <Dialog>Then should I... get jealous？</Dialog>
-          <Dialog>Maybe you should.</Dialog>
-          <Dialog>Then maybe I will. But...
-don't intentionally try to
-make me get jealous, okay？</Dialog>
+          <Dialog>...？</Dialog>
+          <Dialog>You trust me, don't you？ So I
+won't get jealous.</Dialog>
+          <Dialog>But that makes me a little
+lonely.</Dialog>
+          <Dialog>Then is it okay if I do get
+jealous？</Dialog>
+          <Dialog>If anything, yes.</Dialog>
+          <Dialog>Then I'll try not to show it.
+But... don't let it come to
+that, okay？</Dialog>
           <Dialog>(▲姉ヶ崎＊▲...
 Okay...)</Dialog>
         </Dialogs>
@@ -2356,16 +2347,14 @@ Okay...)</Dialog>
           <Dialog>If I get close to other girls,
 will you be jealous？</Dialog>
           <Dialog>Get close... How close？</Dialog>
-          <Dialog>For example... As close as
-▲姉ヶ崎＊▲
+          <Dialog>For example... As close as you
 and me.</Dialog>
           <Dialog>I won't get jealous.</Dialog>
           <Dialog>Really！？</Dialog>
-          <Dialog>If you're that close, you must
-be dating her, right？ That
-means you already dumped me. I
-wouldn't have the right to be
-jealous.</Dialog>
+          <Dialog>That means you two are
+already dating, right？ So
+I've been dumped, and there's
+no point in jealousy.</Dialog>
           <Dialog>......</Dialog>
           <Dialog>Sorry for asking something
 weird.</Dialog>
@@ -2502,16 +2491,15 @@ jealous？</Dialog>
           <Dialog>No, I don't.</Dialog>
           <Dialog>You'll never betray me,
 right？</Dialog>
-          <Dialog>Of course I did.</Dialog>
+          <Dialog>Of course I won't.</Dialog>
           <Dialog>Then even if you get close to
 other girls, I won't be
 jealous.</Dialog>
           <Dialog>Hmm... But maybe you should
 get jealous a little bit...</Dialog>
-          <Dialog>A boyfriend's request？ Hehe.
-Then I'll be jealous whenever
-you talk to or look at other
-girls, okay？</Dialog>
+          <Dialog>As my boyfriend？ Hehe. Then
+can I be jealous whenever I
+see you talking to a girl？</Dialog>
           <Dialog>But that's not what I want...</Dialog>
           <Dialog>Geez. I'll be jealous
 occasionally then. Are you
@@ -2681,29 +2669,27 @@ weird. I'm just curious.</Dialog>
           <Dialog>Well... I can get very
 jealous.</Dialog>
           <Dialog>Very？ Like, getting violent？</Dialog>
-          <Dialog>No. I'd be very quiet and
-brood over it. My jealousy
-would pile up then.</Dialog>
-          <Dialog>You jealousy would pile
-up...？</Dialog>
-          <Dialog>If my boyfriend betrayed me,
-I'm probably done for.</Dialog>
+          <Dialog>No. I'm the type who broods
+quietly and keeps it all
+bottled up.</Dialog>
+          <Dialog>So you bottle it up...</Dialog>
+          <Dialog>If my boyfriend ever cheated,
+I might be done for.</Dialog>
           <Dialog>...Done for？</Dialog>
           <Dialog>..............................
 ..............................
 ........................ Hehe.</Dialog>
           <Dialog>(Her eyes... Her eyes are
 scary...)</Dialog>
-          <Dialog>...That's what I think. I've
-never experienced it myself,
-so I still don't understand
-that feeling.</Dialog>
+          <Dialog>Just kidding. I don't really
+know. It's never actually
+happened to me.</Dialog>
           <Dialog>...I see. I'm relieved...</Dialog>
           <Dialog>Hehe. But I wonder how it
 would feel. I'm not sure if I
 want to know it or not. It can
 be scary...</Dialog>
-          <Dialog>(Yeah...)</Dialog>
+          <Dialog>(Hmm...)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2836,17 +2822,17 @@ Hmm.</Dialog>
 Maybe I don't get jealous...</Dialog>
           <Dialog>Then suppose that you get
 jealous...？</Dialog>
-          <Dialog>Hmm... I think I'll be crying
-first.</Dialog>
-          <Dialog>Crying？</Dialog>
+          <Dialog>Hmm... I'd probably end up
+crying before that.</Dialog>
+          <Dialog>Before that？</Dialog>
           <Dialog>There has to be the reason
 that makes me get jealous,
 right？</Dialog>
           <Dialog>Yeah, right...</Dialog>
           <Dialog>Do you want to make me cry？</Dialog>
           <Dialog>No way.</Dialog>
-          <Dialog>Hehe. I'll trust you with your
-words, okay？</Dialog>
+          <Dialog>Hehe. I'll believe those
+words forever, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2976,32 +2962,27 @@ words, okay？</Dialog>
           <Dialog>Hey.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>What？</Dialog>
-          <Dialog>Well,
-▲姉ヶ崎＊▲,
-what will you be like when you
-get jealous？</Dialog>
-          <Dialog>We talked about this before,
-right？ What will I be
-like...？ I think I can stay
-calm...</Dialog>
+          <Dialog>Say, ▲姉ヶ崎＊▲, at what
+point do you start getting
+jealous？</Dialog>
+          <Dialog>We've talked about this
+before... What point？ I think
+I'd be okay with most things.</Dialog>
           <Dialog>What if I talk to a girl you
 don't know？</Dialog>
           <Dialog>...Umm, that's fine.</Dialog>
           <Dialog>What if I have dinner with
 her？</Dialog>
-          <Dialog>I'd probably get a little
-irritated... Ah, but I'd have
-my special measurement in the
-case.</Dialog>
-          <Dialog>Special measurement？</Dialog>
-          <Dialog>If you do something that you
-should only do to me to that
-girl, I'll get jealous.</Dialog>
-          <Dialog>▲姉ヶ崎＊▲,
-what do you mean by "something
-I should only do to you"？</Dialog>
-          <Dialog>There are a lot of things,
-right？</Dialog>
+          <Dialog>That'd bug me a little... Ah,
+but what matters is whether
+you treat her as special.</Dialog>
+          <Dialog>Treat her as special？</Dialog>
+          <Dialog>If you did things with her
+that you only do with me... I
+might get jealous.</Dialog>
+          <Dialog>Things I only do with you...</Dialog>
+          <Dialog>You do all sorts of things,
+you know？</Dialog>
           <Dialog>Hmm... Sorry, I really don't
 know.</Dialog>
           <Dialog>Hehe. It's okay that I'm the
@@ -3120,20 +3101,19 @@ like, ▲姉ヶ崎＊▲？</Dialog>
           <Dialog>Why do you ask me that
 question？</Dialog>
           <Dialog>I'm just curious.</Dialog>
-          <Dialog>With that question, you make
-me doubt whether you've
-cheated on me.</Dialog>
-          <Dialog>I didn't do anything.</Dialog>
+          <Dialog>Ask me that, and I'll start
+to think you're planning to,
+you know？</Dialog>
+          <Dialog>I won't do that.</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>Really.</Dialog>
           <Dialog>If it's just a little bit, I
 can try to overlook it.</Dialog>
-          <Dialog>I didn't do anything. Really,
-it's nothing.</Dialog>
+          <Dialog>You don't have to. I'll never
+do it.</Dialog>
           <Dialog>Hehe. Then you didn't have to
 ask me that question.</Dialog>
-          <Dialog>(Hmm, did she try to avoid
-answering it？)</Dialog>
+          <Dialog>(Hmm, did she dodge it？)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3264,9 +3244,10 @@ sudden？</Dialog>
           <Dialog>Ah, well, I'm afraid that I'm
 clinging to you too much and
 that might not be good.</Dialog>
-          <Dialog>Could it be that... I make you
-feel bad？</Dialog>
-          <Dialog>No, that's not the case.</Dialog>
+          <Dialog>Could it be that... I looked
+like I didn't like it？</Dialog>
+          <Dialog>No, it's not that. Just
+wondering.</Dialog>
           <Dialog>That's good to hear... Well...</Dialog>
           <Dialog>Even now, I'm still a little
 nervous. ...And that's the
@@ -3275,11 +3256,11 @@ hate it.</Dialog>
           <Dialog>Plus... If you made me feel
 uncomfortable, I'd tell you
 honestly...</Dialog>
-          <Dialog>Which means... sometimes I
-cling to you too much？</Dialog>
-          <Dialog>Just a little bit. Ah, but I
-still want you to be close to
-me, no matter what...</Dialog>
+          <Dialog>So... a little clinginess is
+okay？</Dialog>
+          <Dialog>Just a little, okay？ Ah, but
+if you really, really want
+to...</Dialog>
           <Dialog>Then let's try to progress a
 little bit at a time...</Dialog>
           <Dialog>Yeah... That's right. A little
@@ -3410,15 +3391,13 @@ onto them too much.</Dialog>
           <Dialog>Is... that so？ I think it's
 rare to find anyone like that.</Dialog>
           <Dialog>Really？</Dialog>
-          <Dialog>Maybe I don't know that many
-people. What do you think
-then？</Dialog>
+          <Dialog>Around me, they'd be the
+minority. What about you？</Dialog>
           <Dialog>Me？ Well... if it's with
 you, ▲姉ヶ崎＊▲, I'd say I like
 it.</Dialog>
-          <Dialog>Then we're not gonna do it.
-Skinship will be forbidden for
-a while.</Dialog>
+          <Dialog>Then no treats for you. No
+skinship for a while.</Dialog>
           <Dialog>Eh！？</Dialog>
           <Dialog>Just kidding！</Dialog>
           <Dialog>W-What？</Dialog>
@@ -3541,17 +3520,16 @@ a while.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>What？</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
-what do you think about people
-who are clinging to you？</Dialog>
+how do you feel about me
+clinging to you？</Dialog>
           <Dialog>Skinship, you mean？ I don't
 hate it. Why？</Dialog>
-          <Dialog>But you don't like it when the
-guy is being too assertive,
-right？</Dialog>
+          <Dialog>So it's not like you want me
+to be more forward.</Dialog>
           <Dialog>Ah... Hmm.</Dialog>
           <Dialog>W-What is it？</Dialog>
-          <Dialog>So, you mean you're the
-assertive type, huh？</Dialog>
+          <Dialog>You'd like it if I were more
+forward, huh.</Dialog>
           <Dialog>No, I didn't mean that...</Dialog>
           <Dialog>Girls are vulnerable, so you
 have to be gentle and handle
@@ -3665,7 +3643,7 @@ dating a guy, it'd be okay if
 he touches you, right？</Dialog>
           <Dialog>Yeah, that's right. It's all
 up to him.</Dialog>
-          <Dialog>I see. I think I get it.</Dialog>
+          <Dialog>Right. I'm the same way.</Dialog>
           <Dialog>Hehe. You're so caring.</Dialog>
         </Dialogs>
       </SDL2>
@@ -3765,11 +3743,11 @@ skinship？</Dialog>
           <Dialog>I don't hate it... Hmm, I
 think I like it more than
 before.</Dialog>
-          <Dialog>I see. I wonder if it's okay
-that I always do it...</Dialog>
-          <Dialog>What？ Do you mean you
+          <Dialog>I see. It's always me who
+starts it, so I wondered...</Dialog>
+          <Dialog>What？ You thought I might
 actually hate it？</Dialog>
-          <Dialog>That's not what I meant.</Dialog>
+          <Dialog>I didn't think that, but...</Dialog>
           <Dialog>Hehe. Well, there are times
 when I feel very happy that
 you touch me.</Dialog>
@@ -3933,10 +3911,9 @@ this？</Dialog>
 you？</Dialog>
           <Dialog>▲姉ヶ崎＊▲...
 That's too close.</Dialog>
-          <Dialog>What about when I pat your
-head, or when I tickle your
-ears, or when I pinch your
-cheeks？</Dialog>
+          <Dialog>How about having your head
+patted, your ears tickled, or
+your cheeks stroked？</Dialog>
           <Dialog>W-Wait.</Dialog>
           <Dialog>Hehehe.</Dialog>
           <Dialog>Y-You scared me...</Dialog>
@@ -4079,9 +4056,8 @@ me, or whisper something in my
 ears, or hug me...</Dialog>
           <Dialog>Actually, I feel very happy
 just by hearing your voice.</Dialog>
-          <Dialog>I know it's bad, but I think
-it's too late to do anything
-with it.</Dialog>
+          <Dialog>I know it's dangerous, but it
+must be too late already.</Dialog>
           <Dialog>Too late？</Dialog>
           <Dialog>I'm already addicted to my
 boyfriend. I feel uneasy when
@@ -4090,8 +4066,7 @@ very happy when you're with
 me.</Dialog>
           <Dialog>Then I think I'm also addicted
 to my girlfriend.</Dialog>
-          <Dialog>Geez... You've said something
-nice.</Dialog>
+          <Dialog>Geez... You smooth talker.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>

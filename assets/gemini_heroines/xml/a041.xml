@@ -19,8 +19,7 @@
           <Dialog>Anegasaki</Dialog>
           <Dialog>Did you turn the power off
 without saving？ I don't
-remember I ever taught you to
-do something like that.</Dialog>
+remember teaching you that.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -253,9 +252,9 @@ really hate that.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Don't tell me you turned the
-power off without saving.
-Don't do that...</Dialog>
+          <Dialog>Did you turn the power off
+without saving？ So you'd do
+that to me...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -319,10 +318,9 @@ be angry if you do that again.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>You turned the power off
-without saving, again... So
-you are this kind of person,
-huh...？</Dialog>
+          <Dialog>You turned it off without
+saving again... To think you'd
+turn out like this...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -343,9 +341,9 @@ huh...？</Dialog>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
           <Dialog>You did it again... Did you
-think I could forgive you when
-you turned the power off
-without saving？</Dialog>
+think I'd forgive you for
+turning it off without
+saving？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -456,7 +454,7 @@ you！</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>"Suki, Suki, Daisuki." (I love
 you, love you, love you.) Say
-if for me, okay？</Dialog>
+it and then... okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -782,8 +780,7 @@ job.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>This is the last time you
-would do this, right？</Dialog>
+          <Dialog>This is the last time, right？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -866,9 +863,8 @@ okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>If you keep doing things like
-this, I'll have to do
-something, too.</Dialog>
+          <Dialog>If that's your attitude, I
+have ideas of my own.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -888,7 +884,7 @@ something, too.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hah... Why are you being
+          <Dialog>*sigh*... Why did you go
 quiet？</Dialog>
         </Dialogs>
       </SDL2>
@@ -909,10 +905,9 @@ quiet？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>You turned off the power
-without saving so many
-times... Did I do something
-bad？</Dialog>
+          <Dialog>Is it my fault you keep
+turning off the power without
+saving？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1413,7 +1408,7 @@ times？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>No, it's not...</Dialog>
+          <Dialog>Not like that...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1433,7 +1428,7 @@ times？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I told you it wasn't right.</Dialog>
+          <Dialog>I said, not like that！</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1533,9 +1528,9 @@ times？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>You won't do this again,
-right？ I don't want you to
-delete our memories...</Dialog>
+          <Dialog>Don't do it again, okay？ I
+don't want you to erase my
+memories...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1555,9 +1550,8 @@ delete our memories...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>You won't do this again,
-right？ You must treasure our
-memories.</Dialog>
+          <Dialog>No more of this. Memories have
+to be kept forever.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1577,8 +1571,8 @@ memories.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>I don't like this. Do you
-understand？</Dialog>
+          <Dialog>I don't want this anymore. You
+understand, right？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>

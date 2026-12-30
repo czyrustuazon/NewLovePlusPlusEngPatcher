@@ -45,9 +45,9 @@
           <Dialog>It's almost exam time again.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Definitely...</Dialog>
-          <Dialog>Well, I'm okay with social
-sciences but I'm very bad at
-math...</Dialog>
+          <Dialog>Depressing. I'm okay at the
+humanities, but Rinko's bad at
+math and stuff...</Dialog>
           <Dialog>Shall I teach you？</Dialog>
           <Dialog>Study hard by yourself</Dialog>
         </Dialogs>
@@ -88,13 +88,14 @@ math...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Lately, I didn't do well with
-my study... How about you...？</Dialog>
+          <Dialog>My studying hasn't gone well
+lately... I wondered how
+you're doing...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Right. It's almost exam
 time...</Dialog>
           <Dialog>Let's study together then</Dialog>
-          <Dialog>You have to study hard！</Dialog>
+          <Dialog>Better work hard, then！</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -301,9 +302,9 @@ more important than Rinko！？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Eh？ You still have time to
-have fun？ Exams are getting
-close.</Dialog>
+          <Dialog>Must be nice to have time to
+spare. Exams are close, you
+know.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲Kobayaka＊▲.
 It's almost exam time again,
@@ -344,9 +345,9 @@ huh...？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Ah, Rinko was thinking about
-studying with you but you're
-having fun here.</Dialog>
+          <Dialog>Ah, Rinko's trying to study,
+and you're out here playing
+around.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲Kobayaka＊▲.
 Right, it's almost exam time
@@ -441,8 +442,8 @@ this.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>I didn't ask for your help...
-but it's okay.</Dialog>
+          <Dialog>I didn't ask for help... But
+okay, fine.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -483,7 +484,7 @@ waiting at home.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>What？ Isn't that terrible？
+          <Dialog>What, you're in trouble, too？
 *sigh*</Dialog>
         </Dialogs>
       </SDL2>
@@ -551,13 +552,12 @@ time... Next time, okay？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I don't quite understand. How
-about we study together？</Dialog>
+          <Dialog>There's something I don't get.
+Want to study together？</Dialog>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Then come to Rinko's house.
-You'll teach Rinko, too,
-right？ You're an
-upperclassman, after all.</Dialog>
+          <Dialog>Then in Rinko's room. You'll
+teach Rinko, too, right？
+You're the upperclassman.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -582,13 +582,12 @@ upperclassman, after all.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I don't quite understand. How
-about we study together？</Dialog>
+          <Dialog>There's something I don't get.
+Want to study together？</Dialog>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>And you need help from an
-underclassman？ Well, that's
-fine. Come to Rinko's house
-then.</Dialog>
+          <Dialog>You want to be taught by an
+underclassman？ Well, fine. In
+Rinko's room, then.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -613,8 +612,8 @@ then.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I don't quite understand. How
-about we study together？</Dialog>
+          <Dialog>There's something I don't get.
+Want to study together？</Dialog>
           <Dialog>Kobayakawa</Dialog>
           <Dialog>Of course, that's okay. Come
 to Rinko's house, okay？</Dialog>
@@ -645,7 +644,7 @@ to Rinko's house, okay？</Dialog>
           <Dialog>It's your first time to get in
 my room, right？ Welcome.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Okay. Thanks.</Dialog>
+          <Dialog>Okay, thanks for having me.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -670,12 +669,11 @@ my room, right？ Welcome.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Okay, welcome. Let me tell
-you. If you do anything weird,
-I'll get the security guard to
-arrest you.</Dialog>
+          <Dialog>Come in. Just so you know,
+suspicious people get caught
+without mercy.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>...Okay.</Dialog>
+          <Dialog>...Thanks for having me.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -703,7 +701,8 @@ arrest you.</Dialog>
           <Dialog>Say... This is your first time
 to get in my room, right？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Yeah.</Dialog>
+          <Dialog>That's right. Thanks for
+having me.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -730,7 +729,7 @@ to get in my room, right？</Dialog>
           <Dialog>Kobayakawa</Dialog>
           <Dialog>...Okay, come on in.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Thanks.</Dialog>
+          <Dialog>Thanks for having me.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -755,12 +754,11 @@ to get in my room, right？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>I already told the security
-guard that you're my
-boyfriend.</Dialog>
+          <Dialog>I'll tell the guard you're my
+boyfriend, just in case.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>(Or they might think that I'm
-a suspicious person？)</Dialog>
+          <Dialog>(So I'm a suspicious
+person...)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -785,8 +783,8 @@ a suspicious person？)</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Hey, you've come to Rinko's
-house quite often, huh？</Dialog>
+          <Dialog>Hey, are you used to Rinko's
+place by now？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah...</Dialog>
         </Dialogs>
@@ -813,11 +811,11 @@ house quite often, huh？</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>You can look as much as you
-want, but you have to forget
-everything when you leave.</Dialog>
+          <Dialog>You can look at my room, but
+erase it from your memory when
+you leave.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>(How could I do that...？)</Dialog>
+          <Dialog>(That's impossible...)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -842,10 +840,10 @@ everything when you leave.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>I don't have anything valuable
-here.</Dialog>
+          <Dialog>There's not much worth
+stealing here, you know.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>(I'm not a burglar...)</Dialog>
+          <Dialog>(So I'm a burglar now...)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -873,8 +871,7 @@ here.</Dialog>
           <Dialog>It's my own room, but somehow,
 I'm getting nervous...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>(This is your cute side,
-huh...？)</Dialog>
+          <Dialog>(She has her cute side...)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -915,8 +912,8 @@ restlessly.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Hey, let's get ready for
-studying.</Dialog>
+          <Dialog>Hey, don't just stand there.
+Let's get ready.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -936,8 +933,8 @@ studying.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Hehe. I need to calm myself
-down a bit.</Dialog>
+          <Dialog>Hehe. I might still be a bit
+restless.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -997,7 +994,7 @@ down a bit.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Then have a seat.</Dialog>
+          <Dialog>Okay, let's sit.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1087,9 +1084,9 @@ down a bit.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>There will be 3 questions. If
-you answer them all correctly,
-you'll get a reward.</Dialog>
+          <Dialog>I'll give you 3 questions. Get
+them right, and there might be
+a reward.</Dialog>
           <Dialog>Now, start！</Dialog>
         </Dialogs>
       </SDL2>
@@ -1110,7 +1107,7 @@ you'll get a reward.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Correct. You did it.</Dialog>
+          <Dialog>Correct. Not bad.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1130,8 +1127,7 @@ you'll get a reward.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Ah, that's correct. You're
-great.</Dialog>
+          <Dialog>Ah, you got it. Not bad.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1171,7 +1167,7 @@ great.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Wrong. This isn't good.</Dialog>
+          <Dialog>Wrong. That's no good.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1455,8 +1451,8 @@ will give you a reward...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>I can't give you the reward.
-This is regrettable.</Dialog>
+          <Dialog>No reward. You were close,
+though.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1476,9 +1472,8 @@ This is regrettable.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Okay, too bad. You didn't get
-all the correct answers. No
-reward.</Dialog>
+          <Dialog>Too bad. You got one wrong, so
+no reward.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1498,8 +1493,8 @@ reward.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>This is regrettable, but I
-can't give you any reward.</Dialog>
+          <Dialog>It was close, but I can't give
+you a reward like this, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1519,8 +1514,8 @@ can't give you any reward.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>It can't be helped. Let's try
-once more.</Dialog>
+          <Dialog>What do you want to do？ I
+don't mind doing it again.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1560,8 +1555,8 @@ once more.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>What do you wanna do？ I don't
-mind doing this again, though.</Dialog>
+          <Dialog>Can't be helped. Okay, one
+more time.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1581,7 +1576,7 @@ mind doing this again, though.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Geez... This is too bad.</Dialog>
+          <Dialog>Geez... You're no good at all.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -1601,7 +1596,7 @@ mind doing this again, though.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>You're way too bad to get any
+          <Dialog>Way off. You're nowhere near a
 reward.</Dialog>
         </Dialogs>
       </SDL2>
@@ -1622,8 +1617,8 @@ reward.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Too bad... You missed too many
-of them.</Dialog>
+          <Dialog>Too bad... You got a few too
+many wrong.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2679,8 +2674,8 @@ today.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Thank you. I think I've
-learned many things today.</Dialog>
+          <Dialog>Thanks for today. I think I
+learned quite a lot.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2765,9 +2760,8 @@ exams...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Well... I didn't feel much
-like we were reviewing
-lessons...</Dialog>
+          <Dialog>Hmm. Maybe there was no point
+to studying together...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2851,8 +2845,8 @@ time...</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>This is not good. Now, I feel
-very uneasy about the exams...</Dialog>
+          <Dialog>It was hopeless. I'm really
+worried about the test...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2999,9 +2993,9 @@ best with my study.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Kobayakawa</Dialog>
-          <Dialog>Somehow, it wasn't a good idea
-for you to come here. Our
-study didn't go well either...</Dialog>
+          <Dialog>Sorry for making you come. The
+studying didn't go so well,
+either...</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Sorry...</Dialog>
         </Dialogs>

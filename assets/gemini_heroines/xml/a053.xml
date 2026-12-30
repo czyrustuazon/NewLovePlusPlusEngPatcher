@@ -42,8 +42,8 @@
           <Dialog>▲主人公＊▲.</Dialog>
           <Dialog>'Morning. Sorry for calling
 you out early in the morning.</Dialog>
-          <Dialog>'Morning. I'm okay with it. I
-also wanted to meet you.</Dialog>
+          <Dialog>'Morning. It's totally fine,
+if you want to see me.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -89,9 +89,8 @@ also wanted to meet you.</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
           <Dialog>'Morning. Sorry for calling
 you out early in the morning.</Dialog>
-          <Dialog>'Morning. What's with that
-sleepy face？ You should feel
-refreshed.</Dialog>
+          <Dialog>'Morning. Don't look so
+sleepy. Look alive, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -137,8 +136,8 @@ refreshed.</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
           <Dialog>'Morning. Sorry for calling
 you out early in the morning.</Dialog>
-          <Dialog>Hey, you came here with your
-bed hair. So cute▼</Dialog>
+          <Dialog>Geez, you've got bed hair. So
+cute▼</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -181,10 +180,9 @@ bed hair. So cute▼</Dialog>
           <Dialog>▲姉ヶ崎＊▲！</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
-          <Dialog>Sorry for calling you so
-sudden.</Dialog>
-          <Dialog>I'm your girlfriend. I'll see
-you whenever you want, okay？</Dialog>
+          <Dialog>Sorry for the sudden call.</Dialog>
+          <Dialog>I'm your girlfriend. If you
+call, I'll come, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -228,11 +226,9 @@ you whenever you want, okay？</Dialog>
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
-          <Dialog>Sorry for calling you so
-sudden.</Dialog>
-          <Dialog>You get used to calling your
-girlfriend out already, huh？
-Hehe▼</Dialog>
+          <Dialog>Sorry for the sudden call.</Dialog>
+          <Dialog>Summoning your girlfriend？
+How cheeky. Hehe▼</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -276,10 +272,9 @@ Hehe▼</Dialog>
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>Anegasaki</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
-          <Dialog>Sorry for calling you so
-sudden.</Dialog>
-          <Dialog>You wanted to see your
-girlfriend this much. Hehe▼</Dialog>
+          <Dialog>Sorry for the sudden call.</Dialog>
+          <Dialog>Did you want to see your
+girlfriend that much？ Hehe▼</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -417,8 +412,8 @@ this late hour.</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
           <Dialog>Sorry for calling you out at
 this late hour.</Dialog>
-          <Dialog>It's okay. I can forgive your
-selfishness.</Dialog>
+          <Dialog>It's fine. I'll even forgive
+you for being selfish.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -509,7 +504,7 @@ worry about that.</Dialog>
           <Dialog>Ah...
 ▲姉ヶ崎＊▲.</Dialog>
           <Dialog>'Morning. Are you awake？</Dialog>
-          <Dialog>'Morning. I guess I'm okay.</Dialog>
+          <Dialog>'Morning. I'm fine.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -598,8 +593,8 @@ quite early. Are you okay？</Dialog>
           <Dialog>▲主人公＊▲.</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲姉ヶ崎＊▲.</Dialog>
-          <Dialog>I called you out all of a
-sudden. Did I bother you？</Dialog>
+          <Dialog>Is it a bother when I call you
+out suddenly？</Dialog>
           <Dialog>Not at all. We are lovers,
 right？</Dialog>
         </Dialogs>
@@ -835,7 +830,7 @@ now on too.</Dialog>
           <Dialog>Thanks for coming out even at
 a late hour like this. I
 should give you a compliment.</Dialog>
-          <Dialog>Well, this is fine.</Dialog>
+          <Dialog>Well, this much is nothing.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>

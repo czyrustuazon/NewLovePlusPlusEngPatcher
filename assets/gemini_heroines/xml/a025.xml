@@ -134,12 +134,11 @@ house？</Dialog>
           <Dialog>Yeah, and girls could go there
 to learn tea ceremony and
 flower arranging.</Dialog>
-          <Dialog>Hmm, but I wonder if any girls
-still want to learn them now.
-They are quite old
-traditions...</Dialog>
-          <Dialog>Oh, you don't know anything
-about girls.</Dialog>
+          <Dialog>Hmm, but I wonder if anyone
+actually signed up. That stuff
+seems kind of old-fashioned...</Dialog>
+          <Dialog>So naive. You still have a lot
+to learn about girls, huh？</Dialog>
           <Dialog>？</Dialog>
           <Dialog>Deep in girls' hearts, they
 yearn to be more girlish.</Dialog>
@@ -272,11 +271,11 @@ would go there, right？</Dialog>
           <Dialog>Yeah, and the one who taught
 them was the classical
 literature teacher.</Dialog>
-          <Dialog>Huh？ It's that teacher？
-Where is she now？</Dialog>
-          <Dialog>I think she has retired
-already. And the room hasn't
-been used, so it was
+          <Dialog>Huh. I wonder what that
+teacher is doing now.</Dialog>
+          <Dialog>It seems the teacher retired
+long ago. No one used the room
+after that, so it was
 remodeled.</Dialog>
           <Dialog>Hmm. That seems like such a
 waste.</Dialog>
@@ -405,18 +404,16 @@ teacher last time？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah, you said she retired
 already, right？</Dialog>
-          <Dialog>Yeah. Even after she retired,
-students have continued using
-the tea house.</Dialog>
-          <Dialog>So, they have a new teacher
-then？</Dialog>
-          <Dialog>It seems so. Actually, the
-previous teacher was only a
-lecturer, but this new one
-seems to be a professional.</Dialog>
-          <Dialog>Eh...？ In that case, you can
-learn how to do it the
-professional way, huh？</Dialog>
+          <Dialog>Well, after she quit teaching,
+she opened her own classes and
+still takes students.</Dialog>
+          <Dialog>Was she that important a
+teacher？</Dialog>
+          <Dialog>It seems so. She only came to
+our school as a lecturer. The
+classes were her real job.</Dialog>
+          <Dialog>Huh... Then her teaching must
+have been pretty serious, too.</Dialog>
           <Dialog>Hey... You said earlier that
 you wanted to see me in a tea
 ceremony, right？</Dialog>
@@ -431,8 +428,9 @@ very strict.</Dialog>
           <Dialog>It'd be a lie if I say that I
 don't feel uneasy about it,
 but...</Dialog>
-          <Dialog>But, you seem to yearn for an
-ideal Japanese woman...</Dialog>
+          <Dialog>But the idea of being the
+ideal Japanese woman really
+does appeal to me...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -568,8 +566,8 @@ important thing.</Dialog>
           <Dialog>If I took that course, we
 wouldn't be able to spend time
 together after school.</Dialog>
-          <Dialog>(So, that's your reason,
-huh？)</Dialog>
+          <Dialog>(So that means... what,
+exactly？)</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -699,21 +697,20 @@ existence.</Dialog>
 happened to be more than a
 hundred years old.</Dialog>
           <Dialog>That's amazing. I wonder what
-were around here during that
-time.</Dialog>
-          <Dialog>The area where our school
-located was actually... a
-large cemetery.</Dialog>
+this place was like back then.</Dialog>
+          <Dialog>The place where our school is
+now was actually... a large
+cemetery.</Dialog>
           <Dialog>...Really？</Dialog>
           <Dialog>Not really. Sorry, I was
 kidding. Actually, it used to
 be a forest. That's quite
 boring.</Dialog>
-          <Dialog>Well, so that's what our
-school used to be.</Dialog>
-          <Dialog>But, I find it fun. Maybe I
-should show it to you if I
-have a chance.</Dialog>
+          <Dialog>Well, that's how it usually
+is.</Dialog>
+          <Dialog>But it was kind of fun, so
+I'd like to look at it again
+if I get the chance.</Dialog>
           <Dialog>But the symbols on the map are
 different from the current
 ones, so they are difficult to
@@ -854,15 +851,13 @@ in the past？</Dialog>
           <Dialog>Geez... No. It used to be a
 big residence.</Dialog>
           <Dialog>Residence？</Dialog>
-          <Dialog>Yeah, it was a very big house
-with a store built as a
-separate building.</Dialog>
-          <Dialog>Although the buildings were
-built separately, they were
-still in the same big
-residence.</Dialog>
-          <Dialog>Hmm？ ...Then the owner must
-be very rich.</Dialog>
+          <Dialog>Yeah, a really big house. The
+spot where Dixie's is now had
+a detached annex on it.</Dialog>
+          <Dialog>And even the annex was as big
+as an ordinary house.</Dialog>
+          <Dialog>Wow... The owner must've been
+really rich.</Dialog>
           <Dialog>That seemed so. Now, the
 social studies teacher has
 become interested in this. She
@@ -976,22 +971,21 @@ turned out to be such a sad
 story.</Dialog>
           <Dialog>Is that so...？ What kind of
 story？</Dialog>
-          <Dialog>The daughter of that
-residence's owner had a lover.
-But her parents didn't approve
-them and forced them to
-separate.</Dialog>
+          <Dialog>The family's daughter was in
+love with someone, but her
+parents were against it and
+tore them apart.</Dialog>
           <Dialog>...Things like that happened a
 lot in the past, right？
 Especially with rich people.</Dialog>
           <Dialog>Yeah... But, the daughter
 couldn't stand the shock and
 fell ill...</Dialog>
-          <Dialog>Then the residence's owner put
-her in one building and
-wouldn't let anyone see her.</Dialog>
-          <Dialog>Whoa, that's cruel... Wasn't
-that like a confinement？</Dialog>
+          <Dialog>So her father had the annex
+built to keep her out of
+sight.</Dialog>
+          <Dialog>Whoa, that's awful... She was
+basically locked up.</Dialog>
           <Dialog>And we're working at the place
 where that residence used to
 be... Hah...</Dialog>
@@ -1117,13 +1111,13 @@ Wait a minute！</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 what's wrong？</Dialog>
-          <Dialog>We were talking about the
-separation earlier...</Dialog>
+          <Dialog>About that annex we talked
+about earlier...</Dialog>
           <Dialog>Yeah, that sad story, right？</Dialog>
-          <Dialog>Actually, after some study, I
-found that there was a sequel
-to that.</Dialog>
-          <Dialog>A sequel？</Dialog>
+          <Dialog>Well, I looked into it more
+and found out what happened
+afterwards.</Dialog>
+          <Dialog>Afterwards？</Dialog>
           <Dialog>Yeah. That guy who was forced
 to be separated from the
 residence owner's daughter
@@ -1138,9 +1132,9 @@ daughter's husband.</Dialog>
           <Dialog>Of course, they could finally
 become together. That's how it
 should be, right？</Dialog>
-          <Dialog>...Ah, we're working at such a
-wonderful place. I'm very
-impressed.</Dialog>
+          <Dialog>...Ah, it's so moving that we
+work in such a wonderful
+place.</Dialog>
           <Dialog>Anyway...
 ▲姉ヶ崎＊▲.
 This reaction is totally the
@@ -1243,27 +1237,25 @@ opposite of last time, huh...</Dialog>
 lunch at our school's store？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah, I have.</Dialog>
-          <Dialog>I've heard that it's a very
-high competition. Is that
-true？</Dialog>
-          <Dialog>That rumor's been around.
-There's a very famous sandwich
-that's always sold out in no
+          <Dialog>I heard everyone fights over
+the food there. Is that true？</Dialog>
+          <Dialog>Yeah, everyone knows that. The
+popular breads are gone in no
 time.</Dialog>
-          <Dialog>Hmm？ Which one is that？</Dialog>
+          <Dialog>Hmm. What kind of bread is
+popular？</Dialog>
           <Dialog>Hmm, I don't know exactly.
 But... I think it might be the
 tonkatsu sandwich because it
 sells so well.</Dialog>
-          <Dialog>Ah, I've heard about it. The
-guy in my class bought it from
-another student.</Dialog>
-          <Dialog>He bought it from a student？</Dialog>
-          <Dialog>Since it's very famous, some
-people buy and sell it as a
-premium item.</Dialog>
-          <Dialog>So... You can sell it like
-that？ Wow, that sounds great.</Dialog>
+          <Dialog>Ah, I've heard about that. A
+guy in my class sells them to
+other students.</Dialog>
+          <Dialog>He sells them？</Dialog>
+          <Dialog>It's so popular that people
+will even pay extra for it.</Dialog>
+          <Dialog>So... he's running a business.
+Wow, that's bold.</Dialog>
           <Dialog>If people wanted to eat it
 that much, this tonkatsu
 sandwich must be really
@@ -1517,10 +1509,9 @@ and the size was big.</Dialog>
 bought it...</Dialog>
           <Dialog>Ah... Hehe. Do you care about
 it？</Dialog>
-          <Dialog>Yeah, I do. It would be too
-difficult for a girl to fight
-the crowd and buy it for you,
-so...</Dialog>
+          <Dialog>Of course I do. It'd be hard
+for a girl to buy one in that
+crowd, so...</Dialog>
           <Dialog>So... what？</Dialog>
           <Dialog>So, that person must be a guy,
 right？ Don't tell me to stop
@@ -1665,11 +1656,10 @@ tonkatsu sandwich. So, I asked
 if I could try it.</Dialog>
           <Dialog>Is that so...？ Somehow, I'm
 relieved.</Dialog>
-          <Dialog>Ah... So you were really
-concerned. Was I really bad？
-Maybe I should get a tonkatsu
-sandwich for you as an
-apology.</Dialog>
+          <Dialog>Ah... You really were worried.
+I feel bad now. I'll buy you a
+tonkatsu sandwich next time to
+make up for it.</Dialog>
           <Dialog>(I've had enough with this
 tonkatsu sandwich...)</Dialog>
         </Dialogs>
@@ -1881,8 +1871,8 @@ earlier, what was that？</Dialog>
           <Dialog>What I asked you？ What？</Dialog>
           <Dialog>Come on. You asked whether I
 like girls in uniforms.</Dialog>
-          <Dialog>Ah, that. What was it...？ Do
-you want to know？</Dialog>
+          <Dialog>Ah, that. Hmm, should I tell
+you...？ Do you want to know？</Dialog>
           <Dialog>Yeah, sort of. Because you
 asked me, I was a bit
 concerned.</Dialog>
@@ -1998,18 +1988,16 @@ station？</Dialog>
           <Dialog>Eh？ Really？ I didn't know
 that.</Dialog>
           <Dialog>Really？ A lot of students
-from that school get off at
-this station. You don't
-notice？</Dialog>
+get on at that station. You
+haven't noticed？</Dialog>
           <Dialog>Not at all.</Dialog>
           <Dialog>I see... That's fine then. Ah,
 but they came to the
 restaurant we work at, too.
 Are you sure you don't know？</Dialog>
           <Dialog>I said I don't know... Well,
-how's that school's uniform
-look like？ I might have some
-clues...</Dialog>
+what's the uniform like？ If I
+knew that, I might...</Dialog>
           <Dialog>I really can't tell you
 that... I feel like girls from
 that school are my rivals. I
@@ -2132,15 +2120,15 @@ play. They deserve yellow
 cards.</Dialog>
           <Dialog>F-Foul play？ Yellow card？</Dialog>
           <Dialog>Their skirts are too short.
-That causes troubles for guys,
-right？ What would happen to
-male teachers there？</Dialog>
+Guys won't know where to look.
+What do the male teachers even
+do？</Dialog>
           <Dialog>(Ah... Speaking of which, the
 skirts are really short.)</Dialog>
-          <Dialog>I think it's bad for those
-young girls to wear something
-like that. They should wait
-until they grow older.</Dialog>
+          <Dialog>I think it's unfair for young
+girls to dress like that. They
+already have age on their
+side.</Dialog>
           <Dialog>(Young girls？ They are also
 high school students like
 us...)</Dialog>
@@ -2266,25 +2254,23 @@ us...)</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, did you heard about a
-ghost that appeared in our
-school？</Dialog>
+          <Dialog>Hey, have you heard about the
+ghost at our school？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>No. Was it a rumor or
-something？</Dialog>
-          <Dialog>It wasn't a rumor. There were
-many eyewitnesses.</Dialog>
+          <Dialog>No. Is there a rumor going
+around？</Dialog>
+          <Dialog>It's not just a rumor. It's
+been seen many times.</Dialog>
           <Dialog>Not only did the students see
 it, but the teachers and the
 janitors saw it as well.</Dialog>
-          <Dialog>Eh？ Now that sounds
-interesting？ What kind of
+          <Dialog>Huh, now that sounds
+interesting. What kind of
 ghost is it？</Dialog>
-          <Dialog>This one looked like a girl
-about 3-4 years old. After
-school, she would appear at
-the backyard or some desolated
-places.</Dialog>
+          <Dialog>A little girl, about 3 or 4.
+She shows up after school,
+behind the building and in
+other out-of-the-way spots.</Dialog>
           <Dialog>Could she be a kid in the
 neighborhood？</Dialog>
           <Dialog>The teachers thought so, but
@@ -2294,18 +2280,16 @@ neighborhood.</Dialog>
           <Dialog>Then... What did that girl
 do？ Did she do something
 evil？</Dialog>
-          <Dialog>She didn't hurt anyone. She
-screamed and laughed with joy
-while running around the
-school...</Dialog>
+          <Dialog>She's not doing any harm. She
+just runs around laughing
+happily, they say...</Dialog>
           <Dialog>That sounds weird. That
 doesn't fit an image of a
 ghost at all.</Dialog>
           <Dialog>That's true.</Dialog>
-          <Dialog>Ah, right. People from the
-newspaper club had started the
-investigation. I might ask
-them.</Dialog>
+          <Dialog>Ah, right. The newspaper club
+is going to investigate, so
+maybe I'll ask them about it.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -2411,23 +2395,21 @@ a girl？</Dialog>
           <Dialog>Yeah, I remember. Actually, I
 was interested in it. Did you
 get any more info？</Dialog>
-          <Dialog>Yeah. Somehow, the newspaper
-club's member met her. And I
-just talked with that member.</Dialog>
-          <Dialog>Did that member encounter the
-ghost？</Dialog>
+          <Dialog>Yeah. Someone in the newspaper
+club found her. And they even
+talked to her.</Dialog>
+          <Dialog>They talked to a ghost？</Dialog>
           <Dialog>Not a ghost. She was just a
 normal girl.</Dialog>
-          <Dialog>She was crying at the back of
-the swimming pool because she
-got lost from her friend.</Dialog>
+          <Dialog>They found her crying behind
+the pool because she'd lost
+her friend.</Dialog>
           <Dialog>What...？ Then she was
 actually a girl from the
 neighborhood, huh？</Dialog>
-          <Dialog>But there really isn't any
-girl with her description
-around here. In the end, the
-police came to pick her up.</Dialog>
+          <Dialog>But her house really isn't
+anywhere near here. I heard
+the police came for her.</Dialog>
           <Dialog>Hmm, so we figured she wasn't
 a ghost, but another mystery
 appears.</Dialog>
@@ -2557,10 +2539,11 @@ school？</Dialog>
 hospital here. The girl
 visited her mother and sneaked
 out from the hospital.</Dialog>
-          <Dialog>So... She came to our school
-after she visited her mother？
-But why did she do that？</Dialog>
-          <Dialog>Well... About that...</Dialog>
+          <Dialog>So... every time she came to
+visit, she went all the way to
+our school？ But why？</Dialog>
+          <Dialog>Well... I don't know the
+details.</Dialog>
           <Dialog>Her father would come to pick
 her up at night, so she came
 to our school to play while
@@ -2717,13 +2700,11 @@ already solved, right？</Dialog>
 there's a new finding about
 that girl.</Dialog>
           <Dialog>A new finding？</Dialog>
-          <Dialog>Yeah, from what that girl
-said, when she sneaked out
-from the hospital, she had a
-friend accompanied her.</Dialog>
-          <Dialog>A friend？ Was it someone who
-went to visit the patient at
-the hospital？</Dialog>
+          <Dialog>Yeah. She says that when she
+sneaked out of the hospital,
+a friend sneaked out with her.</Dialog>
+          <Dialog>A friend？ Someone who came
+along on the visit？</Dialog>
           <Dialog>No, it was an unknown boy.</Dialog>
           <Dialog>He asked her to play with him.
 He looked lonely, so she
@@ -2739,17 +2720,15 @@ there was a seriously ill boy
 there...</Dialog>
           <Dialog>W-Well, can we stop talking
 about this now？</Dialog>
-          <Dialog>According to that girl, the
-boy that sneaked out from the
-hospital with her looked
-exactly the same as that ill
-boy... Yeah...</Dialog>
+          <Dialog>She says the boy who sneaked
+out with her looked just like
+that boy in the hospital. And
+what's more...</Dialog>
           <Dialog>(...Ack.)</Dialog>
-          <Dialog>When the member from the
-newspaper club found the girl,
-she said she got lost from her
-friend, right？</Dialog>
-          <Dialog>So, her story could be true...</Dialog>
+          <Dialog>When the newspaper club found
+her, she was crying because
+she'd lost her friend, right？</Dialog>
+          <Dialog>Well, right at that moment...</Dialog>
           <Dialog>I-I don't know！ I didn't hear
 this. I don't know！</Dialog>
         </Dialogs>
@@ -2866,23 +2845,22 @@ this. I don't know！</Dialog>
           <Dialog>Hey, have you ever been to the
 janitor's room？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>I used to go there to borrow
-some cleaning tools.</Dialog>
+          <Dialog>I've been there to borrow
+cleaning tools, but that's it.</Dialog>
           <Dialog>So, you didn't see the
 interior, right？ There's a
 bed and a kitchen. You can
 spend a night there, you
 know？</Dialog>
-          <Dialog>Ah, I see. But how did you
-know？</Dialog>
-          <Dialog>Actually, the teacher asked me
-to go there, so I went there
-at times.</Dialog>
-          <Dialog>You were asked to go there？
-Why？</Dialog>
-          <Dialog>The janitor's fingers were
-injured, so someone has to
-help him with the cooking.</Dialog>
+          <Dialog>Ah, I see. But why do you
+bring it up？</Dialog>
+          <Dialog>Actually, a teacher asked me
+for a favor, so I've been
+going there now and then.</Dialog>
+          <Dialog>Asked you？ To do what？</Dialog>
+          <Dialog>The janitor hurt his finger
+and can't cook, so things have
+been hard for him.</Dialog>
           <Dialog>Our janitor also has to
 prepare the food？ Don't
 tell me that's why
@@ -3032,8 +3010,8 @@ The current one is a young
 guy, around 20 years old.</Dialog>
           <Dialog>Eh！？ You should've told me
 earlier！</Dialog>
-          <Dialog>I think you didn't care about
-that.</Dialog>
+          <Dialog>I don't think it's anything
+to worry about.</Dialog>
           <Dialog>Ah, could it be that you get
 worried？ It's okay. I have
 only you, all right？</Dialog>
@@ -3280,10 +3258,9 @@ that？</Dialog>
           <Dialog>No, nothing happened. But
 there's something new.</Dialog>
           <Dialog>Something new？</Dialog>
-          <Dialog>Seems like the janitor talked
-about my food at the staff
-room. Now the teachers are
-anxious to taste my food.</Dialog>
+          <Dialog>The janitor talked about my
+cooking in the office, and now
+the office staff are curious.</Dialog>
           <Dialog>No way...</Dialog>
           <Dialog>I think they might ask me to
 cook for them. I don't know
@@ -3297,11 +3274,10 @@ shall I buy something for
 you？ Hehe.</Dialog>
           <Dialog>Actually... You want to do it,
 right？</Dialog>
-          <Dialog>...Sorry. It's true about the
-teachers, but the rest was
-just a joke. Look how cute you
-are. I can't continue teasing
-you.</Dialog>
+          <Dialog>...Sorry. The part about the
+office is true, but the rest
+was a joke. I can't go on when
+you make such a cute face.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -3540,15 +3516,15 @@ discuss their plans.</Dialog>
           <Dialog>Would you get mad at me if I
 said they have too much free
 time, ▲姉ヶ崎＊▲？</Dialog>
-          <Dialog>I'm not gonna get mad at you.
-I'll just think that you have
-no dream.</Dialog>
-          <Dialog>Dream...？ You call that
-dream？</Dialog>
-          <Dialog>It's more like ambition than
-dream. I'd say that you need
-some ambition to look into
-mysteries.</Dialog>
+          <Dialog>I won't get mad, but I might
+think you're someone with no
+dreams.</Dialog>
+          <Dialog>Dreams... Is that what you'd
+call it？</Dialog>
+          <Dialog>If not dreams, then romance.
+Either way, I think it's
+important to be able to marvel
+at mysteries.</Dialog>
           <Dialog>Hmm, I guess that's true.</Dialog>
           <Dialog>I was thinking about joining
 them...</Dialog>
@@ -3667,11 +3643,10 @@ flower bed at the school's
 backyard, right？</Dialog>
           <Dialog>I didn't know that. We have a
 flower bed there？</Dialog>
-          <Dialog>Somebody built it a long time
-ago and it's always been
-neglected. But recently, it
-becomes clean and beautiful
-again.</Dialog>
+          <Dialog>Someone made it ages ago, but
+it was left untended. Then
+lately it's gotten all neat
+and pretty...</Dialog>
           <Dialog>Someone might be taking care
 of it, right？</Dialog>
           <Dialog>...You think so too, huh？
@@ -3680,10 +3655,9 @@ can't be called one of the
 Seven Wonders.</Dialog>
           <Dialog>Maybe a new transfer student
 who loves flowers？</Dialog>
-          <Dialog>I wonder. Has someone been
-taken care of it？ I'm curious
-now. I'd better look into the
-matter.</Dialog>
+          <Dialog>I wonder. I'm a little curious
+about who's doing it, though.
+Maybe I'll look into it.</Dialog>
           <Dialog>Anyway, you really like this
 kind of story, huh？</Dialog>
         </Dialogs>
@@ -3820,11 +3794,11 @@ kind of story, huh？</Dialog>
           <Dialog>Do you remember the flower bed
 we talked about last time？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
-          <Dialog>Yeah, I remember. Someone has
-been taken care of it, right？</Dialog>
-          <Dialog>Well, I already knew who did
-that. It was just a
-coincidence, but I saw it.</Dialog>
+          <Dialog>Yeah, I remember. Someone's
+been tending it, right？</Dialog>
+          <Dialog>Well, I found out who it is.
+It was pure chance, but I saw
+it happen.</Dialog>
           <Dialog>Eh？ So who did it？</Dialog>
           <Dialog>It's exactly as you said
 before.</Dialog>
@@ -3832,10 +3806,9 @@ before.</Dialog>
 who loves flowers and couldn't
 stand it that the flower bed
 was neglected.</Dialog>
-          <Dialog>Most girls are like that,
-huh？ Well, what kind of girl
-is this transfer student,
-then？</Dialog>
+          <Dialog>That's such a girlish story.
+What's this transfer student
+like, then？</Dialog>
           <Dialog>You've misunderstood it
 somehow. He's a guy.</Dialog>
           <Dialog>A guy！？</Dialog>
@@ -3959,9 +3932,8 @@ that...？ Geez.)</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, we talked about the tea
-house earlier. Did you
-remember？</Dialog>
+          <Dialog>Hey, do you remember the tea
+house we talked about？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah, there was a teacher who
 taught tea ceremony and flower
@@ -3974,21 +3946,20 @@ tea house used to be.</Dialog>
           <Dialog>The tea house has become a
 martial arts room？ That's an
 extreme change.</Dialog>
-          <Dialog>But the one in charge of the
-judo club now is a female
-teacher.</Dialog>
+          <Dialog>But the one who remodeled it
+that way was a female teacher
+too.</Dialog>
           <Dialog>Huh？ A female teacher？</Dialog>
-          <Dialog>She used to be a national judo
-player. She said that for
-judo, you have to learn the
-etiquettes as well as the
-moves.</Dialog>
-          <Dialog>...So, does she gather female
-students and teach them？</Dialog>
-          <Dialog>It's not restricted to female
-students, but no male student
-has ever joined. That's weird.
-She's such a pretty woman.</Dialog>
+          <Dialog>She was a national-class judo
+player back in school. She
+said judo teaches manners and
+works as self-defense.</Dialog>
+          <Dialog>...So, did she gather girls
+and teach them too？</Dialog>
+          <Dialog>It wasn't only for girls, but
+no boys ever joined. I heard
+she was pretty, so that's
+strange.</Dialog>
           <Dialog>But it's judo. No matter how
 pretty she is, guys would feel
 awkward to learn from her.</Dialog>
@@ -4101,38 +4072,36 @@ interesting.</Dialog>
         </Unknown>
         <Dialogs>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Hey, I told you about the
-female teacher who teaches
-judo, right？</Dialog>
+          <Dialog>Hey, remember the teacher I
+told you about who used to
+teach judo？</Dialog>
           <Dialog>○○○○○○○○</Dialog>
           <Dialog>Yeah, I remember that.</Dialog>
           <Dialog>What do you think about girls
 who learn judo？</Dialog>
           <Dialog>▲姉ヶ崎＊▲
 wants to learn judo, too？</Dialog>
-          <Dialog>Not really. But many girls
+          <Dialog>Not really. But people often
 learn martial arts for
-self-defense, right？ I think
-that's such a good idea.</Dialog>
-          <Dialog>Really...？ But to think about
-it, there are also a lot of
-female police officers,
-right？</Dialog>
+self-defense, right？ I wonder
+if it really works.</Dialog>
+          <Dialog>Who knows... But policewomen
+learn it too, so there must be
+some point to it.</Dialog>
           <Dialog>Police officers have to go
 through special trainings. A
 smattering of knowledge can be
 a dangerous thing, okay？</Dialog>
-          <Dialog>Don't try to sound cool.
-Anyway, I think it's a good
-idea. You should at least be
-able to protect yourself.</Dialog>
+          <Dialog>That's an old-school saying.
+Still, isn't it better to know
+how to protect yourself, just
+in case？</Dialog>
           <Dialog>It'd be worse if I tried to
 fight back and ended up
 provoking the attacker. I'd
 rather have someone protect me
 instead.</Dialog>
-          <Dialog>...Are you trying to put me
-under pressure？</Dialog>
+          <Dialog>...Are you counting on me？</Dialog>
           <Dialog>Well, sort of. But you don't
 have to go as far as to learn
 any martial arts. It'd be bad
@@ -4230,11 +4199,10 @@ teach us some basic stuff.</Dialog>
           <Dialog>Once you learn all that,
 ▲姉ヶ崎＊▲, you're gonna get
 even stronger.</Dialog>
-          <Dialog>Hehe. I might be able to block
-someone from getting away from
-me.</Dialog>
-          <Dialog>...Hmm, I think you can do
-that.</Dialog>
+          <Dialog>Hehe. I'll pin you down and
+never let you get away.</Dialog>
+          <Dialog>...That sounds a little too
+real.</Dialog>
           <Dialog>Ah, really？ If I learn some
 martial arts techniques, I can
 do something like that. I see,
@@ -4380,10 +4348,11 @@ us to do is to call for help.</Dialog>
 find a nice boyfriend and ask
 him to accompany me all the
 time. She's funny.</Dialog>
-          <Dialog>And what did you tell her,
-▲姉ヶ崎＊▲？</Dialog>
-          <Dialog>I told her it would be up to
-my boyfriend then.</Dialog>
+          <Dialog>So what you said was the right
+way after all,
+▲姉ヶ崎＊▲.</Dialog>
+          <Dialog>Exactly. The rest is up to my
+boyfriend, I guess.</Dialog>
           <Dialog>Hmm... Which means I'll have
 to become stronger...</Dialog>
           <Dialog>That's the ideal. But I love
@@ -4484,10 +4453,10 @@ help together.</Dialog>
 New Seven Wonders Research
 Association？</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Ah, I think they've started
-their activities...</Dialog>
-          <Dialog>I wonder if they can find
-anything.</Dialog>
+          <Dialog>Ah, they seem to be keeping
+busy in their own way...</Dialog>
+          <Dialog>I guess you can't just go
+looking and find them, huh？</Dialog>
           <Dialog>Well... They had stopped
 trying to find something. Now,
 they're trying to create
@@ -4503,13 +4472,12 @@ must have changed then.</Dialog>
 creating now. They even asked
 me once whether I got any
 subject for them.</Dialog>
-          <Dialog>Hmm？ Do you plan to come up
-with something for them？</Dialog>
-          <Dialog>No... I have some idea, but
-I'll feel like I'm cheating if
-I make up the Seven Wonders by
-myself. It's not
-challenging...</Dialog>
+          <Dialog>Oh？ Did you come up with
+something for them？</Dialog>
+          <Dialog>Hmm... I do have some ideas,
+but making them up yourself
+feels like cheating. There's
+no romance in it...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -4638,21 +4606,19 @@ think it would be better if
 those people chose the
 orthodox way.</Dialog>
           <Dialog>Orthodox？</Dialog>
-          <Dialog>The Seven Wonders are
-something to remind us of our
-school, right？ The important
-thing is that they should be
-unique.</Dialog>
+          <Dialog>The Seven Wonders are like
+memories of school life. I
+think what matters is that
+they're the same everywhere.</Dialog>
           <Dialog>Hmm？ What do you mean？</Dialog>
-          <Dialog>Most schools also have the
-haunted stairs or the moving
-biology model, right？ What if
-we have something different？</Dialog>
-          <Dialog>Ah, I see. In that case,
-people will spread the rumors
-about our school's mysteries.
-Soon they will become the
-Seven Wonders.</Dialog>
+          <Dialog>Say you meet someone from
+another school. You'd both
+know the haunted stairs. But
+a story no one's heard of...</Dialog>
+          <Dialog>Ah, I see. You'd be the odd
+one out. So the Seven Wonders
+had that kind of role too,
+huh.</Dialog>
           <Dialog>I'd say that it's such a pity
 because I already thought up
 seven stories...</Dialog>
@@ -4779,10 +4745,10 @@ an official club, so our
 school can't do anything much
 to help.</Dialog>
           <Dialog>I see. That's really bad.</Dialog>
-          <Dialog>Although I don't want to join
-them, I think they're nice and
-hard-working people. This is
-such a shock.</Dialog>
+          <Dialog>I turned them down, but I
+don't think it was a bad thing
+to do. It must be a shock for
+those who worked so hard.</Dialog>
           <Dialog>Well, it can't be helped.
 Adults also have their
 concerns.</Dialog>
@@ -4910,9 +4876,9 @@ Wonders Research Association
 didn't have to be dissolved.</Dialog>
           <Dialog>Eh？ Really？</Dialog>
           <Dialog>Yeah. The Modern Japanese
-teacher helped them and
-offered to be the group's
-advisor himself.</Dialog>
+teacher argued passionately
+for students' creativity and
+offered to be their advisor.</Dialog>
           <Dialog>Hmm. We have such a dedicated
 teacher here too.</Dialog>
           <Dialog>But they had to change the
@@ -5053,8 +5019,9 @@ it seems like they had a big
 quarrel during their date.</Dialog>
           <Dialog>Is that so...？ So bad it
 happened during a date...</Dialog>
-          <Dialog>Right？ Hah... She's my close
-friend so I'm quite worried...</Dialog>
+          <Dialog>I know. Hah... I'm worried...
+It doesn't feel like it's just
+someone else's problem.</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -5155,7 +5122,7 @@ Are you okay？</Dialog>
 something that worries me.</Dialog>
           <Dialog>If you want to talk, I can
 listen to you.</Dialog>
-          <Dialog>Where should we...？</Dialog>
+          <Dialog>What should I do...？</Dialog>
           <Dialog>I might not be of any help,
 but at least I can listen to
 your problem.</Dialog>
@@ -5164,9 +5131,10 @@ the friend I talked about
 before.</Dialog>
           <Dialog>Ah... The one who got in a
 fight with her boyfriend？</Dialog>
-          <Dialog>Yeah... They finally broke up.
-Now, they didn't even want to
-see each other's face.</Dialog>
+          <Dialog>Yeah... They ended up breaking
+up. After the fight they kept
+missing each other, and it all
+fell apart.</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>They used to be so sweet that
 I even got jealous of them.
@@ -5296,10 +5264,10 @@ that are girls？</Dialog>
 none, right？ At least there
 must be some girls you're
 close to in class.</Dialog>
-          <Dialog>Well, I rarely talk to them.
-At most I just take a look at
-their homework, but I wouldn't
-call them my close friends...</Dialog>
+          <Dialog>Well, I talk to some a little,
+or copy their homework... But
+we don't hang out, so I'm not
+sure I'd call them friends.</Dialog>
           <Dialog>Really？</Dialog>
           <Dialog>Well, let me tell you this
 first. I don't mind at all if
@@ -5311,10 +5279,10 @@ boyfriend because of this
 issue. She got mad because a
 girl called him.</Dialog>
           <Dialog>I see.</Dialog>
-          <Dialog>If you have any female
-friends, just tell me and I
-won't get mad at you. This is
-something I want you to know.</Dialog>
+          <Dialog>I accept that you'll have
+friends who are girls. I won't
+get mad over that. I just
+wanted you to know, okay？</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
@@ -5429,9 +5397,9 @@ something I want you to know.</Dialog>
           <Dialog>▲姉ヶ崎＊▲,
 somehow you look so happy.</Dialog>
           <Dialog>Anegasaki</Dialog>
-          <Dialog>Really？ One of my worries has
-gone... Well, it's about my
-friend.</Dialog>
+          <Dialog>Really？ Maybe because one of
+my worries is gone... You
+know, about my friend.</Dialog>
           <Dialog>Umm, is it the friend who
 quarreled with her boyfriend
 earlier？</Dialog>
@@ -5841,8 +5809,8 @@ Lovers Association？</Dialog>
 group's activities. This is
 interesting.</Dialog>
           <Dialog>Hmm？ What will they do？</Dialog>
-          <Dialog>They'll study about charm.</Dialog>
-          <Dialog>Charm？</Dialog>
+          <Dialog>They'll study charm magic.</Dialog>
+          <Dialog>Charm magic？</Dialog>
           <Dialog>Come on. Witches can use some
 magic to manipulate people,
 right？ We've seen that in
@@ -5995,22 +5963,21 @@ drama club's advisor got
 interested in the idea.</Dialog>
           <Dialog>Drama club？</Dialog>
           <Dialog>Yeah. When you perform on
-stage, you need to capture the
-audience's attention, right？
-Same goes to when you give a
-speech.</Dialog>
+stage, you captivate the
+audience, right？ With your
+gestures and how you speak.</Dialog>
           <Dialog>And how are they related to
 black magic？</Dialog>
-          <Dialog>That's the charm magic my
-friend wanted to research,
-right？ It can be put into use
-that way.</Dialog>
+          <Dialog>My friend wanted to study
+charm, right？ The idea is to
+do it with movement instead of
+magic.</Dialog>
           <Dialog>And how is your friend
 now...？</Dialog>
           <Dialog>She's now in charge of
-directing drama club's plays.
-Hehe. I wonder if she'll tell
-me what she finds out.</Dialog>
+directing the drama club's
+plays. Hehe. Maybe I'll have
+her teach me sometime.</Dialog>
           <Dialog>If I could master how to
 captivate a guy, would it be
 okay that I tried it on you？</Dialog>
@@ -6131,9 +6098,9 @@ the more romantic ones, like
 horoscope reading.</Dialog>
           <Dialog>Ah, they have something like
 that on TV in the morning.</Dialog>
-          <Dialog>Yeah. Also, all weekly
-magazines have to have fortune
-corner.</Dialog>
+          <Dialog>Yeah. And weekly magazines
+always have a fortune-telling
+section.</Dialog>
           <Dialog>Are they accurate？</Dialog>
           <Dialog>Hmm, I don't know. There are
 so many people with the same
@@ -6290,18 +6257,16 @@ fortune telling when she's on
 duty at the student counseling
 room.</Dialog>
           <Dialog>Tarot cards？</Dialog>
-          <Dialog>Come on. You don't know what
-they are？ They are cards with
-picture of a king or a monk
-drawn on them.</Dialog>
+          <Dialog>Come on, don't you know them？
+They're what playing cards
+came from, with pictures of
+kings and monks on them.</Dialog>
           <Dialog>Ah, I think I've seen them
-before. But, do you want her
-to read your fortune too,
-▲姉ヶ崎＊▲？</Dialog>
-          <Dialog>Not now. I was thinking about
-it... But many people say that
-her reading is accurate, so
-I'm a bit scared.</Dialog>
+before. So, did she read your
+fortune？</Dialog>
+          <Dialog>Not yet. I want her to... But
+if she's that accurate, it's a
+little scary.</Dialog>
           <Dialog>What if she says that my love
 fortune is bad...？ I really
 don't want to hear that.</Dialog>
@@ -6429,13 +6394,12 @@ doubts. Even if she read my
 fortune, it'd make me feel
 more confused, so she
 wouldn't.</Dialog>
-          <Dialog>Hmm？ That's a typical advice,
-huh？</Dialog>
-          <Dialog>She said that I wasn't
-prepared to acknowledge the
-result, so I couldn't draw the
-card. And we stopped like
-that...</Dialog>
+          <Dialog>Wow... She takes it pretty
+seriously, huh？</Dialog>
+          <Dialog>She said you shouldn't draw
+unless you're ready to accept
+any result. I'm not quite
+there yet...</Dialog>
         </Dialogs>
       </SDL2>
     </Entry>
