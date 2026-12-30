@@ -37,7 +37,11 @@ CAMERA_DEFAULTS_CAVE_LEN = 0x0068FFCC - ADDR_CAMERA_DEFAULTS_CAVE
 # Talk-window English break. strcat-raw owns 0x68FDB4..0x68FEE4; the row
 # check owns 0x68FDA8..0x68FDB4. This is the zero run before the camera cave.
 ADDR_DIALOG_BREAK_CAVE = 0x0068FEE4
-DIALOG_BREAK_CAVE_LIMIT = ADDR_CAMERA_DEFAULTS_CAVE
+# Null checks from the chunk-walk guard that used to sit on float constants:
+# menu pane 0x0C, row clear gate 0x08, zero-fill 0x10. 0x68FF40..0x68FF50 is free.
+ADDR_NULL_CHECK_CAVES = 0x0068FF1C
+NULL_CHECK_CAVES_LEN = 0x24
+DIALOG_BREAK_CAVE_LIMIT = ADDR_NULL_CHECK_CAVES
 # TalkWindow delay cap (min vs table). Cand nullguard starts at +0x40.
 # +0x28 attach-null (lyt); +0xA0 FindPaneByName null vtable (was candmode_reset).
 ADDR_TALK_CAP_CAVE = ADDR_SHARED_PAD

@@ -2116,7 +2116,8 @@ The `+0x24 = 0` candidate-mode reset (once `src/patch_input_candmode_reset.py`) 
 | `@0x0068F800` | Shared nullguard / fillflag caves (do not collide offsets below) |
 | `@0x0068F900` | Romaji DrawCell blob (Hepburn tables + code; strings still built on stack); strcat-raw then the Called typed-name fallback after it |
 | `@0x1fb070` | Kana-direct = **single NOP** (no cave) |
-| `@0x0068FEE4` | Talk-window space break (`patch_dialog_break.py`, 0x38). Leaves `0x0068FF1C`–`0x0068FF50` |
+| `@0x0068FEE4` | Talk-window space break (`patch_dialog_break.py`, 0x38). Owns to `0x0068FF1C` |
+| `@0x0068FF1C` | Null checks from `patch_chunk_walk_guard.py`: title menu pane (0x0C), row clear gate (0x08), zero-fill (0x10). `0x0068FF40`–`0x0068FF50` is free. rc4 to rc5.6 kept them on zero words at `0xD4C90`, `0x5AEC0C`, `0x64790C` and `0x21D5B4`, which are 0.0 constants that live code loads. The Love Plus camera preview scaler reads `0xD4C90`, so the preview was a black square while the saved photo was fine; `cos()` reads `0x647910` and returned garbage below pi/4. Zeros after a return are not proof of padding: `test_no_patch_overwrites_a_constant_live_code_loads` checks every pc-relative load |
 | `@0x0068FF50` | My Camera Restore Default softkey (`patch_camera_restore_default.py`, 0x58). `0x0068FFA8`–`0x0068FFCC` is free before the Communication Settings header |
 | `@0x00608CAC` | My Camera Restore Default confirm + reset (`patch_camera_defaults_reset.py`, 0xF4, owns to `0x00608DA4`), in the dead body of `FUN_00608CAC` (caller stubbed by `patch_spotpass_embed`) |
 | `@0x00608DA4` | Main Menu Eng Patch badge tap + press tracking (`patch_title_engpatch_info.py`, 0xFC), same dead body, owns to `0x00608EC4`; `0x00608EC4`–`0x00608EE8` is free |

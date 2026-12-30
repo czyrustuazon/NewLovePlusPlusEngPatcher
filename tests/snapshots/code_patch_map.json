@@ -1,6 +1,6 @@
 {
  "vanilla_sha256": "a83d349d0a000a127f93f743c038921903a2aae111b4b9005aadd446324ab890",
- "final_sha256": "50df1788f95ef2d12eaf97042d912132bac906a12b4bea419c0a756366ef9991",
+ "final_sha256": "1260f86404be897ebb752ac3d2a207bfbe4a1c1a275d56a2123687085169a125",
  "steps": [
   {
    "name": "apply_name_pane_patches",
@@ -116,14 +116,13 @@
   },
   {
    "name": "apply_chunk_walk",
-   "written_sha256": "828ad8dd2260a38ad83cbcd42044f0c1aaf3f39cef4b704fe24bc83b09c1742a",
+   "written_sha256": "e8a074ae3a764cbce9bd0e1c6d73807956ff24229f077c8c7dd2eb671db496ce",
    "ranges": [
     "0x015664-0x015674",
     "0x015684-0x0156b4",
     "0x02381c-0x023820",
     "0x029020-0x029024",
     "0x0297ec-0x0297f0",
-    "0x0d4c90-0x0d4c98",
     "0x190060-0x190110",
     "0x1902e8-0x19034c",
     "0x190350-0x190360",
@@ -132,7 +131,6 @@
     "0x1920b8-0x1920bc",
     "0x1eeda8-0x1eedac",
     "0x1fddd8-0x1fdddc",
-    "0x21d5b4-0x21d5bc",
     "0x2573b0-0x25745c",
     "0x277fb4-0x277fb8",
     "0x2c5fcc-0x2c5fd0",
@@ -144,11 +142,10 @@
     "0x544348-0x54434c",
     "0x544d78-0x544d7c",
     "0x548ac8-0x548acc",
-    "0x5aec0c-0x5aec18",
     "0x5c60bc-0x5c60c0",
     "0x5e96dc-0x5e96e0",
-    "0x64790c-0x647918",
-    "0x68fda8-0x68fdb4"
+    "0x68fda8-0x68fdb4",
+    "0x68ff1c-0x68ff40"
    ]
   },
   {

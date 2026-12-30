@@ -160,7 +160,11 @@ import os
 
 import struct
 
-from patch_input_cave_map import ADDR_CHUNK_WALK_CAVE, ADDR_CHUNK_WALK_LIMIT
+from patch_input_cave_map import (
+    ADDR_CHUNK_WALK_CAVE,
+    ADDR_CHUNK_WALK_LIMIT,
+    ADDR_NULL_CHECK_CAVES,
+)
 from patch_input_romaji import (
     add_imm,
     add_reg,
@@ -287,8 +291,8 @@ ADDR_PANE_FLAG_BR = 0x002C5FCC
 ADDR_PANE_FLAG_LOAD = 0x002C6070
 ADDR_PANE_FLAG_FAIL = 0x002C6040  # pop {r3-r8, sb, pc}
 VANILLA_PANE_FLAG_BR = bytes.fromhex("2700000a")  # beq 0x2C6070
-# Zero padding the heap link pad uses when APPLY_HEAP_AND_PAK is on.
-ADDR_PANE_FLAG_CAVE = 0x005AEC0C
+# The heap link pad shares this slot when APPLY_HEAP_AND_PAK is on.
+ADDR_PANE_FLAG_CAVE = ADDR_NULL_CHECK_CAVES
 ADDR_PANE_FLAG_CAVE_LEN = 12
 
 # Luma 2026-10-03 03:45 (v13): file 0x5C60C4 ``ldr r2, [r6, #0xb2c]`` with r6 == 0.
@@ -310,8 +314,7 @@ ADDR_HEAP_LINK = 0x0000DED4
 ADDR_HEAP_LINK_BODY = 0x0000DED8
 ADDR_HEAP_LINK_END = 0x0000DEEC
 VANILLA_HEAP_LINK = bytes.fromhex("0c2097e5")  # ldr r2, [r7, #0xc]
-# Twelve zero bytes after bx lr, before a float literal at +0xc.
-ADDR_HEAP_LINK_PAD = 0x005AEC0C
+ADDR_HEAP_LINK_PAD = ADDR_PANE_FLAG_CAVE
 ADDR_HEAP_LINK_PAD_LEN = 12
 # str r0, [r2, #0x10] / str r0, [r2, #0x14] for the other two links.
 ADDR_HEAP_BIN = 0x0000DEEC
@@ -333,15 +336,24 @@ ADDR_ROW_RESUME = 0x00029028
 ADDR_ROW_SKIP = 0x0002903C
 VANILLA_ROW_CLEAR = bytes.fromhex("0500008a")  # bhi skip
 ROW_PTR_MIN = 0x00001000
-# Dead bytes after a pop, and alignment zeros before the strcat cave.
-ADDR_ROW_GATE = 0x000D4C90
+# After the menu pane check, and alignment zeros before the strcat cave.
+ADDR_ROW_GATE = ADDR_NULL_CHECK_CAVES + 0x0C
 ADDR_ROW_CHECK = 0x0068FDA8
 # memset: stm r0! after malloc returned 0. Caller checks the pointer on return.
 ADDR_MEMSET = 0x001FDDD8
 ADDR_MEMSET_BODY = 0x001FDDDC
 VANILLA_MEMSET = bytes.fromhex("0020a0e3")  # mov r2, #0
-ADDR_MEMSET_CAVE = 0x0064790C
-ADDR_MEMSET_STUB = 0x0021D5B4
+ADDR_MEMSET_CAVE = ADDR_NULL_CHECK_CAVES + 0x14
+# rc4 through rc5.6 kept these checks in zero words after a return. The words
+# are 0.0 constants that live code loads: the photo preview scaler (0xD4A04,
+# the preview came out black), cos() (0x64784C), a divide guard (0x5AEBD0)
+# and a pane's start values (0x21D508). (slot, old bytes, hook, vanilla hook)
+OLD_CONSTANT_CAVES = (
+    (0x000D4C90, "e950fd8a43ec16ea", ADDR_ROW_CLEAR, VANILLA_ROW_CLEAR),
+    (0x005AEC0C, "000056e30a5df40a155df4ea", ADDR_PANE_FLAG_BR, VANILLA_PANE_FLAG_BR),
+    (0x0064790C, "000050e31eff2f012657efea", ADDR_MEMSET, VANILLA_MEMSET),
+    (0x0021D5B4, "0020a0e30782ffea", ADDR_MEMSET, VANILLA_MEMSET),
+)
 # PACK init. r5 = [global+0xc]; stm through a null r5 is the boot abort.
 ADDR_PAK_INIT = 0x0000D3A4
 ADDR_PAK_INIT_END = 0x0000D3C4
@@ -1223,19 +1235,25 @@ def build_memset_cave(base: int = ADDR_MEMSET_CAVE) -> bytes:
     body = bytearray()
     body += cmp_imm(0, 0)
     body += bx_lr(0)  # bxeq lr
-    body += b_ins(base + len(body), ADDR_MEMSET_STUB)
-    blob = bytes(body)
-    assert len(blob) == 12, f"memset cave is {len(blob):#x} bytes"
-    return blob
-
-
-def build_memset_stub(base: int = ADDR_MEMSET_STUB) -> bytes:
-    body = bytearray()
     body += mov_imm(2, 0)
     body += b_ins(base + len(body), ADDR_MEMSET_BODY)
     blob = bytes(body)
-    assert len(blob) == 8, f"memset stub is {len(blob):#x} bytes"
+    assert len(blob) == 16, f"memset cave is {len(blob):#x} bytes"
     return blob
+
+
+def restore_constants(data: bytearray) -> None:
+    """Put back the 0.0 constants an older build wrote its null checks over."""
+    for slot, old_hex, _hook, _vanilla in OLD_CONSTANT_CAVES:
+        old = bytes.fromhex(old_hex)
+        have = bytes(data[slot : slot + len(old)])
+        if have != old and any(have):
+            raise ValueError(f"constant at {slot:#x} is not 0.0: {have.hex()}")
+    for slot, old_hex, hook, vanilla in OLD_CONSTANT_CAVES:
+        size = len(old_hex) // 2
+        if any(data[slot : slot + size]):
+            data[slot : slot + size] = bytes(size)
+            data[hook : hook + 4] = vanilla
 
 
 def build_pak_init(base: int = ADDR_PAK_INIT) -> bytes:
@@ -1467,7 +1485,6 @@ def is_patched(data: bytes) -> bool:
     row_gate = build_row_gate()
     row_check = build_row_check()
     memset_cave = build_memset_cave()
-    memset_stub = build_memset_stub()
     pak = build_pak_init()
     deref = labs["deref"]
     advance = labs["advance"]
@@ -1524,8 +1541,6 @@ def is_patched(data: bytes) -> bool:
         and data[ADDR_MEMSET : ADDR_MEMSET + 4] == b_ins(ADDR_MEMSET, ADDR_MEMSET_CAVE)
         and bytes(data[ADDR_MEMSET_CAVE : ADDR_MEMSET_CAVE + len(memset_cave)])
         == memset_cave
-        and bytes(data[ADDR_MEMSET_STUB : ADDR_MEMSET_STUB + len(memset_stub)])
-        == memset_stub
         and (
             (
                 APPLY_HEAP_AND_PAK
@@ -1574,6 +1589,7 @@ def apply_patch(data: bytearray) -> None:
     if is_patched(data):
         print(f"[chunk-walk] already applied @{ADDR_CHUNK_WALK_CAVE:#x}")
         return
+    restore_constants(data)
     for addr, vanilla, label in (
         (ADDR_DEREF, VANILLA_DEREF, "deref"),
         (ADDR_ADVANCE, VANILLA_ADVANCE, "advance"),
@@ -1796,16 +1812,12 @@ def apply_patch(data: bytearray) -> None:
     if check_slot != row_check and check_slot != b"\x00" * len(row_check):
         raise ValueError(f"row check is not padding: {check_slot.hex()}")
     memset_cave = build_memset_cave()
-    memset_stub = build_memset_stub()
     memset_head = bytes(data[ADDR_MEMSET : ADDR_MEMSET + 4])
     if memset_head != VANILLA_MEMSET and memset_head != b_ins(ADDR_MEMSET, ADDR_MEMSET_CAVE):
         raise ValueError(f"unexpected memset at {ADDR_MEMSET:#x}: {memset_head.hex()}")
     m_cave = bytes(data[ADDR_MEMSET_CAVE : ADDR_MEMSET_CAVE + len(memset_cave)])
-    m_stub = bytes(data[ADDR_MEMSET_STUB : ADDR_MEMSET_STUB + len(memset_stub)])
     if m_cave != memset_cave and m_cave != b"\x00" * len(memset_cave):
         raise ValueError(f"memset cave is not padding: {m_cave.hex()}")
-    if m_stub != memset_stub and m_stub != b"\x00" * len(memset_stub):
-        raise ValueError(f"memset stub is not padding: {m_stub.hex()}")
     pak = build_pak_init()
     pak_slot = bytes(data[ADDR_PAK_INIT : ADDR_PAK_INIT + len(pak)])
     if pak_slot != pak and pak_slot != VANILLA_PAK_INIT:
@@ -1840,7 +1852,6 @@ def apply_patch(data: bytearray) -> None:
     data[ADDR_ROW_CHECK : ADDR_ROW_CHECK + len(row_check)] = row_check
     data[ADDR_ROW_CLEAR : ADDR_ROW_CLEAR + 4] = b_ins(ADDR_ROW_CLEAR, ADDR_ROW_GATE)
     data[ADDR_MEMSET_CAVE : ADDR_MEMSET_CAVE + len(memset_cave)] = memset_cave
-    data[ADDR_MEMSET_STUB : ADDR_MEMSET_STUB + len(memset_stub)] = memset_stub
     data[ADDR_MEMSET : ADDR_MEMSET + 4] = b_ins(ADDR_MEMSET, ADDR_MEMSET_CAVE)
     # Advance NOP tail is written above; the title-bg cave replaces part of it.
     data[ADDR_TITLE_RELOC_CAVE : ADDR_TITLE_RELOC_CAVE + len(title)] = title
