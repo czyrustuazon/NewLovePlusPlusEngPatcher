@@ -63,6 +63,15 @@ LITERAL_WORDS = {
     0x001D94C0,  # syspopup_tall_text: FUN_001d92f8 pane scale per pixel
 }
 
+# Constants a patch changes on purpose while vanilla code still loads them.
+RETUNED_CONSTANTS = {
+    0x0016EA8C,  # nintendo_logo_skip_thank_flash: logo texture id -> 0
+    0x001D94B8,  # syspopup_tall_text
+    0x001D94C0,  # syspopup_tall_text
+    0x00247E80,  # profile_caret: 14.0 -> 3.5
+    0x00248388,  # profile_caret: 7.0 -> 3.5
+}
+
 # Written ranges a step does not check before overwriting. These are dead
 # bodies behind an entry hook that *is* checked. Ratchet: counts may only go
 # down. A new step must check every range it writes.
@@ -120,6 +129,40 @@ def test_patched_branches_stay_in_text(trace):
             if tgt is not None and not 0 <= tgt < TEXT_END:
                 bad.append(f"{step.name} {w:#x} {word:08x} -> {tgt:#x}")
     assert not bad, "branch into non-executable pages:\n" + "\n".join(bad)
+
+
+def _pc_load(word: int, here: int) -> range | None:
+    """File offsets read by an ARM ``ldr/ldrb/ldrh/ldrd/vldr [pc, #imm]``."""
+    if word >> 28 == 0xF:
+        return None
+    sign = 1 if word >> 23 & 1 else -1
+    if word & 0x0F3F0000 == 0x051F0000:  # ldr / ldrb
+        off, size = word & 0xFFF, 1 if word >> 22 & 1 else 4
+    elif word & 0x0F3F0E00 == 0x0D1F0A00:  # vldr s / d
+        off, size = (word & 0xFF) * 4, 8 if word >> 8 & 1 else 4
+    elif word & 0x0F7F0090 == 0x015F0090 and word & 0x60:  # ldrh / ldrsb / ldrsh
+        off, size = (word >> 4 & 0xF0) | (word & 0xF), 2
+    elif word & 0x0F7F00F0 == 0x014F00D0:  # ldrd
+        off, size = (word >> 4 & 0xF0) | (word & 0xF), 8
+    else:
+        return None
+    start = here + 8 + sign * off
+    return range(start & ~3, start + size, 4)
+
+
+def test_no_patch_overwrites_a_constant_live_code_loads(trace):
+    """Zero words after a return can be a 0.0 the function above still loads.
+    Four null checks sat on such words; the photo preview came out black."""
+    changed = set(changed_words(trace.vanilla, trace.final))
+    bad = []
+    for here in range(0, TEXT_END, 4):
+        if here in changed:
+            continue
+        loaded = _pc_load(struct.unpack_from("<I", trace.vanilla, here)[0], here)
+        for w in loaded or ():
+            if w in changed and w not in RETUNED_CONSTANTS:
+                bad.append(f"{here:#x} loads {w:#x}, now {trace.final[w : w + 4].hex()}")
+    assert not bad, "patched over a live constant:\n" + "\n".join(bad)
 
 
 def test_only_data_steps_write_past_text(trace):

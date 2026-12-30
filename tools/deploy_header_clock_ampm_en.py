@@ -26,6 +26,7 @@ from __future__ import annotations
 import struct
 import sys
 import zlib
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,14 +73,14 @@ def patch_layout(layout: bytes) -> tuple[bytes, int]:
     return move_panes(layout, ANCHOR_Y, offset=Y_OFF)
 
 
-def _load_pkg(img_path: Path, pkg_dir: Path) -> tuple[Package, ARC]:
+def _load_pkg(img_path: Path, pkg_dir: Path, pkg_id: int = PKG) -> tuple[Package, ARC]:
     raw = img_path.read_bytes()
     img = ImgBin(str(img_path))
     img.parse(False)
-    ent = img.entries[PKG]
+    ent = img.entries[pkg_id]
     if ent is None:
-        raise SystemExit(f"pkg {PKG} missing")
-    src = pkg_dir / f"{PKG:04d}"
+        raise SystemExit(f"pkg {pkg_id} missing")
+    src = pkg_dir / f"{pkg_id:04d}"
     src.write_bytes(raw[ent.fw.base_offset : ent.fw.base_offset + ent.fw.len()])
     pkg = Package(FileWindow(str(src)), 0)
     pkg.parse(False)
@@ -87,8 +88,10 @@ def _load_pkg(img_path: Path, pkg_dir: Path) -> tuple[Package, ARC]:
     return pkg, arc
 
 
-def _write_arc_slot(pkg_dir: Path, pkg: Package, slot: bytes, dec: bytes) -> None:
-    src = pkg_dir / f"{PKG:04d}"
+def _write_arc_slot(
+    pkg_dir: Path, pkg: Package, slot: bytes, dec: bytes, pkg_id: int = PKG
+) -> None:
+    src = pkg_dir / f"{pkg_id:04d}"
     blob = bytearray(src.read_bytes())
     entry_off = None
     for i in range(struct.unpack_from("=6sH", blob, 0)[1]):
@@ -107,7 +110,7 @@ def _write_arc_slot(pkg_dir: Path, pkg: Package, slot: bytes, dec: bytes) -> Non
             f"dec {len(dec)}/{dec_len}"
         )
     blob[cmp_off : cmp_off + slot_len] = slot
-    new_pkg = pkg_dir / f"new_{PKG:04d}"
+    new_pkg = pkg_dir / f"new_{pkg_id:04d}"
     new_pkg.write_bytes(blob)
     pkg2 = Package(FileWindow(str(new_pkg)), 0)
     pkg2.parse(False)
@@ -119,22 +122,29 @@ def _write_arc_slot(pkg_dir: Path, pkg: Package, slot: bytes, dec: bytes) -> Non
             raise SystemExit(f"other entry changed {old.fn}")
 
 
-def main() -> None:
-    if not MOD_IMG.is_file():
-        raise SystemExit(f"missing {MOD_IMG}")
-    bak = maybe_backup_img(MOD_IMG, "header_clock_ampm")
-    pkg_dir = ROOT / "out" / "header_clock_ampm_en" / "img_data"
+def deploy_layout(
+    mod_img: Path,
+    pkg_id: int,
+    layout_path: str,
+    patch: Callable[[bytes], tuple[bytes, int]],
+    name: str,
+) -> None:
+    """Patch one same-size layout inside a package's ARC and splice it in place."""
+    if not mod_img.is_file():
+        raise SystemExit(f"missing {mod_img}")
+    bak = maybe_backup_img(mod_img, name)
+    pkg_dir = ROOT / "out" / f"{name}_en" / "img_data"
     pkg_dir.mkdir(parents=True, exist_ok=True)
 
-    pkg, arc = _load_pkg(MOD_IMG, pkg_dir)
+    pkg, arc = _load_pkg(mod_img, pkg_dir, pkg_id)
     cmp_len = arc.fw.len()
     darc = DarcArchive(bytearray(arc.parsed()))
-    lay = darc.find(LAYOUT)
+    lay = darc.find(layout_path)
     if lay is None:
-        raise SystemExit(f"missing {LAYOUT}")
-    patched, changed = patch_layout(darc.extract_file(lay))
+        raise SystemExit(f"missing {layout_path}")
+    patched, changed = patch(darc.extract_file(lay))
     darc.replace_same_size(lay, patched)
-    print(f"OK {LAYOUT} changed={changed}", flush=True)
+    print(f"OK {layout_path} changed={changed}", flush=True)
 
     slot = compress_to_exact_slot(bytes(darc.data), cmp_len)
     do = zlib.decompressobj()
@@ -144,19 +154,23 @@ def main() -> None:
     if do.unused_data or not do.eof:
         raise SystemExit("exact zlib verify failed")
     tuned = DarcArchive(bytearray(got))
-    if tuned.extract_file(tuned.find(LAYOUT)) != patched:
-        raise SystemExit(f"exact zlib changed {LAYOUT}")
-    _write_arc_slot(pkg_dir, pkg, slot, got)
+    if tuned.extract_file(tuned.find(layout_path)) != patched:
+        raise SystemExit(f"exact zlib changed {layout_path}")
+    _write_arc_slot(pkg_dir, pkg, slot, got, pkg_id)
     print(f"ARC exact {len(slot)}", flush=True)
 
     try:
-        for dest in iter_deploy_targets(MOD_IMG):
-            splice_packages_into_img(dest, pkg_dir, [PKG], dest)
+        for dest in iter_deploy_targets(mod_img):
+            splice_packages_into_img(dest, pkg_dir, [pkg_id], dest)
             print("spliced", dest, flush=True)
     except PackError as exc:
         raise SystemExit(f"splice failed: {exc}") from exc
-    print("deployed header clock HH:MM AM/PM ->", MOD_IMG, flush=True)
     print("Rollback:", bak, flush=True)
+
+
+def main() -> None:
+    deploy_layout(MOD_IMG, PKG, LAYOUT, patch_layout, "header_clock_ampm")
+    print("deployed header clock HH:MM AM/PM ->", MOD_IMG, flush=True)
 
 
 if __name__ == "__main__":

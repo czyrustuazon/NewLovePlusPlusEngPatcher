@@ -220,7 +220,7 @@ def _layout(data: bytearray, base: int) -> None:
 
 def _camera_vanilla(monkeypatch) -> bytearray:
     data = bytearray(CODE_LEN)
-    data[rst.ADDR_STUB : rst.ADDR_STUB + 4] = rst.STUB_PATCHED
+    data[rst.ADDR_STUB : rst.ADDR_STUB + len(rst.STUB_PATCHED)] = rst.STUB_PATCHED
     body = bytes(range(256)) * 2
     data[rst.CAVE_START : rst.CAVE_END] = body[: rst.CAVE_END - rst.CAVE_START]
     monkeypatch.setattr(rst, "CAVE_VANILLA_SHA256", hashlib.sha256(data[rst.CAVE_START : rst.CAVE_END]).hexdigest())
@@ -241,7 +241,7 @@ def test_camera_reset_apply(monkeypatch, capsys):
 @pytest.mark.parametrize(
     "breakit, msg",
     [
-        (lambda d: d.__setitem__(slice(rst.ADDR_STUB, rst.ADDR_STUB + 4), b"\0" * 4), "not bx lr"),
+        (lambda d: d.__setitem__(slice(rst.ADDR_STUB, rst.ADDR_STUB + 4), b"\0" * 4), "is not stubbed"),
         (lambda d: d.__setitem__(rst.CAVE_START, 0xFF), "is not vanilla"),
         (lambda d: d.__setitem__(rst.HOOK_POLL, 0), "unexpected insn"),
         (lambda d: _layout(d, 7), "starts at slot 7"),
@@ -260,12 +260,12 @@ def test_camera_reset_region_too_big(monkeypatch):
         rst.build_region()
 
 
-def _info_vanilla(monkeypatch, *, nop_a: bool = False) -> bytearray:
+def _info_vanilla(monkeypatch) -> bytearray:
     data = bytearray(CODE_LEN)
-    data[info.ADDR_STUB : info.ADDR_STUB + 4] = info.STUB_PATCHED
+    data[info.ADDR_STUB : info.ADDR_STUB + len(info.STUB_PATCHED)] = info.STUB_PATCHED
     data[info.CEC_STUB : info.CEC_STUB + len(info.CEC_STUB_PATCHED)] = info.CEC_STUB_PATCHED
     a_len = info.CAVE_A_END - info.CAVE_A_START
-    data[info.CAVE_A_START : info.CAVE_A_END] = info.NOP * (a_len // 4) if nop_a else bytes([7]) * a_len
+    data[info.CAVE_A_START : info.CAVE_A_END] = bytes([7]) * a_len
     data[info.CAVE_B_START : info.CAVE_B_END] = bytes([9]) * (info.CAVE_B_END - info.CAVE_B_START)
     monkeypatch.setattr(info, "CAVE_A_VANILLA_SHA256", hashlib.sha256(bytes([7]) * a_len).hexdigest())
     monkeypatch.setattr(
@@ -278,9 +278,8 @@ def _info_vanilla(monkeypatch, *, nop_a: bool = False) -> bytearray:
     return data
 
 
-@pytest.mark.parametrize("nop_a", [False, True])
-def test_engpatch_info_apply(monkeypatch, capsys, nop_a):
-    data = _info_vanilla(monkeypatch, nop_a=nop_a)
+def test_engpatch_info_apply(monkeypatch, capsys):
+    data = _info_vanilla(monkeypatch)
     assert info.apply_patch(data) is True
     assert info.is_patched(data)
     assert info.apply_patch(data) is False
@@ -290,9 +289,9 @@ def test_engpatch_info_apply(monkeypatch, capsys, nop_a):
 @pytest.mark.parametrize(
     "breakit, msg",
     [
-        (lambda d: d.__setitem__(info.ADDR_STUB, 0), "not bx lr"),
+        (lambda d: d.__setitem__(info.ADDR_STUB, 0xFF), "is not stubbed"),
         (lambda d: d.__setitem__(info.CEC_STUB, d[info.CEC_STUB] ^ 0xFF), "CecCheckEula stub"),
-        (lambda d: d.__setitem__(info.CAVE_A_START, 0), "neither vanilla nor NOP"),
+        (lambda d: d.__setitem__(info.CAVE_A_START, 0), "dead body .* is not vanilla"),
         (lambda d: d.__setitem__(info.CAVE_B_START, 0), "body .* is not vanilla"),
         (lambda d: d.__setitem__(info.HOOK_ENTER, 0), "unexpected bytes"),
         (lambda d: _layout(d, 3), "starts at slot 3"),

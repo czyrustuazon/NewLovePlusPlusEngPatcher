@@ -37,6 +37,19 @@ def test_heap_link_pad_must_be_free(monkeypatch):
         guard.apply_patch(data)
 
 
+def test_old_build_gets_its_constants_back():
+    fresh = _plant_chunk()
+    guard.apply_patch(fresh)
+    old = _plant_chunk()
+    for slot, blob, hook, _ in guard.OLD_CONSTANT_CAVES:
+        old[slot : slot + len(blob) // 2] = bytes.fromhex(blob)
+        old[hook : hook + 4] = b"\x5a" * 4  # stands in for the old branch
+    guard.apply_patch(old)
+    assert old == fresh
+    for slot, blob, _, _ in guard.OLD_CONSTANT_CAVES:
+        assert not any(old[slot : slot + len(blob) // 2])
+
+
 class _LateFlag:
     """APPLY_HEAP_AND_PAK that reads False at the shared-slot guard, then True.
 

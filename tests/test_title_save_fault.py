@@ -1128,21 +1128,16 @@ def test_memset_returns_when_the_buffer_is_null():
     from patch_chunk_walk_guard import (
         ADDR_MEMSET_BODY,
         ADDR_MEMSET_CAVE,
-        ADDR_MEMSET_STUB,
         build_memset_cave,
-        build_memset_stub,
     )
 
     cave = build_memset_cave()
-    stub = build_memset_stub()
     ret, reads = _run_cave(cave, ADDR_MEMSET_CAVE, ADDR_MEMSET_CAVE, {0: 0, 14: 0x00107190}, {})
     assert ret == 0
     assert reads == []
 
     buf = 0x088E9C0
     ret, reads = _run_cave(cave, ADDR_MEMSET_CAVE, ADDR_MEMSET_CAVE, {0: buf, 14: 0x00107190}, {})
-    assert ret == ("leave", ADDR_MEMSET_STUB)
-    ret, reads = _run_cave(stub, ADDR_MEMSET_STUB, ADDR_MEMSET_STUB, {0: buf, 14: 0x00107190}, {})
     assert ret == ("leave", ADDR_MEMSET_BODY)
     assert reads == []
 
